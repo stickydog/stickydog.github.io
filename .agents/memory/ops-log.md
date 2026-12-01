@@ -6,6 +6,7 @@
 
 - 新增 `docs/ops-manual.md` 与零外部依赖的单文件离线版 `docs/ops-manual.html` (含一次初始化、五大高频日常 SOP、PR 人工确认流程、四条红线与排障速查表)。
 - 同步更新 `README.md` 目录说明与 `scripts/check-site.mjs` (`docs/*.md` 纳入排版与术语门禁)。
+- 在首页 `index.html` 新增 `Operations 站点运营` 入口卡片链接至 `docs/ops-manual.html`。
 
 ## 2026-12-01 · 阶段 3：新课程模块化构建脚手架与无人值守巡航上线
 
