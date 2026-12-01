@@ -8,28 +8,20 @@
   - 建立 `.agents/memory/` 持久化动态记忆与 `.agents/skills/` 专属 SOP
   - 升级 `AGENTS.md` 运营闭环与发布闸门规范
   - 上线 `scripts/check-site.mjs` 自动质检脚本与 GitHub Actions CI
-- [ ] **阶段 2：Google Drive 大附件托管打通 + 线上小瑕疵修复**
-  - 在 Google Drive 创建根目录 `stickydog-study-notes/` (`_inbox/`、`courses/<course>/`、`_archive/`)
-  - 按用户确认的迁移范围将大 PDF / PPTX / ZIP 迁至 Google Drive 并更新课程目录页链接
-  - 按 `open-questions.md` 确认结果修复线上巡检发现的小瑕疵 (Notebook 03 断图、搜索提示文案等)
+- [x] **阶段 2：Google Drive 大附件托管打通 + 线上小瑕疵修复** (2026-12-01 完成)
+  - 在 Google Drive 创建根目录 `stickydog-study-notes/` (`_inbox/`、`courses/`、`_archive/`)
+  - 将全部 89 个 PDF / PPTX / ZIP 附件 (共 235.59 MB) 迁移至 Google Drive 并更新 101 处页面链接，登记于 `.agents/memory/drive-manifest.json`
+  - 修复 Notebook 03 静态内嵌图、Notebook 01–03 返回导航、笔记页 `"搜索本页…"` 文案与抽屉重叠、桁架动画窄屏溢出
 - [ ] **阶段 3：新课程模块化脚手架 + 后台无人值守巡航上线**
   - 建立新课程通用源码模板与 KaTeX 预渲染构建脚本 (`_build/course-notes/` 脚手架)
   - 配置本地轻量监听哨兵 Sidecar + 周度巡检自动化任务 (`sidecar.json`) 并完成端到端验收
 
 ---
 
-## 二、仓库体积与大文件基线 (2026-12-01 巡检)
+## 二、仓库体积与大文件基线 (2026-12-01 阶段 2 迁移后)
 
-- **仓库总大小**：约 286 MB (GitHub 建议控制在 1 GB 以内)
-- **大于 5 MB 的大附件清单 (待阶段 2 按确认范围迁移至 Google Drive)**：
-  - `66.19 MB` · `structure-material/handwritten/structure-material-handwritten-notes.pdf`
-  - `25.14 MB` · `aerodynamics/lab/aerodynamics-lab.pptx`
-  - `7.29 MB` · `introduction-to-aeronautics/lectures/lecture-07.pdf`
-  - `6.21 MB` · `mechanics/exercises/ce-w11-slides-filled.pdf`
-  - `6.01 MB` · `mechanics/exercises/ce-w10-slides-filled.pdf`
-  - `5.76 MB` · `introduction-to-aeronautics/lectures/lecture-05.pdf`
-  - `5.48 MB` · `mechanics/exercises/ce-w06-slides-filled.pdf`
-  - `5.10 MB` · `introduction-to-aeronautics/lectures/lecture-06.pdf`
+- **迁移前工作区体积**：约 286 MB (含 89 个 PDF / PPTX / ZIP 附件)
+- **迁移后工作区体积**：`98.86 MB` (`172` 个 Git 跟踪文件；全部 PDF / PPTX / ZIP 已迁入 Google Drive `stickydog-study-notes/courses/`，清单见 `.agents/memory/drive-manifest.json`)
 - **注**：大于 5 MB 的 HTML / `.ipynb` 网页正文 (`course-notes.html`、`01`/`02` 导出页) 属于网站核心页面，保留在 GitHub 仓库内。
 
 ---

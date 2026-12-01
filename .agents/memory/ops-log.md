@@ -2,6 +2,19 @@
 
 > 每次 Agent 完成资料入库、课程新增、故障修复或全站巡检后，在此文件顶部追加一条简洁记录。
 
+## 2026-12-01 · 阶段 2：全量附件迁移至 Google Drive 与线上瑕疵修复
+
+- **Google Drive 托管落地**：
+  - 在 Google Drive 创建 `stickydog-study-notes/` (`_inbox`、`courses`、`_archive`)，并将 `courses/` 设为仅知道链接的人只读 (`anyone` / `reader`)。
+  - 迁移全部 89 个 PDF / PPTX / ZIP 附件 (共 235.59 MB) 至 Drive，清单记录于 `.agents/memory/drive-manifest.json`。
+  - 替换 5 门课目录页及 `structure-material/_build/exercises/src/60-hw.html` 共 101 处链接为 Drive 外链 (`target="_blank" rel="noopener"`)，重建 `structure-material/exercises.html`，并从 Git 移除全部 89 个二进制附件 (工作区体积降至 `98.86 MB`)。
+- **线上体验修复**：
+  - 从 `03-potential-flow-elements.ipynb` 重新执行导出 `03-potential-flow-elements.html` 为内嵌静态 PNG 图版 (消除 `./jupyter-matplotlib.js` 404 断图，保留原 `.ipynb`)；
+  - 为 `aerodynamics/notebooks/01–03` 补充 `<meta name="robots" content="noindex, nofollow">`、favicon 与顶部 `.site-crumb` 返回导航；
+  - 五门课 `course-notes.html` 统一改用 `"搜索本页… 按 / 聚焦"`，并实现目录抽屉与搜索结果框互斥关闭；
+  - 修复 `structure-material/truss-stiffness-animation.html` 在窄屏 (`max-width:900px`) 下的 CSS Grid `1fr` 横向溢出；
+  - 同步更新首页、5 个课程目录页与 5 个课程笔记页页脚日期为 `2026-12-01`，更新 `AGENTS.md` 与 `scripts/check-site.mjs` (增加 Drive ID 清单校验)。
+
 ## 2026-12-01 · 阶段 1：建立记忆闭环、专属技能与自动质检门禁
 
 - **执行范围**：全站浏览器实地巡检 + 仓库初始化 + 阶段 1 基础设施落地 (未改动现有五门课网页正文及历史附件)。

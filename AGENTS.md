@@ -27,7 +27,7 @@
 | `*/course-notes.html` (课程笔记) | 单文件：内嵌 CSS/JS、KaTeX 预渲染、图片 base64 内嵌 | 全部规则 |
 | `structure-material/exercises.html`、`flight-dynamics/exercises.html` (习题页) | **构建产物**，源文件在各自的 `_build/exercises/` | 全部规则，但只改源文件 (见第八节) |
 | `structure-material/truss-stiffness-animation.html` (交互演示) | 手写单文件，自有样式，公式用 MathJax | 术语、文字排版、`<head>` 要求、返回首页链接；样式与公式引擎例外 |
-| `aerodynamics/notebooks/*.html` | Jupyter 导出，正文为英文 | **不改正文**，只允许改 `<head>` 元信息 |
+| `aerodynamics/notebooks/*.html` | Jupyter 导出，正文为英文 | **不改原英文正文**；允许补充 `<head>` 元信息与顶部 `.site-crumb` 返回导航，交互组件失效时允许重导静态图版 |
 | PDF、`.m`、`.mat`、`.txt`、`.zip`、`.pptx`、`.ipynb`、图片 | 原始资料 | 原样保存，不改内容 |
 
 ---
@@ -210,7 +210,7 @@
 ### 5. 课程笔记 `course-notes.html`
 新课程复制 `mechanics/course-notes.html` 作为模板，清空正文后填写。骨架：
 ```
-header.topbar      a.home-btn"← 首页"· button.menu-btn · .reading-location(#tbTitle) · .gsearch 全站搜索
+header.topbar      a.home-btn"← 首页"· button.menu-btn · .reading-location(#tbTitle) · .gsearch 本页搜索
 aside.sidebar      a.brand(.brand-kicker 英文课程名 + .brand-title 课程笔记) · .toc-tools · nav > ol.nav-list(li.nav-part / li.nav-ch)
 main
   header.hero      p.kicker(English · 来源范围) · h1(中文课程名 课程笔记) · p.hero-lead · section.home-part×N(h2.part-title + div.cards > a.card)
@@ -230,7 +230,7 @@ main
 - 侧栏目录、hero 卡片、部分横幅里的章节名和编号必须与正文一致；增删章节时同步修改这三处以及 hero 简介里的章数 / 图数。
 - 复制模板后还要改：顶栏 `#tbTitle` 的初始文字和脚本里的同一默认值 (如 `'工程力学 I 课程笔记 · 课程总览'`，两处保持一致)、`<meta name="description">`。
 - 章节内交叉引用用 `<a class="xref" href="#chN-M">§N.M</a>`。
-- 笔记**没有**前后翻页条；翻页靠侧栏目录和全站搜索。
+- 笔记**没有**前后翻页条；翻页靠侧栏目录和本页搜索。
 
 ### 6. 习题页 `exercises.html`
 - 源文件 `_build/exercises/src/NN-xxx.html`，按文件名顺序拼接；`template.html` 提供顶栏、侧栏、hero 和脚本。

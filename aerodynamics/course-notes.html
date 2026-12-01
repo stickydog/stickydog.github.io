@@ -356,7 +356,7 @@ body.image-modal-open{overflow:hidden}
 </style>
 </head>
 <body>
-<header class="topbar"><a class="home-btn" href="../" title="返回网站首页">← 首页</a><button type="button" class="menu-btn" id="menuBtn" aria-controls="sidebar" aria-expanded="true">☰ 收起目录</button><div class="reading-location"><span class="reading-label">当前小节</span><span class="tb-title" id="tbTitle">空气动力学课程笔记 · 课程总览</span></div><div class="gsearch" id="gsearch"><input id="gsInput" aria-label="搜索全站" type="search" placeholder="搜索全站…  按 / 聚焦" autocomplete="off" spellcheck="false"><div class="gs-results" id="gsResults" role="listbox"></div></div></header>
+<header class="topbar"><a class="home-btn" href="../" title="返回网站首页">← 首页</a><button type="button" class="menu-btn" id="menuBtn" aria-controls="sidebar" aria-expanded="true">☰ 收起目录</button><div class="reading-location"><span class="reading-label">当前小节</span><span class="tb-title" id="tbTitle">空气动力学课程笔记 · 课程总览</span></div><div class="gsearch" id="gsearch"><input id="gsInput" aria-label="搜索本页" type="search" placeholder="搜索本页…  按 / 聚焦" autocomplete="off" spellcheck="false"><div class="gs-results" id="gsResults" role="listbox"></div></div></header>
 <div class="scrim" id="scrim"></div>
 <aside class="sidebar" id="sidebar">
   <a class="brand" href="#top"><span class="brand-kicker">Aerodynamics</span><span class="brand-title">课程笔记</span></a>
@@ -3399,7 +3399,7 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
 <tr><td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>c</mi><mi>r</mi></mrow></msub><mo separator="true">,</mo><mtext> </mtext><msub><mi>M</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">M_{cr},\ M_d</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0278em;">cr</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">d</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></td><td>临界 Mach 数、阻力发散 Mach 数</td><td></td></tr>
 </tbody></table></div>
 </section>
-  <footer class="foot">更新于 2026-11-07 · 内容整理自 Lecture 1–15 手写课件</footer>
+  <footer class="foot">更新于 2026-12-01 · 内容整理自 Lecture 1–15 手写课件</footer>
 </main>
 <div class="reading-actions" role="group" aria-label="阅读导航"><button type="button" class="reading-button" id="jumpBack" disabled aria-label="返回跳转前的位置" title="点击目录跳转后可返回原位置"><span aria-hidden="true">↶</span></button><button type="button" class="reading-button" id="backToTop" hidden aria-label="回到顶部" title="回到顶部"><span aria-hidden="true">↑</span></button></div>
 <script>(function(){
@@ -3419,7 +3419,7 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
     side.inert = !open;
   }
   function closeMobile(){body.classList.remove('nav-open');syncMenu();}
-  btn.addEventListener('click',function(){body.classList.toggle(mobile.matches ? 'nav-open' : 'toc-hidden');syncMenu();});
+  btn.addEventListener('click',function(){var gs=document.getElementById('gsearch');if(gs)gs.classList.remove('open');body.classList.toggle(mobile.matches ? 'nav-open' : 'toc-hidden');syncMenu();});
   document.getElementById('scrim').addEventListener('click',closeMobile);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeMobile();}});
   new MutationObserver(syncMenu).observe(body,{attributes:true,attributeFilter:['class']});
@@ -3584,7 +3584,7 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
     });
     results.sort(function(a, b){ return b.s - a.s; });
     var shown = results.slice(0, 30); sel = 0;
-    if (!shown.length) { box.innerHTML = '<div class="gs-empty">没有找到 "' + esc(inp.value) + '"</div>'; place(); wrap.classList.add('open'); return; }
+    if (!shown.length) { box.innerHTML = '<div class="gs-empty">没有找到 "' + esc(inp.value) + '"</div>'; document.body.classList.remove('nav-open'); document.body.classList.remove('nav-open'); place(); wrap.classList.add('open'); return; }
     box.innerHTML = shown.map(function(r, i){
       var e = r.e;
       return '<a class="gs-item' + (i === 0 ? ' sel' : '') + '" data-i="' + i + '"><div class="gs-loc">' + hl(e.loc + (e.w === 3 ? '' : ' · ') + (e.w === 3 ? ' ' + e.title : e.title), terms) + '</div>' +

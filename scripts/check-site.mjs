@@ -113,6 +113,16 @@ const buildSrcHtmlFiles = htmlFiles.filter(f => /\/_build\/exercises\/src\/.*\.h
 
 // Cache IDs per HTML file for anchor validation
 const idsCache = new Map();
+const driveManifestPath = path.join(ROOT, '.agents/memory/drive-manifest.json');
+let driveFileIds = null;
+if (fs.existsSync(driveManifestPath)) {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(driveManifestPath, 'utf8'));
+    driveFileIds = new Set(Object.values(manifest.files || {}).map(f => f.id).filter(Boolean));
+  } catch (err) {
+    addError('.agents/memory/drive-manifest.json', `Invalid JSON: ${err.message}`);
+  }
+}
 function getIdsForHtml(absPath) {
   if (idsCache.has(absPath)) return idsCache.get(absPath);
   const content = fs.readFileSync(absPath, 'utf8');
@@ -197,6 +207,13 @@ for (const abs of managedHtmlFiles) {
   let am;
   while ((am = attrRe.exec(htmlWithoutScripts))) {
     const val = (am[1] ?? am[2] ?? '').trim();
+    if (/^https:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i.test(val)) {
+      const dm = val.match(/^https:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/i);
+      if (driveFileIds && !driveFileIds.has(dm[1])) {
+        addError(rel, `Google Drive file ID "${dm[1]}" not found in .agents/memory/drive-manifest.json`);
+      }
+      continue;
+    }
     if (!val || val === '#' || /^(?:https?:|mailto:|tel:|data:|javascript:|blob:)/i.test(val)) {
       continue;
     }

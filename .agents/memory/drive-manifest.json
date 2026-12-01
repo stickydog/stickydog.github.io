@@ -1,0 +1,664 @@
+{
+  "rootFolder": {
+    "name": "stickydog-study-notes",
+    "id": "13kHiBGwKC-iTv1dTSAoNCCaeLWoZVnSp"
+  },
+  "inboxFolder": {
+    "name": "_inbox",
+    "id": "19i3qgru-TLcOMlPzVWzZkjEgQwWitajV"
+  },
+  "archiveFolder": {
+    "name": "_archive",
+    "id": "1mEQHFVbCmVrz58tYT-5y0vHkK6rvTG0Y"
+  },
+  "coursesFolder": {
+    "name": "courses",
+    "id": "1Tom0VNFTCO68OA7rRtGyhb5gl7sfUkMg"
+  },
+  "folders": {
+    "aerodynamics": "1knyAXsP_7twvwYrX_2WH7UGJMfY8mAvv",
+    "aerodynamics/tutorials": "1UNo3AWF_cTRRECNNpJyVpTiat76eDQj6",
+    "aerodynamics/code": "1w3qc2sTb5Xu8GM0WICmFaxYQpESDkoDA",
+    "aerodynamics/lab": "16O7BZh0j9wAaGeRyjVhmKJPQiqw39Esu",
+    "flight-dynamics": "16DIWb3rNuWfvOsnglM226njVipHsD-CN",
+    "flight-dynamics/exercises": "1FlI7ijSaf0BoULC8EJWqCREzd3TZKdQ5",
+    "flight-dynamics/handwritten": "1Wj9nxp_hbXerWBEhZ-xVNMaZWrJX3c7B",
+    "flight-dynamics/tutorials": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp",
+    "introduction-to-aeronautics": "1se_9FNh0gL8tm-DGkzNsEyRVK53MDqQC",
+    "introduction-to-aeronautics/lectures": "1T1l48s5bc764Xc24yErscZTHj3-yArl6",
+    "mechanics": "1UdD8OndPqSJ9czLDc5cNklIGEGI_OH0e",
+    "mechanics/exam": "1MFimRayy1GTJb7_mroNTvPOxYlyd9gng",
+    "mechanics/exercises": "1HsDtzSzEOt-lpitcHqsQK_GOe0KXRhH-",
+    "mechanics/lectures": "1okMUJhwyQT2IbzbXPd69sLTkbGLuo0uM",
+    "structure-material": "1gvLSm1Xw2uVw9yxK9JqGau9n2r1rpJ6B",
+    "structure-material/exam": "178t2CCJEgL0yySDF38GKROyxf0zCQCDf",
+    "structure-material/handwritten": "10Aw3Kv_w9lY-lXTrZGxVaIos5CpYykh2",
+    "structure-material/homework": "1iVimAIEsoWHzMFKGwR6AnqqQ8cOyZ9oO",
+    "structure-material/tutorials": "1s-jcQ96t22-FqV5bRUNMJR3RmyPTNfel"
+  },
+  "files": {
+    "aerodynamics/tutorials/tutorial-1.pdf": {
+      "id": "1BEolSmOjmZU8--ePk1csfJWsj2zcvBiD",
+      "name": "tutorial-1.pdf",
+      "size": 1593348,
+      "url": "https://drive.google.com/file/d/1BEolSmOjmZU8--ePk1csfJWsj2zcvBiD/view?usp=sharing",
+      "folderId": "1UNo3AWF_cTRRECNNpJyVpTiat76eDQj6"
+    },
+    "aerodynamics/code/aerodynamics-code.zip": {
+      "id": "1bI7KwiLkHvTSH9SQyFCTM6FT60eVOTnf",
+      "name": "aerodynamics-code.zip",
+      "size": 396175,
+      "url": "https://drive.google.com/file/d/1bI7KwiLkHvTSH9SQyFCTM6FT60eVOTnf/view?usp=sharing",
+      "folderId": "1w3qc2sTb5Xu8GM0WICmFaxYQpESDkoDA"
+    },
+    "aerodynamics/code/vortex-panel-equations.pdf": {
+      "id": "1uFGS84joqfehVvhx3CmV7U8IOGOoA-7O",
+      "name": "vortex-panel-equations.pdf",
+      "size": 111697,
+      "url": "https://drive.google.com/file/d/1uFGS84joqfehVvhx3CmV7U8IOGOoA-7O/view?usp=sharing",
+      "folderId": "1w3qc2sTb5Xu8GM0WICmFaxYQpESDkoDA"
+    },
+    "aerodynamics/code/xfoil-commands.pdf": {
+      "id": "1x0I2yCSNA_63PEZ4l7fRZ5xZp7pvn6v8",
+      "name": "xfoil-commands.pdf",
+      "size": 273311,
+      "url": "https://drive.google.com/file/d/1x0I2yCSNA_63PEZ4l7fRZ5xZp7pvn6v8/view?usp=sharing",
+      "folderId": "1w3qc2sTb5Xu8GM0WICmFaxYQpESDkoDA"
+    },
+    "aerodynamics/lab/aerodynamics-lab-files.zip": {
+      "id": "1Nm5Uu24DE_BeXx9PWeRAd_HZcIg-I6Ps",
+      "name": "aerodynamics-lab-files.zip",
+      "size": 16609,
+      "url": "https://drive.google.com/file/d/1Nm5Uu24DE_BeXx9PWeRAd_HZcIg-I6Ps/view?usp=sharing",
+      "folderId": "16O7BZh0j9wAaGeRyjVhmKJPQiqw39Esu"
+    },
+    "aerodynamics/lab/aerodynamics-lab.pdf": {
+      "id": "1pYHkUJJQaqwcoBh2j1clDA6YIhbcuKSW",
+      "name": "aerodynamics-lab.pdf",
+      "size": 3605003,
+      "url": "https://drive.google.com/file/d/1pYHkUJJQaqwcoBh2j1clDA6YIhbcuKSW/view?usp=sharing",
+      "folderId": "16O7BZh0j9wAaGeRyjVhmKJPQiqw39Esu"
+    },
+    "aerodynamics/lab/aerodynamics-lab.pptx": {
+      "id": "1fdBuwcb3jtnJ57EoHrxBiW4Tk-0mU69G",
+      "name": "aerodynamics-lab.pptx",
+      "size": 26363562,
+      "url": "https://drive.google.com/file/d/1fdBuwcb3jtnJ57EoHrxBiW4Tk-0mU69G/view?usp=sharing",
+      "folderId": "16O7BZh0j9wAaGeRyjVhmKJPQiqw39Esu"
+    },
+    "aerodynamics/tutorials/tutorial-2.pdf": {
+      "id": "1PNIgsjZrbwtL8Th-iFKPkGTXDhtbXKnU",
+      "name": "tutorial-2.pdf",
+      "size": 2994082,
+      "url": "https://drive.google.com/file/d/1PNIgsjZrbwtL8Th-iFKPkGTXDhtbXKnU/view?usp=sharing",
+      "folderId": "1UNo3AWF_cTRRECNNpJyVpTiat76eDQj6"
+    },
+    "aerodynamics/tutorials/tutorial-3.pdf": {
+      "id": "1tnp3Tts7a8jVGpPL-SK3QsbMfGjJyE7r",
+      "name": "tutorial-3.pdf",
+      "size": 1704604,
+      "url": "https://drive.google.com/file/d/1tnp3Tts7a8jVGpPL-SK3QsbMfGjJyE7r/view?usp=sharing",
+      "folderId": "1UNo3AWF_cTRRECNNpJyVpTiat76eDQj6"
+    },
+    "aerodynamics/tutorials/tutorial-4.pdf": {
+      "id": "1YkyujD0V2WxuYZ9Q6PHqSWJlyx--Vs_M",
+      "name": "tutorial-4.pdf",
+      "size": 1582956,
+      "url": "https://drive.google.com/file/d/1YkyujD0V2WxuYZ9Q6PHqSWJlyx--Vs_M/view?usp=sharing",
+      "folderId": "1UNo3AWF_cTRRECNNpJyVpTiat76eDQj6"
+    },
+    "flight-dynamics/exercises/exercise-1.pdf": {
+      "id": "1WIytMlz-xYOJbFWMv64iAjy1SUpKZXDQ",
+      "name": "exercise-1.pdf",
+      "size": 284764,
+      "url": "https://drive.google.com/file/d/1WIytMlz-xYOJbFWMv64iAjy1SUpKZXDQ/view?usp=sharing",
+      "folderId": "1FlI7ijSaf0BoULC8EJWqCREzd3TZKdQ5"
+    },
+    "flight-dynamics/exercises/exercise-10.pdf": {
+      "id": "1CcZmhqCZE-zKtm03q1jjpc9HdSS-zIix",
+      "name": "exercise-10.pdf",
+      "size": 260763,
+      "url": "https://drive.google.com/file/d/1CcZmhqCZE-zKtm03q1jjpc9HdSS-zIix/view?usp=sharing",
+      "folderId": "1FlI7ijSaf0BoULC8EJWqCREzd3TZKdQ5"
+    },
+    "flight-dynamics/exercises/exercise-11.pdf": {
+      "id": "1LgTfohg8zZ7w0HlIYQHLp7YiCo6hwjye",
+      "name": "exercise-11.pdf",
+      "size": 140621,
+      "url": "https://drive.google.com/file/d/1LgTfohg8zZ7w0HlIYQHLp7YiCo6hwjye/view?usp=sharing",
+      "folderId": "1FlI7ijSaf0BoULC8EJWqCREzd3TZKdQ5"
+    },
+    "flight-dynamics/exercises/exercise-12.pdf": {
+      "id": "1NYXGS0RPk6rfaChDGnh2YfvQwuPYGzyh",
+      "name": "exercise-12.pdf",
+      "size": 204610,
+      "url": "https://drive.google.com/file/d/1NYXGS0RPk6rfaChDGnh2YfvQwuPYGzyh/view?usp=sharing",
+      "folderId": "1FlI7ijSaf0BoULC8EJWqCREzd3TZKdQ5"
+    },
+    "flight-dynamics/exercises/exercise-2.pdf": {
+      "id": "1ZlLGzQbzIMe5G-q3rVF9K2XkDte0ivDP",
+      "name": "exercise-2.pdf",
+      "size": 125869,
+      "url": "https://drive.google.com/file/d/1ZlLGzQbzIMe5G-q3rVF9K2XkDte0ivDP/view?usp=sharing",
+      "folderId": "1FlI7ijSaf0BoULC8EJWqCREzd3TZKdQ5"
+    },
+    "flight-dynamics/exercises/exercise-3.pdf": {
+      "id": "1QexLm81u9nYmTRcUja17Cj2Uh98Zw2ED",
+      "name": "exercise-3.pdf",
+      "size": 283961,
+      "url": "https://drive.google.com/file/d/1QexLm81u9nYmTRcUja17Cj2Uh98Zw2ED/view?usp=sharing",
+      "folderId": "1FlI7ijSaf0BoULC8EJWqCREzd3TZKdQ5"
+    },
+    "flight-dynamics/exercises/exercise-4.pdf": {
+      "id": "17ptbbwjR9M1WY0tLG3f7SjTAb_sSZTQV",
+      "name": "exercise-4.pdf",
+      "size": 304495,
+      "url": "https://drive.google.com/file/d/17ptbbwjR9M1WY0tLG3f7SjTAb_sSZTQV/view?usp=sharing",
+      "folderId": "1FlI7ijSaf0BoULC8EJWqCREzd3TZKdQ5"
+    },
+    "flight-dynamics/exercises/exercise-5.pdf": {
+      "id": "1-O7sp4jX7ZGM-zW29JbDhBrVY5Is41I2",
+      "name": "exercise-5.pdf",
+      "size": 137380,
+      "url": "https://drive.google.com/file/d/1-O7sp4jX7ZGM-zW29JbDhBrVY5Is41I2/view?usp=sharing",
+      "folderId": "1FlI7ijSaf0BoULC8EJWqCREzd3TZKdQ5"
+    },
+    "flight-dynamics/exercises/exercise-6.pdf": {
+      "id": "1c7vCNSLtBuwxzNFmuLLXoLXrPfjlQ9ZN",
+      "name": "exercise-6.pdf",
+      "size": 189700,
+      "url": "https://drive.google.com/file/d/1c7vCNSLtBuwxzNFmuLLXoLXrPfjlQ9ZN/view?usp=sharing",
+      "folderId": "1FlI7ijSaf0BoULC8EJWqCREzd3TZKdQ5"
+    },
+    "flight-dynamics/exercises/exercise-7.pdf": {
+      "id": "18oJ-9HKuTBSY8KpAvGrNqyQelkoOIIyT",
+      "name": "exercise-7.pdf",
+      "size": 176805,
+      "url": "https://drive.google.com/file/d/18oJ-9HKuTBSY8KpAvGrNqyQelkoOIIyT/view?usp=sharing",
+      "folderId": "1FlI7ijSaf0BoULC8EJWqCREzd3TZKdQ5"
+    },
+    "flight-dynamics/exercises/exercise-8.pdf": {
+      "id": "1C0nfyRXoGTvdui6RhdQV3RbEJQIstpR0",
+      "name": "exercise-8.pdf",
+      "size": 371473,
+      "url": "https://drive.google.com/file/d/1C0nfyRXoGTvdui6RhdQV3RbEJQIstpR0/view?usp=sharing",
+      "folderId": "1FlI7ijSaf0BoULC8EJWqCREzd3TZKdQ5"
+    },
+    "flight-dynamics/exercises/exercise-9.pdf": {
+      "id": "1DX9n3diKF65xPaEkB1Cy2OuOIuO4p6RQ",
+      "name": "exercise-9.pdf",
+      "size": 250796,
+      "url": "https://drive.google.com/file/d/1DX9n3diKF65xPaEkB1Cy2OuOIuO4p6RQ/view?usp=sharing",
+      "folderId": "1FlI7ijSaf0BoULC8EJWqCREzd3TZKdQ5"
+    },
+    "flight-dynamics/handwritten/exercise-1-notes.pdf": {
+      "id": "1bu8YBtVH7w1Q8_z3wMM8hkXBEaHiggJ4",
+      "name": "exercise-1-notes.pdf",
+      "size": 2554626,
+      "url": "https://drive.google.com/file/d/1bu8YBtVH7w1Q8_z3wMM8hkXBEaHiggJ4/view?usp=sharing",
+      "folderId": "1Wj9nxp_hbXerWBEhZ-xVNMaZWrJX3c7B"
+    },
+    "flight-dynamics/handwritten/exercise-10-notes.pdf": {
+      "id": "1Rct0oKQXgjSHykXAmDYaGeVMhEmdhVmP",
+      "name": "exercise-10-notes.pdf",
+      "size": 1753020,
+      "url": "https://drive.google.com/file/d/1Rct0oKQXgjSHykXAmDYaGeVMhEmdhVmP/view?usp=sharing",
+      "folderId": "1Wj9nxp_hbXerWBEhZ-xVNMaZWrJX3c7B"
+    },
+    "flight-dynamics/handwritten/exercise-11-notes.pdf": {
+      "id": "19CQ4G-yIR7kih_9kObNB47yTu_8UTAb8",
+      "name": "exercise-11-notes.pdf",
+      "size": 4305356,
+      "url": "https://drive.google.com/file/d/19CQ4G-yIR7kih_9kObNB47yTu_8UTAb8/view?usp=sharing",
+      "folderId": "1Wj9nxp_hbXerWBEhZ-xVNMaZWrJX3c7B"
+    },
+    "flight-dynamics/handwritten/exercise-2-notes.pdf": {
+      "id": "1wV-le7B-O_OIzT5RKUSNrXGVdQqttDBT",
+      "name": "exercise-2-notes.pdf",
+      "size": 1476268,
+      "url": "https://drive.google.com/file/d/1wV-le7B-O_OIzT5RKUSNrXGVdQqttDBT/view?usp=sharing",
+      "folderId": "1Wj9nxp_hbXerWBEhZ-xVNMaZWrJX3c7B"
+    },
+    "flight-dynamics/handwritten/exercise-3-notes.pdf": {
+      "id": "1DthBSLpBEHEyu_F7MLAAFvwewj6u1MvJ",
+      "name": "exercise-3-notes.pdf",
+      "size": 866626,
+      "url": "https://drive.google.com/file/d/1DthBSLpBEHEyu_F7MLAAFvwewj6u1MvJ/view?usp=sharing",
+      "folderId": "1Wj9nxp_hbXerWBEhZ-xVNMaZWrJX3c7B"
+    },
+    "flight-dynamics/handwritten/exercise-4-notes.pdf": {
+      "id": "1glnwGW2lGR2V7eLjLd-MTkXpM2IUX67D",
+      "name": "exercise-4-notes.pdf",
+      "size": 3379365,
+      "url": "https://drive.google.com/file/d/1glnwGW2lGR2V7eLjLd-MTkXpM2IUX67D/view?usp=sharing",
+      "folderId": "1Wj9nxp_hbXerWBEhZ-xVNMaZWrJX3c7B"
+    },
+    "flight-dynamics/handwritten/exercise-5-notes.pdf": {
+      "id": "1XHS2nrk7EkqhzA-g3kA7vyl-NrtOUjSU",
+      "name": "exercise-5-notes.pdf",
+      "size": 3918332,
+      "url": "https://drive.google.com/file/d/1XHS2nrk7EkqhzA-g3kA7vyl-NrtOUjSU/view?usp=sharing",
+      "folderId": "1Wj9nxp_hbXerWBEhZ-xVNMaZWrJX3c7B"
+    },
+    "flight-dynamics/handwritten/exercise-6-notes.pdf": {
+      "id": "1DECnmLdvQZrCfmUPZ76GdzpGMNMu3MsS",
+      "name": "exercise-6-notes.pdf",
+      "size": 1789922,
+      "url": "https://drive.google.com/file/d/1DECnmLdvQZrCfmUPZ76GdzpGMNMu3MsS/view?usp=sharing",
+      "folderId": "1Wj9nxp_hbXerWBEhZ-xVNMaZWrJX3c7B"
+    },
+    "flight-dynamics/handwritten/exercise-7-notes.pdf": {
+      "id": "1eCgSJyPwn8dZjnm7Lzdtxezd9XAOSCdf",
+      "name": "exercise-7-notes.pdf",
+      "size": 3863760,
+      "url": "https://drive.google.com/file/d/1eCgSJyPwn8dZjnm7Lzdtxezd9XAOSCdf/view?usp=sharing",
+      "folderId": "1Wj9nxp_hbXerWBEhZ-xVNMaZWrJX3c7B"
+    },
+    "flight-dynamics/handwritten/exercise-8-notes.pdf": {
+      "id": "1u5-kmYVsCizLoCIrArV-inMYLbxK8LN1",
+      "name": "exercise-8-notes.pdf",
+      "size": 3142147,
+      "url": "https://drive.google.com/file/d/1u5-kmYVsCizLoCIrArV-inMYLbxK8LN1/view?usp=sharing",
+      "folderId": "1Wj9nxp_hbXerWBEhZ-xVNMaZWrJX3c7B"
+    },
+    "flight-dynamics/handwritten/exercise-9-notes.pdf": {
+      "id": "17WYPuXqqCXKBHhwOLZEG0p3ZdsyGV4Bi",
+      "name": "exercise-9-notes.pdf",
+      "size": 4375384,
+      "url": "https://drive.google.com/file/d/17WYPuXqqCXKBHhwOLZEG0p3ZdsyGV4Bi/view?usp=sharing",
+      "folderId": "1Wj9nxp_hbXerWBEhZ-xVNMaZWrJX3c7B"
+    },
+    "flight-dynamics/tutorials/tutorial-1.pdf": {
+      "id": "14xHfuBM6X-dEqzaHm6W-Pu96EblEe-3R",
+      "name": "tutorial-1.pdf",
+      "size": 1002546,
+      "url": "https://drive.google.com/file/d/14xHfuBM6X-dEqzaHm6W-Pu96EblEe-3R/view?usp=sharing",
+      "folderId": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp"
+    },
+    "flight-dynamics/tutorials/tutorial-10.pdf": {
+      "id": "1GW5dOeog3YNSFElnKhUAheLlKqCZsHLl",
+      "name": "tutorial-10.pdf",
+      "size": 1341960,
+      "url": "https://drive.google.com/file/d/1GW5dOeog3YNSFElnKhUAheLlKqCZsHLl/view?usp=sharing",
+      "folderId": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp"
+    },
+    "flight-dynamics/tutorials/tutorial-11.pdf": {
+      "id": "14jNH9kLkmFYgXEdQ9hcB7b-iDfY8dGi8",
+      "name": "tutorial-11.pdf",
+      "size": 1341645,
+      "url": "https://drive.google.com/file/d/14jNH9kLkmFYgXEdQ9hcB7b-iDfY8dGi8/view?usp=sharing",
+      "folderId": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp"
+    },
+    "flight-dynamics/tutorials/tutorial-12.pdf": {
+      "id": "1HQVdwB6iCj3c5_EXvI0y04E_dw6LZLs9",
+      "name": "tutorial-12.pdf",
+      "size": 680978,
+      "url": "https://drive.google.com/file/d/1HQVdwB6iCj3c5_EXvI0y04E_dw6LZLs9/view?usp=sharing",
+      "folderId": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp"
+    },
+    "flight-dynamics/tutorials/tutorial-2.pdf": {
+      "id": "14U_U7DZ1iOZZLws6ddzL2uwSo-o0YArs",
+      "name": "tutorial-2.pdf",
+      "size": 587459,
+      "url": "https://drive.google.com/file/d/14U_U7DZ1iOZZLws6ddzL2uwSo-o0YArs/view?usp=sharing",
+      "folderId": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp"
+    },
+    "flight-dynamics/tutorials/tutorial-3.pdf": {
+      "id": "1rY8KOGkWtZ43-mdWMQ6SHba25-tZD8rC",
+      "name": "tutorial-3.pdf",
+      "size": 1392370,
+      "url": "https://drive.google.com/file/d/1rY8KOGkWtZ43-mdWMQ6SHba25-tZD8rC/view?usp=sharing",
+      "folderId": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp"
+    },
+    "flight-dynamics/tutorials/tutorial-4.pdf": {
+      "id": "1UuyS7Ht1HXqET3i3hmwOFrWEX2GzvEPi",
+      "name": "tutorial-4.pdf",
+      "size": 1271226,
+      "url": "https://drive.google.com/file/d/1UuyS7Ht1HXqET3i3hmwOFrWEX2GzvEPi/view?usp=sharing",
+      "folderId": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp"
+    },
+    "flight-dynamics/tutorials/tutorial-5.pdf": {
+      "id": "12PoAqRdKTRjdxgt9G5hws9SctP2tCZX1",
+      "name": "tutorial-5.pdf",
+      "size": 821554,
+      "url": "https://drive.google.com/file/d/12PoAqRdKTRjdxgt9G5hws9SctP2tCZX1/view?usp=sharing",
+      "folderId": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp"
+    },
+    "flight-dynamics/tutorials/tutorial-6.pdf": {
+      "id": "1Z_GvTvr9R_FOCkVXEd8ZgsOn6m3QQa6m",
+      "name": "tutorial-6.pdf",
+      "size": 582482,
+      "url": "https://drive.google.com/file/d/1Z_GvTvr9R_FOCkVXEd8ZgsOn6m3QQa6m/view?usp=sharing",
+      "folderId": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp"
+    },
+    "flight-dynamics/tutorials/tutorial-7.pdf": {
+      "id": "19LbEeMbN7S_A_o-cZTQoV5C3rsyfO9aR",
+      "name": "tutorial-7.pdf",
+      "size": 625066,
+      "url": "https://drive.google.com/file/d/19LbEeMbN7S_A_o-cZTQoV5C3rsyfO9aR/view?usp=sharing",
+      "folderId": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp"
+    },
+    "flight-dynamics/tutorials/tutorial-8.pdf": {
+      "id": "1_0vY4ivPfQSfpjZKboE5MJLORqPteo6F",
+      "name": "tutorial-8.pdf",
+      "size": 670506,
+      "url": "https://drive.google.com/file/d/1_0vY4ivPfQSfpjZKboE5MJLORqPteo6F/view?usp=sharing",
+      "folderId": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp"
+    },
+    "flight-dynamics/tutorials/tutorial-9.pdf": {
+      "id": "1i3c-Kb0jD0R2eDao_6fqOwoTjBa-pEju",
+      "name": "tutorial-9.pdf",
+      "size": 772152,
+      "url": "https://drive.google.com/file/d/1i3c-Kb0jD0R2eDao_6fqOwoTjBa-pEju/view?usp=sharing",
+      "folderId": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp"
+    },
+    "flight-dynamics/tutorials/tutorial-recap.pdf": {
+      "id": "1izAquoD6lmvvpugq-jNUMRWizKvaCq0J",
+      "name": "tutorial-recap.pdf",
+      "size": 4137770,
+      "url": "https://drive.google.com/file/d/1izAquoD6lmvvpugq-jNUMRWizKvaCq0J/view?usp=sharing",
+      "folderId": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp"
+    },
+    "introduction-to-aeronautics/lectures/lecture-01.pdf": {
+      "id": "1QIuXbo9p0TCb5wfxjALct8yyYrlDn7DS",
+      "name": "lecture-01.pdf",
+      "size": 2868319,
+      "url": "https://drive.google.com/file/d/1QIuXbo9p0TCb5wfxjALct8yyYrlDn7DS/view?usp=sharing",
+      "folderId": "1T1l48s5bc764Xc24yErscZTHj3-yArl6"
+    },
+    "introduction-to-aeronautics/lectures/lecture-02.pdf": {
+      "id": "1X0atxvPQYall-UWZ1ZlkaC-7BLBJVfL8",
+      "name": "lecture-02.pdf",
+      "size": 4877200,
+      "url": "https://drive.google.com/file/d/1X0atxvPQYall-UWZ1ZlkaC-7BLBJVfL8/view?usp=sharing",
+      "folderId": "1T1l48s5bc764Xc24yErscZTHj3-yArl6"
+    },
+    "introduction-to-aeronautics/lectures/lecture-03.pdf": {
+      "id": "1qdrkwe7-c1Awj9xfti0nT4za7RweBWTV",
+      "name": "lecture-03.pdf",
+      "size": 3282884,
+      "url": "https://drive.google.com/file/d/1qdrkwe7-c1Awj9xfti0nT4za7RweBWTV/view?usp=sharing",
+      "folderId": "1T1l48s5bc764Xc24yErscZTHj3-yArl6"
+    },
+    "introduction-to-aeronautics/lectures/lecture-04.pdf": {
+      "id": "1RuYvj61cWnd-DIiNMwi3qCIju8uKntA2",
+      "name": "lecture-04.pdf",
+      "size": 3411005,
+      "url": "https://drive.google.com/file/d/1RuYvj61cWnd-DIiNMwi3qCIju8uKntA2/view?usp=sharing",
+      "folderId": "1T1l48s5bc764Xc24yErscZTHj3-yArl6"
+    },
+    "introduction-to-aeronautics/lectures/lecture-05.pdf": {
+      "id": "1N5idXX5MxZOfKiHVuK83Q045lKv6NrQh",
+      "name": "lecture-05.pdf",
+      "size": 6035406,
+      "url": "https://drive.google.com/file/d/1N5idXX5MxZOfKiHVuK83Q045lKv6NrQh/view?usp=sharing",
+      "folderId": "1T1l48s5bc764Xc24yErscZTHj3-yArl6"
+    },
+    "introduction-to-aeronautics/lectures/lecture-06.pdf": {
+      "id": "1AA60v7qY0nIR9Kmco8mW7ae0j_Krv8pr",
+      "name": "lecture-06.pdf",
+      "size": 5351257,
+      "url": "https://drive.google.com/file/d/1AA60v7qY0nIR9Kmco8mW7ae0j_Krv8pr/view?usp=sharing",
+      "folderId": "1T1l48s5bc764Xc24yErscZTHj3-yArl6"
+    },
+    "introduction-to-aeronautics/lectures/lecture-07.pdf": {
+      "id": "1j7yTsUaCKZ_Qp8MK08B3LMsm0YQEqjZ_",
+      "name": "lecture-07.pdf",
+      "size": 7646372,
+      "url": "https://drive.google.com/file/d/1j7yTsUaCKZ_Qp8MK08B3LMsm0YQEqjZ_/view?usp=sharing",
+      "folderId": "1T1l48s5bc764Xc24yErscZTHj3-yArl6"
+    },
+    "mechanics/exam/test-exam.pdf": {
+      "id": "1CMt6RyqFvo6HXOLAq-iXVN69g_vMjldC",
+      "name": "test-exam.pdf",
+      "size": 1025860,
+      "url": "https://drive.google.com/file/d/1CMt6RyqFvo6HXOLAq-iXVN69g_vMjldC/view?usp=sharing",
+      "folderId": "1MFimRayy1GTJb7_mroNTvPOxYlyd9gng"
+    },
+    "mechanics/exercises/ce-w03-slides.pdf": {
+      "id": "1WlEQYYjZO-_XWgd5R7c5dL1Aqv1sESxp",
+      "name": "ce-w03-slides.pdf",
+      "size": 4214768,
+      "url": "https://drive.google.com/file/d/1WlEQYYjZO-_XWgd5R7c5dL1Aqv1sESxp/view?usp=sharing",
+      "folderId": "1HsDtzSzEOt-lpitcHqsQK_GOe0KXRhH-"
+    },
+    "mechanics/exercises/ce-w04-slides.pdf": {
+      "id": "1F3M1AdaK1zJCpxbhnK4AIEg2SLywU5pL",
+      "name": "ce-w04-slides.pdf",
+      "size": 3204848,
+      "url": "https://drive.google.com/file/d/1F3M1AdaK1zJCpxbhnK4AIEg2SLywU5pL/view?usp=sharing",
+      "folderId": "1HsDtzSzEOt-lpitcHqsQK_GOe0KXRhH-"
+    },
+    "mechanics/exercises/ce-w05-slides-filled.pdf": {
+      "id": "1UACzhADuhd2cspS9i2rjcPm2Nw3VroLN",
+      "name": "ce-w05-slides-filled.pdf",
+      "size": 4427297,
+      "url": "https://drive.google.com/file/d/1UACzhADuhd2cspS9i2rjcPm2Nw3VroLN/view?usp=sharing",
+      "folderId": "1HsDtzSzEOt-lpitcHqsQK_GOe0KXRhH-"
+    },
+    "mechanics/exercises/ce-w06-slides-filled.pdf": {
+      "id": "197U0IgT4Ogv3jJPXxrXrDr5ZWELUl_t5",
+      "name": "ce-w06-slides-filled.pdf",
+      "size": 5745957,
+      "url": "https://drive.google.com/file/d/197U0IgT4Ogv3jJPXxrXrDr5ZWELUl_t5/view?usp=sharing",
+      "folderId": "1HsDtzSzEOt-lpitcHqsQK_GOe0KXRhH-"
+    },
+    "mechanics/exercises/ce-w08-slides-filled.pdf": {
+      "id": "1m5hXcRbil2T3YiEw7dcEIaGwOkub1q8_",
+      "name": "ce-w08-slides-filled.pdf",
+      "size": 312104,
+      "url": "https://drive.google.com/file/d/1m5hXcRbil2T3YiEw7dcEIaGwOkub1q8_/view?usp=sharing",
+      "folderId": "1HsDtzSzEOt-lpitcHqsQK_GOe0KXRhH-"
+    },
+    "mechanics/exercises/ce-w09-slides-filled.pdf": {
+      "id": "1A7M_EmvsjkJxYx9P9AMiMKSFyh854_ht",
+      "name": "ce-w09-slides-filled.pdf",
+      "size": 4854138,
+      "url": "https://drive.google.com/file/d/1A7M_EmvsjkJxYx9P9AMiMKSFyh854_ht/view?usp=sharing",
+      "folderId": "1HsDtzSzEOt-lpitcHqsQK_GOe0KXRhH-"
+    },
+    "mechanics/exercises/ce-w10-slides-filled.pdf": {
+      "id": "1fym_ylVDjhJ9DKiW5vWO_cGXzoh30n50",
+      "name": "ce-w10-slides-filled.pdf",
+      "size": 6297608,
+      "url": "https://drive.google.com/file/d/1fym_ylVDjhJ9DKiW5vWO_cGXzoh30n50/view?usp=sharing",
+      "folderId": "1HsDtzSzEOt-lpitcHqsQK_GOe0KXRhH-"
+    },
+    "mechanics/exercises/ce-w11-slides-filled.pdf": {
+      "id": "1QvB4DpsmCJOxeVMwPHmzXJC9q3gGxGIA",
+      "name": "ce-w11-slides-filled.pdf",
+      "size": 6513144,
+      "url": "https://drive.google.com/file/d/1QvB4DpsmCJOxeVMwPHmzXJC9q3gGxGIA/view?usp=sharing",
+      "folderId": "1HsDtzSzEOt-lpitcHqsQK_GOe0KXRhH-"
+    },
+    "mechanics/lectures/lecture-01.pdf": {
+      "id": "1wGK1Wr78iEyP2iUug6F2hrCjjoWMMeZ8",
+      "name": "lecture-01.pdf",
+      "size": 1363293,
+      "url": "https://drive.google.com/file/d/1wGK1Wr78iEyP2iUug6F2hrCjjoWMMeZ8/view?usp=sharing",
+      "folderId": "1okMUJhwyQT2IbzbXPd69sLTkbGLuo0uM"
+    },
+    "mechanics/lectures/lecture-02.pdf": {
+      "id": "1XkkblEWImHlVyo2U1gAw17xtA0TQYw26",
+      "name": "lecture-02.pdf",
+      "size": 795512,
+      "url": "https://drive.google.com/file/d/1XkkblEWImHlVyo2U1gAw17xtA0TQYw26/view?usp=sharing",
+      "folderId": "1okMUJhwyQT2IbzbXPd69sLTkbGLuo0uM"
+    },
+    "mechanics/lectures/lecture-03.pdf": {
+      "id": "1VVv5SI8jY5eq9ZfHkqD18pTgGwnKb3S2",
+      "name": "lecture-03.pdf",
+      "size": 1963697,
+      "url": "https://drive.google.com/file/d/1VVv5SI8jY5eq9ZfHkqD18pTgGwnKb3S2/view?usp=sharing",
+      "folderId": "1okMUJhwyQT2IbzbXPd69sLTkbGLuo0uM"
+    },
+    "mechanics/lectures/lecture-04.pdf": {
+      "id": "1CnNcV1y9g9Skglx-5llpfLzh42oBh4K4",
+      "name": "lecture-04.pdf",
+      "size": 803585,
+      "url": "https://drive.google.com/file/d/1CnNcV1y9g9Skglx-5llpfLzh42oBh4K4/view?usp=sharing",
+      "folderId": "1okMUJhwyQT2IbzbXPd69sLTkbGLuo0uM"
+    },
+    "mechanics/lectures/lecture-05.pdf": {
+      "id": "1zZgJeWLzQ9MrB4qopnfOB5XO-c2spFv7",
+      "name": "lecture-05.pdf",
+      "size": 609211,
+      "url": "https://drive.google.com/file/d/1zZgJeWLzQ9MrB4qopnfOB5XO-c2spFv7/view?usp=sharing",
+      "folderId": "1okMUJhwyQT2IbzbXPd69sLTkbGLuo0uM"
+    },
+    "mechanics/lectures/lecture-06.pdf": {
+      "id": "1QYKNnfZ7MnLX9TiDqdOiNN-bxLFWL6rv",
+      "name": "lecture-06.pdf",
+      "size": 1632352,
+      "url": "https://drive.google.com/file/d/1QYKNnfZ7MnLX9TiDqdOiNN-bxLFWL6rv/view?usp=sharing",
+      "folderId": "1okMUJhwyQT2IbzbXPd69sLTkbGLuo0uM"
+    },
+    "mechanics/lectures/lecture-07.pdf": {
+      "id": "1icTeLheYltGfAMFyx5pv2ZB2H9k9aID-",
+      "name": "lecture-07.pdf",
+      "size": 1309975,
+      "url": "https://drive.google.com/file/d/1icTeLheYltGfAMFyx5pv2ZB2H9k9aID-/view?usp=sharing",
+      "folderId": "1okMUJhwyQT2IbzbXPd69sLTkbGLuo0uM"
+    },
+    "mechanics/lectures/lecture-08.pdf": {
+      "id": "19Ez-SfjSQPW1a6oqoWknOEkCwK5u67lS",
+      "name": "lecture-08.pdf",
+      "size": 920338,
+      "url": "https://drive.google.com/file/d/19Ez-SfjSQPW1a6oqoWknOEkCwK5u67lS/view?usp=sharing",
+      "folderId": "1okMUJhwyQT2IbzbXPd69sLTkbGLuo0uM"
+    },
+    "mechanics/lectures/lecture-10.pdf": {
+      "id": "1OH_5lWQJiZdb4wZM91VIME21my45qeRo",
+      "name": "lecture-10.pdf",
+      "size": 473427,
+      "url": "https://drive.google.com/file/d/1OH_5lWQJiZdb4wZM91VIME21my45qeRo/view?usp=sharing",
+      "folderId": "1okMUJhwyQT2IbzbXPd69sLTkbGLuo0uM"
+    },
+    "mechanics/lectures/lecture-11.pdf": {
+      "id": "1ug8mT43wtzXUXmQjo_cC3j5fz26asBfh",
+      "name": "lecture-11.pdf",
+      "size": 465214,
+      "url": "https://drive.google.com/file/d/1ug8mT43wtzXUXmQjo_cC3j5fz26asBfh/view?usp=sharing",
+      "folderId": "1okMUJhwyQT2IbzbXPd69sLTkbGLuo0uM"
+    },
+    "mechanics/lectures/lecture-15.pdf": {
+      "id": "1oq-QAJ-8W2K0U0N73rKrpOsX5cwOCPw5",
+      "name": "lecture-15.pdf",
+      "size": 462610,
+      "url": "https://drive.google.com/file/d/1oq-QAJ-8W2K0U0N73rKrpOsX5cwOCPw5/view?usp=sharing",
+      "folderId": "1okMUJhwyQT2IbzbXPd69sLTkbGLuo0uM"
+    },
+    "mechanics/lectures/lecture-16.pdf": {
+      "id": "1ho6dMv8etjkORflIF6p_aSNei40oDdoa",
+      "name": "lecture-16.pdf",
+      "size": 378533,
+      "url": "https://drive.google.com/file/d/1ho6dMv8etjkORflIF6p_aSNei40oDdoa/view?usp=sharing",
+      "folderId": "1okMUJhwyQT2IbzbXPd69sLTkbGLuo0uM"
+    },
+    "mechanics/lectures/lecture-17.pdf": {
+      "id": "1MdujRhgQ8LzaX09l1EIQLAJp6DQIU5Gi",
+      "name": "lecture-17.pdf",
+      "size": 742820,
+      "url": "https://drive.google.com/file/d/1MdujRhgQ8LzaX09l1EIQLAJp6DQIU5Gi/view?usp=sharing",
+      "folderId": "1okMUJhwyQT2IbzbXPd69sLTkbGLuo0uM"
+    },
+    "structure-material/exam/trial-exam-2026-solution.pdf": {
+      "id": "1oJaT5ynZk9_hE_aGgLGL187P98aHQkqw",
+      "name": "trial-exam-2026-solution.pdf",
+      "size": 849105,
+      "url": "https://drive.google.com/file/d/1oJaT5ynZk9_hE_aGgLGL187P98aHQkqw/view?usp=sharing",
+      "folderId": "178t2CCJEgL0yySDF38GKROyxf0zCQCDf"
+    },
+    "structure-material/handwritten/structure-material-handwritten-notes.pdf": {
+      "id": "1RgqYvGBwViJ1-vVcqMHGA1UinQq3Hhnx",
+      "name": "structure-material-handwritten-notes.pdf",
+      "size": 69401376,
+      "url": "https://drive.google.com/file/d/1RgqYvGBwViJ1-vVcqMHGA1UinQq3Hhnx/view?usp=sharing",
+      "folderId": "10Aw3Kv_w9lY-lXTrZGxVaIos5CpYykh2"
+    },
+    "structure-material/homework/home-01-elasticity-solution.pdf": {
+      "id": "17T5TIdmEzC1ljh1hD9jGWqxp1NZFuKE8",
+      "name": "home-01-elasticity-solution.pdf",
+      "size": 731331,
+      "url": "https://drive.google.com/file/d/17T5TIdmEzC1ljh1hD9jGWqxp1NZFuKE8/view?usp=sharing",
+      "folderId": "1iVimAIEsoWHzMFKGwR6AnqqQ8cOyZ9oO"
+    },
+    "structure-material/homework/home-02-fatigue-solution.pdf": {
+      "id": "1AlfmfWVdoKtJzmWO2rZsigwxiZqBVhfi",
+      "name": "home-02-fatigue-solution.pdf",
+      "size": 258944,
+      "url": "https://drive.google.com/file/d/1AlfmfWVdoKtJzmWO2rZsigwxiZqBVhfi/view?usp=sharing",
+      "folderId": "1iVimAIEsoWHzMFKGwR6AnqqQ8cOyZ9oO"
+    },
+    "structure-material/homework/home-03-composites-solution.pdf": {
+      "id": "1lR7Zl17Zh3q924bpbH2UYVBekz0TTqya",
+      "name": "home-03-composites-solution.pdf",
+      "size": 424341,
+      "url": "https://drive.google.com/file/d/1lR7Zl17Zh3q924bpbH2UYVBekz0TTqya/view?usp=sharing",
+      "folderId": "1iVimAIEsoWHzMFKGwR6AnqqQ8cOyZ9oO"
+    },
+    "structure-material/homework/home-04-buckling-solution.pdf": {
+      "id": "1y0nUPaNSc0T0LvnBCdGbYtouRi2l-Y0B",
+      "name": "home-04-buckling-solution.pdf",
+      "size": 443989,
+      "url": "https://drive.google.com/file/d/1y0nUPaNSc0T0LvnBCdGbYtouRi2l-Y0B/view?usp=sharing",
+      "folderId": "1iVimAIEsoWHzMFKGwR6AnqqQ8cOyZ9oO"
+    },
+    "structure-material/homework/home-05-fem-solution.pdf": {
+      "id": "1GHPRUSS2nG1CtkPPHhWhAEZigEHoNS0s",
+      "name": "home-05-fem-solution.pdf",
+      "size": 526775,
+      "url": "https://drive.google.com/file/d/1GHPRUSS2nG1CtkPPHhWhAEZigEHoNS0s/view?usp=sharing",
+      "folderId": "1iVimAIEsoWHzMFKGwR6AnqqQ8cOyZ9oO"
+    },
+    "structure-material/homework/home-06-structural-dynamics-solution.pdf": {
+      "id": "1XYum0tQm4TH-HnPbks9aEJ0YeY8ye6GO",
+      "name": "home-06-structural-dynamics-solution.pdf",
+      "size": 505267,
+      "url": "https://drive.google.com/file/d/1XYum0tQm4TH-HnPbks9aEJ0YeY8ye6GO/view?usp=sharing",
+      "folderId": "1iVimAIEsoWHzMFKGwR6AnqqQ8cOyZ9oO"
+    },
+    "structure-material/homework/hsb-45111-01-buckling-diagrams.pdf": {
+      "id": "1Gl6rDSfbmAHtpMyZ9BXsYYvL6TpERIb4",
+      "name": "hsb-45111-01-buckling-diagrams.pdf",
+      "size": 535019,
+      "url": "https://drive.google.com/file/d/1Gl6rDSfbmAHtpMyZ9BXsYYvL6TpERIb4/view?usp=sharing",
+      "folderId": "1iVimAIEsoWHzMFKGwR6AnqqQ8cOyZ9oO"
+    },
+    "structure-material/tutorials/tutorial-01-repetition.pdf": {
+      "id": "1EcAflAuwDCWMjMvNiqazte8RDRnZ2rBk",
+      "name": "tutorial-01-repetition.pdf",
+      "size": 790924,
+      "url": "https://drive.google.com/file/d/1EcAflAuwDCWMjMvNiqazte8RDRnZ2rBk/view?usp=sharing",
+      "folderId": "1s-jcQ96t22-FqV5bRUNMJR3RmyPTNfel"
+    },
+    "structure-material/tutorials/tutorial-02-elasticity.pdf": {
+      "id": "1aTYP8JF5tVN-Xvh6AHYxPR8xRnkSP2By",
+      "name": "tutorial-02-elasticity.pdf",
+      "size": 513445,
+      "url": "https://drive.google.com/file/d/1aTYP8JF5tVN-Xvh6AHYxPR8xRnkSP2By/view?usp=sharing",
+      "folderId": "1s-jcQ96t22-FqV5bRUNMJR3RmyPTNfel"
+    },
+    "structure-material/tutorials/tutorial-03-structural-design-elements.pdf": {
+      "id": "1nEIEJUvQ5ljKj5lYsr3pUWN98iIjbfbv",
+      "name": "tutorial-03-structural-design-elements.pdf",
+      "size": 468176,
+      "url": "https://drive.google.com/file/d/1nEIEJUvQ5ljKj5lYsr3pUWN98iIjbfbv/view?usp=sharing",
+      "folderId": "1s-jcQ96t22-FqV5bRUNMJR3RmyPTNfel"
+    },
+    "structure-material/tutorials/tutorial-04-composites.pdf": {
+      "id": "1bKGphgP84GbIIBYq9zkHlcHQHMORa6Zw",
+      "name": "tutorial-04-composites.pdf",
+      "size": 829569,
+      "url": "https://drive.google.com/file/d/1bKGphgP84GbIIBYq9zkHlcHQHMORa6Zw/view?usp=sharing",
+      "folderId": "1s-jcQ96t22-FqV5bRUNMJR3RmyPTNfel"
+    },
+    "structure-material/tutorials/tutorial-06-fem.pdf": {
+      "id": "1TcQB3cHCDBXMrgkbKDgw5yEDvJ2IaYLl",
+      "name": "tutorial-06-fem.pdf",
+      "size": 743282,
+      "url": "https://drive.google.com/file/d/1TcQB3cHCDBXMrgkbKDgw5yEDvJ2IaYLl/view?usp=sharing",
+      "folderId": "1s-jcQ96t22-FqV5bRUNMJR3RmyPTNfel"
+    }
+  }
+}
