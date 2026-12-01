@@ -2,6 +2,16 @@
 
 > 每次 Agent 完成资料入库、课程新增、故障修复或全站巡检后，在此文件顶部追加一条简洁记录。
 
+## 2026-12-01 · 阶段 3：新课程模块化构建脚手架与无人值守巡航上线
+
+- **新课程构建脚手架**：
+  - 新建 `_templates/course-notes/` (`package.json` 锁定 `katex@0.16.47`、`base.css`、`base.js`、`template.html`、`index.template.html`)；
+  - 新增 `scripts/build-notes.mjs` (KaTeX 预渲染、图片 base64 内嵌、侧栏目录与 hero 卡片自动生成) 与 `scripts/new-course.mjs` (一键脚手架)，并在外部临时目录端到端验证生成单文件 `course-notes.html` 通过；
+  - 升级 `scripts/check-site.mjs` (`--check-builds` 自动覆盖 `*/_build/notes/`) 与 `.github/workflows/verify.yml`，同步更新 `.agents/skills/add-course/SKILL.md` 与 `README.md`。
+- **本地投递与后台守护配置**：
+  - 建立本地 `_inbox/` (已忽略于 `.gitignore`) 及五门课子目录与 `README.txt`；
+  - 在 `~/.gemini/config/sidecars/` 创建 `Study Notes Inbox & Issue Watcher` (`stickydog-ops-watcher`，每 90 秒零模型消耗轮询本地 `_inbox/` 与 GitHub `agent-todo` Issues) 与 `Study Notes Drive Inbox & Weekly Audit` (`stickydog-weekly-audit`，每日 21:00 `Asia/Shanghai` 扫 Drive `_inbox` 并在周日执行全站巡检)。
+
 ## 2026-12-01 · 阶段 2：全量附件迁移至 Google Drive 与线上瑕疵修复
 
 - **Google Drive 托管落地**：

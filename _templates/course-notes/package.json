@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Shared KaTeX dependency for modular course-notes builds",
+  "dependencies": {
+    "katex": "0.16.47"
+  }
+}

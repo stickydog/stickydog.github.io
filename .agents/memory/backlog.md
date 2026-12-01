@@ -12,9 +12,9 @@
   - 在 Google Drive 创建根目录 `stickydog-study-notes/` (`_inbox/`、`courses/`、`_archive/`)
   - 将全部 89 个 PDF / PPTX / ZIP 附件 (共 235.59 MB) 迁移至 Google Drive 并更新 101 处页面链接，登记于 `.agents/memory/drive-manifest.json`
   - 修复 Notebook 03 静态内嵌图、Notebook 01–03 返回导航、笔记页 `"搜索本页…"` 文案与抽屉重叠、桁架动画窄屏溢出
-- [ ] **阶段 3：新课程模块化脚手架 + 后台无人值守巡航上线**
-  - 建立新课程通用源码模板与 KaTeX 预渲染构建脚本 (`_build/course-notes/` 脚手架)
-  - 配置本地轻量监听哨兵 Sidecar + 周度巡检自动化任务 (`sidecar.json`) 并完成端到端验收
+- [x] **阶段 3：新课程模块化脚手架 + 后台无人值守巡航上线** (2026-12-01 完成)
+  - 建立新课程通用源码模板与 KaTeX 预渲染构建脚本 (`_templates/course-notes/`、`scripts/build-notes.mjs`、`scripts/new-course.mjs`)
+  - 配置本地 `_inbox/`、轻量监听哨兵 Sidecar (`Study Notes Inbox & Issue Watcher`) 与每日晚间/周度巡检自动化任务 (`Study Notes Drive Inbox & Weekly Audit`)
 
 ---
 

@@ -104,12 +104,12 @@ for (const abs of allFiles) {
 const htmlFiles = allFiles.filter(f => f.endsWith('.html'));
 const managedHtmlFiles = htmlFiles.filter(f => {
   const rel = toRel(f);
-  if (rel.includes('/_build/')) return false;
+  if (rel.includes('/_build/') || rel.startsWith('_templates/')) return false;
   if (/^aerodynamics\/notebooks\/.*\.html$/.test(rel)) return false;
   return true;
 });
 const notebookHtmlFiles = htmlFiles.filter(f => /^aerodynamics\/notebooks\/.*\.html$/.test(toRel(f)));
-const buildSrcHtmlFiles = htmlFiles.filter(f => /\/_build\/exercises\/src\/.*\.html$/.test(toRel(f)));
+const buildSrcHtmlFiles = htmlFiles.filter(f => /\/_build\/(?:exercises|notes)\/src\/.*\.html$/.test(toRel(f)));
 
 // Cache IDs per HTML file for anchor validation
 const idsCache = new Map();
@@ -346,6 +346,30 @@ if (CHECK_BUILDS) {
       }
     } catch (err) {
       addError(relDir, `Build failed: ${err.stderr?.toString() || err.message}`);
+    } finally {
+      if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
+    }
+  }
+
+  const notesBuildDirs = allFiles
+    .filter(f => /\/_build\/notes\/course\.json$/.test(toRel(f)))
+    .map(f => path.dirname(f));
+
+  for (const ndir of notesBuildDirs) {
+    const relDir = toRel(ndir);
+    const outPath = path.resolve(ndir, '../../course-notes.html');
+    const tmpFile = path.join(os.tmpdir(), `verify-notes-${Date.now()}-${Math.random().toString(36).slice(2)}.html`);
+    try {
+      execFileSync(process.execPath, [path.join(ROOT, 'scripts/build-notes.mjs'), ndir, tmpFile], { cwd: ROOT, stdio: 'pipe' });
+      const builtNorm = fs.readFileSync(tmpFile, 'utf8').replace(/\r\n/g, '\n');
+      const committedNorm = fs.readFileSync(outPath, 'utf8').replace(/\r\n/g, '\n');
+      if (builtNorm !== committedNorm) {
+        addError(toRel(outPath), `Build output from ${relDir} differs from committed course-notes.html`);
+      } else {
+        console.log(`BUILD OK: ${toRel(outPath)} matches ${relDir}`);
+      }
+    } catch (err) {
+      addError(relDir, `Notes build failed: ${err.stderr?.toString() || err.message}`);
     } finally {
       if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
     }
