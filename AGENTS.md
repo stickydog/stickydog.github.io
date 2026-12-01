@@ -1,11 +1,11 @@
 # 网站维护与一致性规范 (AGENTS.md)
 
-> 本文件是 AI 助手维护本网站时必须遵守的规范。任何新增、修改、校对都要先读本文件，改完按"九、提交前自检"逐项核对。
-> 规则冲突时的优先级：用户当次的明确指令 > "十、维护铁律" > "二、术语" > 其余各节。本文件没写到的情况，照现有页面的做法办；现有页面之间也不一致时，标注"待确认"并在回复里告诉用户，不要自行定新规矩。
+> 本文件是 AI 助手维护本网站时必须遵守的规范。任何新增、修改、校对都要先读本文件与 `.agents/memory/` (`backlog.md`、`open-questions.md`、近期 `ops-log.md`)，改完必须运行 `node scripts/check-site.mjs --check-builds` 按"九、提交前自检"核对，并向 `.agents/memory/ops-log.md` 追加记录。
+> 规则冲突时的优先级：用户当次的明确指令 > "十、维护铁律" > "二、术语" > 其余各节。本文件没写到的情况，照现有页面的做法办；现有页面之间也不一致时，标注"待确认"并在回复里告诉用户 (同时记入 `.agents/memory/open-questions.md`)，不要自行定新规矩。
 
 ## 目录
 
-一、网站概况　二、术语　三、文字排版　四、公式　五、图与表　六、页面结构　七、样式与脚本　八、文件、命名与构建　九、提交前自检　十、维护铁律
+一、网站概况　二、术语　三、文字排版　四、公式　五、图与表　六、页面结构　七、样式与脚本　八、文件、命名与构建　九、提交前自检　十、维护铁律　十一、Agent 长期运营、记忆闭环与自动发布闸门
 
 ---
 
@@ -329,3 +329,24 @@ npm run build        # 生成 ../../exercises.html
 6. **只改形式不改含义**：不改变核心含义、事实、数据、结论；不破坏代码、链接、锚点、公式语法。
 7. **不删除、不重命名用户的文件和内容**，除非用户明确要求。
 8. **拿不准处标注待确认**，在回复中列出，不擅自改动。
+
+---
+
+## 十一、Agent 长期运营、记忆闭环与自动发布闸门
+
+### 1. 记忆与技能闭环
+- **开工必读**：`AGENTS.md`、`.agents/memory/backlog.md`、`.agents/memory/open-questions.md` 与 `.agents/memory/ops-log.md` 最近条目。
+- **按需调用技能**：日常运营优先遵循 `.agents/skills/` 下的专属 SOP (`add-material`、`add-course`、`site-audit`)。
+- **完工必做**：运行 `node scripts/check-site.mjs --check-builds` 通过全部检查，并向 `.agents/memory/ops-log.md` 顶部追加本次变更摘要；若出现待确认事项，写入 `.agents/memory/open-questions.md`。
+
+### 2. 大附件托管规范 (Google Drive + GitHub 分流)
+- **GitHub 保留**：HTML 页面、CSS/JS、页内 `<img>` 图片、轻量代码 (`.m`、`.ipynb`)、构建源码 (`_build/`) 与记忆/脚本文件。
+- **Google Drive 托管**：PDF 课件、手写笔记扫描件、ZIP 压缩包、PPTX 及其他大于 5 MB 的资料附件，统一存放在 Google Drive `stickydog-study-notes/courses/<课程目录名>/`，设为"知道链接的人可查看"只读权限。
+- **目录登记**：在对应课程 `<course>/index.html` 登记 Google Drive 链接，并在 `.tag` 中保留来源、页数与大小说明 (例如 `46 页 · 66 MB`)。
+
+### 3. 自动直推与安全降级红线
+- **允许直接推送 `main`**：常规资料入库、新增课程、合规文字/公式修订，且同时满足以下条件时，Agent 可直接提交并 `git push origin main`：
+  1. `node scripts/check-site.mjs --check-builds` 返回码为 `0`；
+  2. 未删除或重命名任何已有用户文件 (用户当次指令明确要求除外)；
+  3. 本次改动不含未解决的 "待确认" 内容或学术疑点。
+- **必须降级为分支 + PR (禁止直推 `main`)**：遇到删除/重命名旧文件、疑似原课件错误需要用户拍板、大范围跨课程重构、或质检脚本报错时，必须推送到新分支并创建 PR 说明原因，等待用户确认。

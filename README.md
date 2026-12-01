@@ -13,7 +13,11 @@ favicon.svg              网站图标
 assets/site.css          首页与课程目录页共用样式
 robots.txt               禁止搜索引擎收录
 .nojekyll                让 GitHub Pages 原样发布文件 (不经过 Jekyll 处理)
-AGENTS.md                维护与一致性规范 (术语、排版、页面结构、构建流程)
+AGENTS.md                维护与一致性规范 (术语、排版、页面结构、构建流程、运营闭环)
+.agents/memory/          Agent 动态记忆 (待办路线图、待确认清单、运营日志)
+.agents/skills/          Agent 专属运营 SOP (新增资料、新增课程、全站巡检)
+scripts/check-site.mjs   自动化质检脚本 (排版、术语、KaTeX、链接与构建校验)
+.github/workflows/       GitHub Actions 自动校验工作流
 
 aerodynamics/            每门课一个文件夹
   index.html             该课程的资料目录
