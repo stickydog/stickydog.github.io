@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="stickydog.github.io Agent 长期自动运营完整操作手册 (离线单文件版)。">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>网站自动运营操作手册 · 学习笔记</title>
+<style>
+:root{
+  --bg:#faf9f6; --fg:#1e1c19; --muted:#6a655c; --line:#e4e0d7;
+  --card:#ffffff; --accent:#1d4f7c; --accent-soft:#e8f0f8;
+  --code-bg:#f3f1ec; --warn-bg:#fff5e2; --warn-line:#d08a00;
+  --ok-bg:#eef6ee; --ok-line:#3f7d4a;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sans:"Noto Sans SC","Source Han Sans SC","PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1a1917; --fg:#ebe7df; --muted:#a29c92; --line:#383530;
+    --card:#23211e; --accent:#8db7e0; --accent-soft:#22303d;
+    --code-bg:#25231f; --warn-bg:#2c2416; --warn-line:#d08a00;
+    --ok-bg:#1f2a20; --ok-line:#6fb07a;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--serif);
+  font-size:16.5px;
+  line-height:1.8;
+}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 64px}
+.crumb{
+  display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;
+  font-family:var(--sans);font-size:14px;color:var(--muted);
+  margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line);
+}
+header.hero{margin-bottom:26px}
+.kicker{
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--accent);margin:0 0 6px;font-weight:600;
+}
+h1{
+  font-family:var(--serif);font-size:28px;line-height:1.3;margin:0 0 8px;
+}
+.lead{color:var(--muted);font-family:var(--sans);font-size:14.5px;margin:0}
+nav.toc{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:14px 18px;margin:20px 0 30px;font-family:var(--sans);font-size:14.5px;
+}
+nav.toc strong{display:block;margin-bottom:8px;font-size:14px;color:var(--fg)}
+nav.toc ol{margin:0;padding-left:20px}
+nav.toc li{margin:4px 0}
+section.part{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-size:22px;margin:0 0 12px;color:var(--fg)}
+h3{font-family:var(--sans);font-size:16.5px;margin:22px 0 8px;color:var(--accent)}
+p{margin:8px 0 12px}
+ul,ol{margin:8px 0 14px;padding-left:22px}
+li{margin:5px 0}
+kbd{
+  display:inline-block;padding:1px 7px;margin:0 2px;
+  font-family:var(--sans);font-size:13px;font-weight:600;
+  color:var(--fg);background:var(--card);border:1px solid var(--line);
+  border-bottom-width:2px;border-radius:5px;
+}
+code{
+  font-family:var(--mono);font-size:.88em;
+  background:var(--code-bg);padding:1px 5px;border-radius:4px;
+  word-break:break-word;
+}
+pre{
+  background:var(--code-bg);border:1px solid var(--line);border-radius:8px;
+  padding:12px 14px;overflow-x:auto;margin:10px 0 16px;
+  font-family:var(--mono);font-size:13.5px;line-height:1.6;
+}
+pre code{background:none;padding:0;font-size:inherit;word-break:normal}
+.callout{
+  border-left:3.5px solid var(--accent);background:var(--accent-soft);
+  padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0;
+  font-family:var(--sans);font-size:14.5px;
+}
+.callout.warn{border-left-color:var(--warn-line);background:var(--warn-bg)}
+.callout.ok{border-left-color:var(--ok-line);background:var(--ok-bg)}
+.table-wrap{overflow-x:auto;margin:12px 0 18px}
+table{
+  width:100%;border-collapse:collapse;font-family:var(--sans);font-size:14px;
+  background:var(--card);border:1px solid var(--line);
+}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{background:var(--code-bg);font-weight:600}
+tr:last-child td{border-bottom:none}
+footer{
+  margin-top:42px;padding-top:16px;border-top:1px solid var(--line);
+  font-family:var(--sans);font-size:13.5px;color:var(--muted);
+}
+@media (max-width:640px){
+  .wrap{padding:18px 14px 48px}
+  h1{font-size:23px}
+  h2{font-size:19px}
+}
+@media print{
+  body{background:#fff;color:#000;font-size:11pt}
+  .crumb{display:none}
+  nav.toc,table,.callout{break-inside:avoid}
+  a{color:#000;text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="crumb" aria-label="导航">
+    <a href="../">← 首页</a>
+    <a href="ops-manual.md">Markdown 源码</a>
+    <a href="../AGENTS.md">AGENTS.md 规范</a>
+    <a href="../.agents/memory/ops-log.md">运营日志</a>
+  </nav>
+
+  <header class="hero">
+    <p class="kicker">stickydog.github.io · Operations Manual</p>
+    <h1>网站自动运营操作手册 (离线单文件版)</h1>
+    <p class="lead">面向日常电脑 + 平板高频学习与网站维护场景：一次初始化、五大高频日常操作 SOP、PR 安全确认流程、红线与排障速查。</p>
+  </header>
+
+  <nav class="toc" aria-label="目录">
+    <strong>快速导航</strong>
+    <ol>
+      <li><a href="#sec-0">第 0 部分：一次性初始化 (只需做 1 次，约 3 分钟)</a></li>
+      <li><a href="#sec-1">第 1 部分：日常 5 大高频操作 SOP</a></li>
+      <li><a href="#sec-2">第 2 部分：如何验收结果 &amp; 处理安全降级 PR</a></li>
+      <li><a href="#sec-3">第 3 部分：防踩坑 4 条红线 &amp; 常见排障</a></li>
+      <li><a href="#sec-4">第 4 部分：所有关键入口速查表</a></li>
+    </ol>
+  </nav>
+
+  <section class="part" id="sec-0">
+    <h2>第 0 部分：一次性初始化 (只需做 1 次，约 3 分钟)</h2>
+    <p>完成下面 5 步后，整套自动运营系统即进入长期无人值守状态。</p>
+
+    <h3>0.1 绑定 Antigravity 项目工作区</h3>
+    <ol>
+      <li>打开 Antigravity 桌面应用，在<strong>左侧边栏</strong>点击 <kbd>Projects</kbd>。</li>
+      <li>点击添加 / 打开本地项目，选中目录：<br><code>C:\Users\Administrator\.gemini\antigravity\scratch\stickydog.github.io</code></li>
+      <li>绑定后，以后只要在该项目下新开对话或触发后台任务，系统都会自动读取 <code>AGENTS.md</code> 与 <code>.agents/skills/</code>。</li>
+    </ol>
+
+    <h3>0.2 开启后台常驻与任务通知</h3>
+    <ol>
+      <li>在 Antigravity <strong>左侧边栏底部</strong>点击 <kbd>Settings</kbd>。</li>
+      <li>找到 <strong>App Settings</strong> 区域：打开 <kbd>Run in background</kbd> 开关 (点右上角关闭窗口后仍缩进系统托盘巡航)；如需要可按需打开 <kbd>Keep computer awake</kbd>。</li>
+      <li>找到 <strong>Notifications</strong> 区域，打开任务完成系统通知开关，以后后台任务完成或提 PR 时会自动弹窗提醒。</li>
+    </ol>
+
+    <h3>0.3 启用两个后台自动化任务</h3>
+    <ol>
+      <li>打开 Antigravity <strong>Automations</strong> 管理面板 (左侧边栏点击 <kbd>Scheduled Tasks / Automations</kbd>，或在对话中点击 <code>sidecar://dashboard</code> 链接)。</li>
+      <li>找到 <strong><code>Study Notes Inbox &amp; Issue Watcher</code></strong> (90 秒轻量监听，空转零模型消耗)：点击 <kbd>Enable</kbd> 启用开关；若提示选择工作区，绑定 <code>stickydog.github.io</code>。</li>
+      <li>找到 <strong><code>Study Notes Drive Inbox &amp; Weekly Audit</code></strong> (每晚 21:00 扫 Google Drive <code>_inbox</code> + 周日晚全站体检)：点击 <kbd>Enable</kbd> 启用开关。</li>
+    </ol>
+
+    <h3>0.4 在 GitHub 仓库创建 <code>agent-todo</code> 标签</h3>
+    <ol>
+      <li>浏览器打开 <a href="https://github.com/stickydog/stickydog.github.io/labels" target="_blank" rel="noopener">GitHub Labels 页面</a>。</li>
+      <li>点击页面右上角绿色按钮 <kbd>New label</kbd>。</li>
+      <li>在 <strong>Label name</strong> 输入框填写：<code>agent-todo</code> (严格小写、中间连字符)。</li>
+      <li>选择任意颜色，点击绿色按钮 <kbd>Create label</kbd>。</li>
+    </ol>
+
+    <h3>0.5 固定两个常用投递入口 (强烈建议)</h3>
+    <ul>
+      <li><strong>电脑端投递箱</strong>：在 Windows 文件资源管理器地址栏打开 <code>C:\Users\Administrator\.gemini\antigravity\scratch\stickydog.github.io\_inbox</code>，退回上一级右键点击 <code>_inbox</code> → 点击 <kbd>固定到快速访问</kbd>。</li>
+      <li><strong>平板 / 手机端投递箱</strong>：打开 Google Drive <a href="https://drive.google.com/drive/folders/19i3qgru-TLcOMlPzVWzZkjEgQwWitajV" target="_blank" rel="noopener"><code>_inbox</code> 文件夹</a>，点顶部文件夹名右侧菜单加星标，方便 iPad GoodNotes 导出时一键选到。</li>
+    </ul>
+  </section>
+
+  <section class="part" id="sec-1">
+    <h2>第 1 部分：日常 5 大高频操作 SOP</h2>
+
+    <h3>场景 1：电脑刚下载了新课件 PDF / 习题解答 / 代码 (最高频)</h3>
+    <ol>
+      <li>打开资源管理器，点击左侧快速访问里的 <code>_inbox</code>，双击进入对应课程子目录 (<code>aerodynamics</code>、<code>flight-dynamics</code>、<code>mechanics</code>、<code>structure-material</code>、<code>introduction-to-aeronautics</code>)。</li>
+      <li>把新下载的文件<strong>直接拖进该课程子目录</strong>。</li>
+      <li><strong>决定是否新建 <code>todo.txt</code></strong>：
+        <ul>
+          <li><strong>只需登记上传下载</strong>：什么都不用写，拖完关窗口即可。</li>
+          <li><strong>需要整理进笔记 / 习题页</strong>：等所有文件都拷贝完毕后，在同目录右键 → <kbd>新建</kbd> → <kbd>文本文档</kbd> 命名为 <code>todo.txt</code>，写入 1–2 句需求并保存：</li>
+        </ul>
+      </li>
+    </ol>
+    <pre><code>把刚拖进来的 lecture-09.pdf 整理成笔记对应章节，PDF 上传到 Google Drive 课件区，核对符号与术语表。</code></pre>
+    <div class="callout ok">
+      <strong>后台自动闭环</strong>：哨兵每 90 秒扫一次 <code>_inbox</code>，文件连续 10 秒稳定后自动唤醒 Agent → 大附件 (PDF / PPTX / ZIP) 传至 Google Drive 并登记到 <code>drive-manifest.json</code> → 小代码进 Git → 按需预渲染 KaTeX → 跑 <code>node scripts/check-site.mjs --check-builds</code> 全绿后直推 <code>main</code> 上线并清理 <code>_inbox</code>。
+    </div>
+
+    <h3>场景 2：在 iPad (如 GoodNotes) 导出手写笔记</h3>
+    <ol>
+      <li>在 GoodNotes 打开笔记本，点右上角分享按钮 → 点击 <kbd>全部导出</kbd> → 格式选 <strong>PDF</strong> → 点击 <kbd>导出</kbd>。</li>
+      <li>共享面板选择 <strong>Google Drive</strong> → 底部路径选 <code>我的云端硬盘</code> → <code>stickydog-study-notes</code> → <code>_inbox</code> (可新建同名课程文件夹)。</li>
+      <li>点右上角 <kbd>上传</kbd>。</li>
+      <li>每天 <strong>21:00</strong> 定时任务会自动扫 Drive <code>_inbox</code> 并上线；若想立刻上线，发一条带 <code>agent-todo</code> 标签的 GitHub Issue 即可在 1–2 分钟内唤醒。</li>
+    </ol>
+
+    <h3>场景 3：复习看网站时发现笔误 / 术语错 / 想加勘误</h3>
+    <ol>
+      <li>打开 <a href="https://github.com/stickydog/stickydog.github.io/issues" target="_blank" rel="noopener">GitHub Issues 页面</a>，点击右上角绿色按钮 <kbd>New issue</kbd>。</li>
+      <li>填写 <strong>Title</strong> (例如 <code>飞行力学 §4.2 俯仰力矩正负号勘误</code>) 与具体修改说明 (支持直接粘贴截图)。</li>
+      <li>在页面右侧栏点击 <kbd>Labels</kbd> → 勾选 <code>agent-todo</code> → 点击空白处收起。</li>
+      <li>点击右下角绿色按钮 <kbd>Create</kbd>，1–2 分钟内后台自动改完过检上线并在 Issue 下回复。</li>
+    </ol>
+    <pre><code>位置：structure-material/exercises.html#t4
+修改：补充说明此处屈曲系数查 HSB 表格第 X 页，原课件漏写系数 2。</code></pre>
+
+    <h3>场景 4：新学期开一门全新课程 (自动启用模块化脚手架)</h3>
+    <ol>
+      <li>打开 <code>_inbox</code>，右键 <kbd>新建文件夹</kbd>，用全小写英文 + 连字符命名 (如 <code>propulsion</code>)。</li>
+      <li>把首批课件全部拖进这个新文件夹。</li>
+      <li>最后在同目录新建 <code>todo.txt</code>，写明英文名、中文名、首页排序与首批处理要求：</li>
+    </ol>
+    <pre><code>新增课程：Propulsion 推进原理
+首页排序：放在 Introduction to Aeronautics 之后
+需求：用模块化脚手架初始化课程目录与第 1–2 章笔记，原始 PDF 全部托管至 Google Drive。</code></pre>
+
+    <h3>场景 5：要做重型创意页面 (如新做一个交互动画 / 大改版)</h3>
+    <p>打开 Antigravity → 确认当前项目是 <code>stickydog.github.io</code> → 点左侧栏 <kbd>New Conversation</kbd> 直接对话即可 (Agent 会自动读取 <code>AGENTS.md</code> 与记忆文件，无需重讲背景)。</p>
+  </section>
+
+  <section class="part" id="sec-2">
+    <h2>第 2 部分：如何验收结果 &amp; 处理安全降级 PR</h2>
+    <ul>
+      <li><strong>查流水账</strong>：查看仓库 <a href="../.agents/memory/ops-log.md">ops-log.md</a> 顶部最新条目。</li>
+      <li><strong>查 CI 状态</strong>：查看 <a href="https://github.com/stickydog/stickydog.github.io/actions" target="_blank" rel="noopener">GitHub Actions (Verify Site)</a> 绿色对勾。</li>
+    </ul>
+
+    <div class="callout warn">
+      <strong>何时自动刹车提 PR？</strong> 当涉及删除/重命名原有文件、课件结论存在 "待确认" 疑点，或质检脚本报错时，Agent 禁止直推 <code>main</code>，会自动推到分支提 PR 并记入 <code>open-questions.md</code>。
+    </div>
+
+    <ol>
+      <li>打开 <a href="https://github.com/stickydog/stickydog.github.io/pulls" target="_blank" rel="noopener">GitHub Pull requests</a>，点进对应 PR。</li>
+      <li>在 <strong>Conversation</strong> 看说明，或点顶部 <kbd>Files changed</kbd> 看 diff。</li>
+      <li>同意上线 → 切回 <strong>Conversation</strong> 拉到底部点击 <kbd>Merge pull request</kbd> → <kbd>Confirm merge</kbd>；要继续改 → 留评论点 <kbd>Comment</kbd>；放弃 → 点 <kbd>Close pull request</kbd>。</li>
+    </ol>
+  </section>
+
+  <section class="part" id="sec-3">
+    <h2>第 3 部分：防踩坑 4 条红线 &amp; 常见排障</h2>
+    <ol>
+      <li><strong>不要手改本地仓库一半扔着不提交</strong>：如需手动改仓库文件，先去 Automations 关掉监听开关 → 改完立刻 <code>git commit &amp; push</code> → 再重新打开开关。</li>
+      <li><strong>批量拖文件时最后放 <code>todo.txt</code></strong>：先把 5–10 个课件全部拖进 <code>_inbox/&lt;课程&gt;/</code>，最后再建 <code>todo.txt</code>，确保整批一次触发。</li>
+      <li><strong>不要手动在 Google Drive 改名或删旧文件</strong>：<code>drive-manifest.json</code> 与网站外链绑定了 File ID；替换旧 PDF 请交给 Agent 用 <code>gdrive mutate update</code> 原位更新。</li>
+      <li><strong>不要往 Drive <code>courses/</code> 放隐私个人文档</strong>：该目录设为 "知道链接的人只读"，私密待处理文件仅放 <code>_inbox/</code> 或 <code>_archive/</code>。</li>
+    </ol>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>现象</th><th>常见原因</th><th>解决办法</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>丢文件进 <code>_inbox</code> 过 3 分钟无反应</td>
+            <td>Antigravity 未在后台运行、监听开关未启，或处于 10 分钟防并发冷却期</td>
+            <td>确认 <strong>Run in background</strong> 与 Automations 开关已开；查日志 <code>C:\Users\Administrator\.gemini\antigravity\sidecar_data\stickydog-ops-watcher\logs\</code></td>
+          </tr>
+          <tr>
+            <td>推送完刷新网页还是旧内容</td>
+            <td>GitHub Pages 构建有约 1 分钟延迟或浏览器缓存</td>
+            <td>等待 60 秒后按 <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> 强制刷新</td>
+          </tr>
+          <tr>
+            <td>某次自动更新想立刻撤回</td>
+            <td>需回滚最近一次提交</td>
+            <td>发一条 <code>agent-todo</code> Issue 写 "回滚最新一次提交"，或在对话里说 "回滚最近一次 Commit 并推送"</td>
+          </tr>
+          <tr>
+            <td>电脑关机期间在手机发了 Issue</td>
+            <td>关机时本机哨兵暂停</td>
+            <td>下次开机打开 Antigravity 后，90 秒内哨兵会自动补扫处理，不会漏单</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="part" id="sec-4">
+    <h2>第 4 部分：所有关键入口速查表</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>用途</th><th>入口 / 路径</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>线上学习网站</td><td><a href="https://stickydog.github.io/" target="_blank" rel="noopener">https://stickydog.github.io/</a></td></tr>
+          <tr><td>GitHub 仓库主页</td><td><a href="https://github.com/stickydog/stickydog.github.io" target="_blank" rel="noopener">stickydog/stickydog.github.io</a></td></tr>
+          <tr><td>GitHub 提任务 (Issues)</td><td><a href="https://github.com/stickydog/stickydog.github.io/issues" target="_blank" rel="noopener">Issues 列表</a></td></tr>
+          <tr><td>GitHub 标签管理 (建 <code>agent-todo</code>)</td><td><a href="https://github.com/stickydog/stickydog.github.io/labels" target="_blank" rel="noopener">Labels 管理</a></td></tr>
+          <tr><td>GitHub 自动质检记录 (Actions)</td><td><a href="https://github.com/stickydog/stickydog.github.io/actions" target="_blank" rel="noopener">Verify Site 工作流</a></td></tr>
+          <tr><td>Antigravity 自动化面板</td><td>左侧边栏 <strong>Automations</strong> (<code>sidecar://dashboard</code>)</td></tr>
+          <tr><td>电脑端本地投递箱</td><td><code>C:\Users\Administrator\.gemini\antigravity\scratch\stickydog.github.io\_inbox</code></td></tr>
+          <tr><td>Google Drive 根目录 (<code>stickydog-study-notes</code>)</td><td><a href="https://drive.google.com/drive/folders/13kHiBGwKC-iTv1dTSAoNCCaeLWoZVnSp" target="_blank" rel="noopener">打开根目录</a></td></tr>
+          <tr><td>Google Drive 投递箱 (<code>_inbox</code>)</td><td><a href="https://drive.google.com/drive/folders/19i3qgru-TLcOMlPzVWzZkjEgQwWitajV" target="_blank" rel="noopener">打开 _inbox</a></td></tr>
+          <tr><td>Google Drive 公开附件库 (<code>courses</code>)</td><td><a href="https://drive.google.com/drive/folders/1Tom0VNFTCO68OA7rRtGyhb5gl7sfUkMg" target="_blank" rel="noopener">打开 courses</a></td></tr>
+          <tr><td>Google Drive 归档目录 (<code>_archive</code>)</td><td><a href="https://drive.google.com/drive/folders/1mEQHFVbCmVrz58tYT-5y0vHkK6rvTG0Y" target="_blank" rel="noopener">打开 _archive</a></td></tr>
+          <tr><td>仓库核心规范与记忆</td><td><a href="../AGENTS.md">AGENTS.md</a> · <a href="../.agents/memory/ops-log.md">ops-log.md</a> · <a href="../.agents/memory/backlog.md">backlog.md</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    最后更新：2026-12-01 · 离线单文件版本 (零外部依赖，可直接双击打开或打印为 PDF) · <a href="https://github.com/stickydog/stickydog.github.io">源文件</a>
+  </footer>
+</div>
+</body>
+</html>

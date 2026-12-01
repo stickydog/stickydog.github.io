@@ -302,7 +302,7 @@ for (const abs of notebookHtmlFiles) {
 // 5. Markdown docs checks (AGENTS.md, README.md, .agents/memory/*.md, .agents/skills/*/SKILL.md)
 const mdFiles = allFiles.filter(f => {
   const rel = toRel(f);
-  return rel === 'AGENTS.md' || rel === 'README.md' || /^\.agents\/(memory|skills)\/.*\.md$/.test(rel);
+  return rel === 'AGENTS.md' || rel === 'README.md' || /^\.agents\/(memory|skills)\/.*\.md$/.test(rel) || /^docs\/.*\.md$/.test(rel);
 });
 for (const abs of mdFiles) {
   const rel = toRel(abs);

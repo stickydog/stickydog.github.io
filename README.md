@@ -20,6 +20,8 @@ _templates/course-notes/ 新课程笔记共用模板与 KaTeX 基础样式脚本
 scripts/build-notes.mjs  新课程笔记构建脚本 (KaTeX 预渲染、内嵌图片、生成目录与卡片)
 scripts/new-course.mjs   新课程一键脚手架脚本
 scripts/check-site.mjs   自动化质检脚本 (排版、术语、KaTeX、链接与构建校验)
+docs/ops-manual.md       Agent 自动运营完整操作手册 (Markdown 源码)
+docs/ops-manual.html     Agent 自动运营完整操作手册 (离线单文件 HTML 版)
 .github/workflows/       GitHub Actions 自动校验工作流
 
 aerodynamics/            每门课一个文件夹
