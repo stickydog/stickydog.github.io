@@ -30,14 +30,12 @@
    - 如希望长时间挂机不中断，可按需打开 **Keep computer awake**。
 3. 找到 **Notifications** 区域，打开任务完成系统通知开关 (以后 Agent 自动上线或发 PR 时，桌面右下角会弹出提示)。
 
-### 0.3 启用两个后台自动化任务
+### 0.3 启用后台轻量监听哨兵 (巡检与体检已改为手动执行)
 1. 打开 Antigravity **Scheduled Tasks / Automations** 管理面板 (可在对话中通过 `sidecar://dashboard` 跳转，或在左侧边栏直接点击 **Automations**)。
-2. 找到 **`Study Notes Inbox & Issue Watcher`** (90 秒轻量监听，空转零消耗)：
+2. 找到 **`Study Notes Inbox & Issue Watcher`** (90 秒轻量监听，空转零消耗，平时不会新建对话或弹窗通知)：
    - 点击对应的 **Enable (启用)** 开关；
    - 如果界面提示绑定工作区，选择 `C:\Users\Administrator\.gemini\antigravity\scratch\stickydog.github.io`。
-3. 找到 **`Study Notes Drive Inbox & Weekly Audit`** (每晚 21:00 扫 Google Drive `_inbox` + 每周日晚全站体检)：
-   - 点击对应的 **Enable (启用)** 开关；
-   - 确认工作区指向 `stickydog.github.io`。
+3. **Google Drive `_inbox` 巡检与全站体检**：已改为按需手动执行，不再每日 21:00 定时新建对话；需要巡检或体检时，在对话中运行 `/patrol-and-audit` 或直接告知 Agent 即可。
 
 ### 0.4 在 GitHub 仓库创建 `agent-todo` 标签
 1. 浏览器打开 [GitHub Labels 页面](https://github.com/stickydog/stickydog.github.io/labels)。
@@ -80,9 +78,9 @@
 2. 格式选择 **PDF** → 点击 **导出 (Export)** → 在共享面板中选择 **Google Drive (云端硬盘)**。
 3. 点击底部目标位置，依次选择 **`我的云端硬盘` → `stickydog-study-notes` → `_inbox`** (若想指定课程，可点右上角新建文件夹图标，直接建同名课程文件夹如 `aerodynamics`)。
 4. 点击右上角 **上传 (Upload)**。
-5. **触发时机**：
-   - **默认省心模式**：每天 **21:00** 定时任务会自动扫 Drive `_inbox`，帮你归档进 `courses/` 并更新网站；
-   - **想立刻上线**：在手机或电脑打开 GitHub 发一条带 `agent-todo` 标签的 Issue (写一句 "处理 Google Drive `_inbox` 里刚传的空气动力学手写笔记")，1–2 分钟内即会唤醒处理。
+5. **触发时机 (按需手动或 Issue 唤醒)**：
+   - **手动巡检**：在 Antigravity 对话中调用 `/patrol-and-audit` 或直接让 Agent 扫描 Google Drive `_inbox`，即可按流程归档进 `courses/` 并更新网站；
+   - **远程/随时唤醒**：在手机或电脑打开 GitHub 发一条带 `agent-todo` 标签的 Issue (写一句 "处理 Google Drive `_inbox` 里刚传的空气动力学手写笔记")，1–2 分钟内即会唤醒处理。
 
 ### 场景 3：复习看网站时发现公式笔误 / 术语错 / 想加勘误
 

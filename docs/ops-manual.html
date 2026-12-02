@@ -158,11 +158,11 @@ footer{
       <li>找到 <strong>Notifications</strong> 区域，打开任务完成系统通知开关，以后后台任务完成或提 PR 时会自动弹窗提醒。</li>
     </ol>
 
-    <h3>0.3 启用两个后台自动化任务</h3>
+    <h3>0.3 启用后台轻量监听哨兵 (巡检与体检已改为手动执行)</h3>
     <ol>
       <li>打开 Antigravity <strong>Automations</strong> 管理面板 (左侧边栏点击 <kbd>Scheduled Tasks / Automations</kbd>，或在对话中点击 <code>sidecar://dashboard</code> 链接)。</li>
-      <li>找到 <strong><code>Study Notes Inbox &amp; Issue Watcher</code></strong> (90 秒轻量监听，空转零模型消耗)：点击 <kbd>Enable</kbd> 启用开关；若提示选择工作区，绑定 <code>stickydog.github.io</code>。</li>
-      <li>找到 <strong><code>Study Notes Drive Inbox &amp; Weekly Audit</code></strong> (每晚 21:00 扫 Google Drive <code>_inbox</code> + 周日晚全站体检)：点击 <kbd>Enable</kbd> 启用开关。</li>
+      <li>找到 <strong><code>Study Notes Inbox &amp; Issue Watcher</code></strong> (90 秒轻量监听，空转零模型消耗，平时不会新建对话或弹窗通知)：点击 <kbd>Enable</kbd> 启用开关；若提示选择工作区，绑定 <code>stickydog.github.io</code>。</li>
+      <li><strong>Google Drive <code>_inbox</code> 巡检与全站体检</strong>：已改为按需手动执行，不再每日 21:00 定时新建对话；需要时在对话中调用 <code>/patrol-and-audit</code> 或直接告知 Agent 即可。</li>
     </ol>
 
     <h3>0.4 在 GitHub 仓库创建 <code>agent-todo</code> 标签</h3>
@@ -204,7 +204,7 @@ footer{
       <li>在 GoodNotes 打开笔记本，点右上角分享按钮 → 点击 <kbd>全部导出</kbd> → 格式选 <strong>PDF</strong> → 点击 <kbd>导出</kbd>。</li>
       <li>共享面板选择 <strong>Google Drive</strong> → 底部路径选 <code>我的云端硬盘</code> → <code>stickydog-study-notes</code> → <code>_inbox</code> (可新建同名课程文件夹)。</li>
       <li>点右上角 <kbd>上传</kbd>。</li>
-      <li>每天 <strong>21:00</strong> 定时任务会自动扫 Drive <code>_inbox</code> 并上线；若想立刻上线，发一条带 <code>agent-todo</code> 标签的 GitHub Issue 即可在 1–2 分钟内唤醒。</li>
+      <li>需要处理时，在 Antigravity 对话中调用 <code>/patrol-and-audit</code> (或直接告知 Agent) 手动巡检 Drive <code>_inbox</code> 并上线；若想远程唤醒，发一条带 <code>agent-todo</code> 标签的 GitHub Issue 即可在 1–2 分钟内处理。</li>
     </ol>
 
     <h3>场景 3：复习看网站时发现笔误 / 术语错 / 想加勘误</h3>
@@ -315,7 +315,7 @@ footer{
   </section>
 
   <footer>
-    最后更新：2026-12-01 · 离线单文件版本 (零外部依赖，可直接双击打开或打印为 PDF) · <a href="https://github.com/stickydog/stickydog.github.io">源文件</a>
+    最后更新：2026-12-02 · 离线单文件版本 (零外部依赖，可直接双击打开或打印为 PDF) · <a href="https://github.com/stickydog/stickydog.github.io">源文件</a>
   </footer>
 </div>
 </body>

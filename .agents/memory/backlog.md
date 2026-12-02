@@ -14,7 +14,7 @@
   - 修复 Notebook 03 静态内嵌图、Notebook 01–03 返回导航、笔记页 `"搜索本页…"` 文案与抽屉重叠、桁架动画窄屏溢出
 - [x] **阶段 3：新课程模块化脚手架 + 后台无人值守巡航上线** (2026-12-01 完成)
   - 建立新课程通用源码模板与 KaTeX 预渲染构建脚本 (`_templates/course-notes/`、`scripts/build-notes.mjs`、`scripts/new-course.mjs`)
-  - 配置本地 `_inbox/`、轻量监听哨兵 Sidecar (`Study Notes Inbox & Issue Watcher`) 与每日晚间/周度巡检自动化任务 (`Study Notes Drive Inbox & Weekly Audit`)
+  - 配置本地 `_inbox/`、轻量监听哨兵 Sidecar (`Study Notes Inbox & Issue Watcher`) 与每日晚间/周度巡检自动化任务 (`Study Notes Drive Inbox & Weekly Audit`) (2026-12-02 已停用每日定时任务，改为手动技能 `/patrol-and-audit`)
 
 ---
 

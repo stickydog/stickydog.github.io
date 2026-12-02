@@ -2,6 +2,12 @@
 
 > 每次 Agent 完成资料入库、课程新增、故障修复或全站巡检后，在此文件顶部追加一条简洁记录。
 
+## 2026-12-02 · 每日巡检定时任务改为手动执行
+
+- **停用每日定时新建对话任务**：移除 `~/.gemini/config/sidecars/stickydog-weekly-audit/sidecar.json` (`Study Notes Drive Inbox & Weekly Audit`)，消除每日 21:00 自动新建对话与弹窗通知；保留轻量事件监听哨兵 `Study Notes Inbox & Issue Watcher` (仅本地 `_inbox/` 或 `agent-todo` Issue 触发)。
+- **新增手动技能**：新建 `.agents/skills/patrol-and-audit/SKILL.md`，支持按需通过 `/patrol-and-audit` 或对话指令手动巡检 Google Drive `_inbox`、本地 `_inbox/`、GitHub `agent-todo` Issues 及执行全站体检。
+- **文档同步**：更新 `docs/ops-manual.md`、`docs/ops-manual.html`、`index.html` 页脚日期及 `.agents/memory/backlog.md`。
+
 ## 2026-12-01 · 新增自动运营操作手册 (Markdown 与离线 HTML)
 
 - 新增 `docs/ops-manual.md` 与零外部依赖的单文件离线版 `docs/ops-manual.html` (含一次初始化、五大高频日常 SOP、PR 人工确认流程、四条红线与排障速查表)。
