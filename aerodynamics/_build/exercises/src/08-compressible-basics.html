@@ -1,0 +1,341 @@
+<section class="set" id="p5-1" data-short="Ch. 14 可压缩流基础">
+<h2 class="set-title"><span class="set-num">第五部分 · Ch. 14</span>可压缩性、声速、Mach 数与等熵流动<span class="set-src">Anderson Ch. 1, 7, 8 · 13 题</span></h2>
+<p class="lead">聚焦可压缩流动的热力学与等熵基础：包含动压与 Mach 数的关系 (Prob. 1.29)、等温与等熵压缩性 (Prob. 7.6)、等熵压力-密度-速度换算及不可压缩 Bernoulli 误用误差对比 (Prob. 7.4, 7.9–7.12)、声速与特征 Mach 数 / 总压总温计算 (Prob. 8.1, 8.3, 8.6, 8.19) 以及亚声速可压缩 Pitot 管测速 (Prob. 8.11, 8.13)。对应课程笔记第 14 章。</p>
+
+<article class="task" id="prob-1-29" data-level="core">
+<h3><span class="tno">Prob. 1.29</span>动压用静压与 Mach 数表示</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch14-4">笔记 §14.4 Mach 数 →</a>
+</div>
+<div class="q">
+  <p>Derive an expression for dynamic pressure in terms of pressure and the Mach number.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>由动压 (dynamic pressure) 的定义，对于来流或任意当地状态有</p>
+\[q_\infty = \frac{1}{2}\rho_\infty V_\infty^2\]
+<p>对于量热完全气体 (calorically perfect gas)，声速满足</p>
+\[a_\infty^2 = \gamma R T_\infty = \frac{\gamma p_\infty}{\rho_\infty} \quad \Longrightarrow \quad \rho_\infty = \frac{\gamma p_\infty}{a_\infty^2}\]
+<p>其中利用了理想气体状态方程 \(p_\infty = \rho_\infty R T_\infty\)。将 \(\rho_\infty\) 代入动压定义式，并引入 Mach 数 \(M_\infty = V_\infty / a_\infty\)：</p>
+\[q_\infty = \frac{1}{2}\left(\frac{\gamma p_\infty}{a_\infty^2}\right)V_\infty^2 = \frac{1}{2}\gamma p_\infty \left(\frac{V_\infty}{a_\infty}\right)^2 = \frac{1}{2}\gamma p_\infty M_\infty^2\]
+<p>对流场中任意当地点同样成立：\(q = \frac{1}{2}\gamma p M^2\)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>该式在可压缩空气动力学中极其常用：可压缩压力系数的通用形式 \(C_p = \dfrac{p - p_\infty}{\frac{1}{2}\gamma p_\infty M_\infty^2} = \dfrac{2}{\gamma M_\infty^2}\left(\dfrac{p}{p_\infty} - 1\right)\) 正是由它直接导出 (见笔记 §14.6)。</li>
+  <li>物理上它说明，高空高速飞行器虽然大气密度 \(\rho_\infty\) 很低，但只要保持相同的静压 \(p_\infty\) 与 Mach 数 \(M_\infty\) (即相同的"动压走廊")，结构承受的气动载荷与温度无关。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-7-4" data-level="practice">
+<h3><span class="tno">Prob. 7.4</span>等熵流动中翼型表面局部密度的计算</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch14-7">笔记 §14.7 等熵总压关系 →</a>
+</div>
+<div class="q">
+  <p>Consider the isentropic flow over an airfoil. The freestream conditions are \(T_\infty = 245\text{ K}\) and \(p_\infty = 4.35 \times 10^4\text{ N/m}^2\). At a point on the airfoil, the pressure is \(3.6 \times 10^4\text{ N/m}^2\). Calculate the density at this point.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>对于标准空气，比热比 \(\gamma = 1.4\)，气体常数 \(R = 287\text{ J/(kg}\cdot\text{K)}\)。先由理想气体状态方程求来流密度 \(\rho_\infty\)：</p>
+\[\rho_\infty = \frac{p_\infty}{R T_\infty} = \frac{4.35 \times 10^4}{287 \times 245} = 0.6186\text{ kg/m}^3\]
+<p>沿翼型表面为等熵流动 (isentropic flow)，满足等熵状态关系 \(\dfrac{p}{\rho^\gamma} = \text{const}\)，即</p>
+\[\frac{\rho}{\rho_\infty} = \left(\frac{p}{p_\infty}\right)^{1/\gamma}\]
+<p>代入 \(p = 3.6 \times 10^4\text{ N/m}^2\) 与 \(p_\infty = 4.35 \times 10^4\text{ N/m}^2\)：</p>
+\[\rho = 0.6186 \times \left(\frac{3.6 \times 10^4}{4.35 \times 10^4}\right)^{1/1.4} = 0.6186 \times (0.82759)^{0.71429} = 0.6186 \times 0.8736 = 0.5404\text{ kg/m}^3\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>此处压强下降了 \(17.2\%\)，而密度下降了 \(12.6\%\)，直观体现了可压缩流中"密度不再是常数"这一核心特征。</li>
+  <li>也可先用等熵温度关系求当地温度 \(T = T_\infty (p/p_\infty)^{(\gamma-1)/\gamma} = 245 \times 0.82759^{0.2857} = 232.1\text{ K}\)，再由 \(\rho = p/(RT)\) 验算得 \(0.5404\text{ kg/m}^3\)，结果完全一致。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-7-6" data-level="core">
+<h3><span class="tno">Prob. 7.6</span>给定静压下空气的等温与等熵压缩性</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch14-1">笔记 §14.1 压缩性的定义 →</a>
+</div>
+<div class="q">
+  <p>Consider air at a pressure of \(0.2\text{ atm}\). Calculate the values of \(\tau_T\) and \(\tau_s\). Express your answer in SI units.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>按 Anderson 第 7 章习题开头说明 (PDF p. 586)，取 \(1\text{ atm} = 1.01 \times 10^5\text{ N/m}^2\)，则给定静压为</p>
+\[p = 0.2 \times 1.01 \times 10^5 = 2.02 \times 10^4\text{ N/m}^2\]
+<p><b>(1) 等温压缩性 \(\tau_T\)</b></p>
+<p>由理想气体状态方程 \(p = \rho R T\)，当温度 \(T = \text{const}\) 时，\(d\rho / dp = 1/(RT) = \rho/p\)，代入压缩性定义 \(\tau = \frac{1}{\rho}\frac{d\rho}{dp}\) (Anderson Eq. 7.36)：</p>
+\[\tau_T = \frac{1}{\rho}\left(\frac{\partial \rho}{\partial p}\right)_T = \frac{1}{p} = \frac{1}{2.02 \times 10^4} = 4.950 \times 10^{-5}\text{ m}^2/\text{N}\]
+<p><b>(2) 等熵压缩性 \(\tau_s\)</b></p>
+<p>在等熵过程中 \(p/\rho^\gamma = \text{const}\)，微分得 \(dp = \gamma \frac{p}{\rho} d\rho\)，故</p>
+\[\tau_s = \frac{1}{\rho}\left(\frac{\partial \rho}{\partial p}\right)_s = \frac{1}{\gamma p} = \frac{1}{1.4 \times 2.02 \times 10^4} = 3.536 \times 10^{-5}\text{ m}^2/\text{N}\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li><b>标准大气压精度说明</b>：若采用 Appendix D 的精确换算 \(1\text{ atm} = 1.01325 \times 10^5\text{ N/m}^2\) (\(p = 20{,}265\text{ Pa}\))，则 \(\tau_T = 4.935 \times 10^{-5}\text{ m}^2/\text{N}\)、\(\tau_s = 3.525 \times 10^{-5}\text{ m}^2/\text{N}\)，两者仅相差 \(0.32\%\)。</li>
+  <li><b>物理意义</b>：\(\tau_s = \tau_T / \gamma < \tau_T\)。因为在等熵绝热压缩时，气体温度同时升高，热压反抗体积收缩，使气体比等温压缩时更"硬"；而空气动力学中的声速由等熵压缩性决定：\(a = \sqrt{1/(\rho \tau_s)} = \sqrt{\gamma p/\rho}\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-7-9" data-level="core">
+<h3><span class="tno">Prob. 7.9</span>等熵翼型表面给定压强处的可压缩速度 (0.5 atm)</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch14-7">笔记 §14.7 等熵总压关系 →</a>
+</div>
+<div class="q">
+  <p>An airfoil is in a freestream where \(p_\infty = 0.61\text{ atm}\), \(\rho_\infty = 0.819\text{ kg/m}^3\), and \(V_\infty = 300\text{ m/s}\). At a point on the airfoil surface, the pressure is \(0.5\text{ atm}\). Assuming isentropic flow, calculate the velocity at that point.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>按 Anderson 第 7 章习题表头 (PDF p. 586)，取 \(1\text{ atm} = 1.01 \times 10^5\text{ N/m}^2\)，比热比 \(\gamma = 1.4\)，\(R = 287\text{ J/(kg}\cdot\text{K)}\)，定压比热 \(c_p = \dfrac{\gamma R}{\gamma - 1} = \dfrac{1.4 \times 287}{0.4} = 1004.5\text{ J/(kg}\cdot\text{K)}\)。</p>
+<p><b>第一步：求来流静温 \(T_\infty\)</b></p>
+\[p_\infty = 0.61 \times 1.01 \times 10^5 = 6.161 \times 10^4\text{ N/m}^2\]
+\[T_\infty = \frac{p_\infty}{\rho_\infty R} = \frac{6.161 \times 10^4}{0.819 \times 287} = 262.11\text{ K}\]
+<p><b>第二步：利用等熵关系求当地静温 \(T\)</b></p>
+<p>在 \(p = 0.5\text{ atm}\) 处：</p>
+\[T = T_\infty \left(\frac{p}{p_\infty}\right)^{(\gamma - 1)/\gamma} = 262.11 \times \left(\frac{0.5}{0.61}\right)^{0.4/1.4} = 262.11 \times (0.81967)^{0.28571} = 247.63\text{ K}\]
+<p><b>第三步：由定常绝热能量方程求当地速度 \(V\)</b></p>
+<p>沿流线总焓守恒 \(c_p T_\infty + \frac{1}{2}V_\infty^2 = c_p T + \frac{1}{2}V^2\) (Anderson Eq. 7.45 / 7.50)：</p>
+\[V = \sqrt{V_\infty^2 + 2 c_p (T_\infty - T)} = \sqrt{300^2 + 2(1004.5)(262.11 - 247.63)} = \sqrt{90{,}000 + 29{,}090} = \sqrt{119{,}090} = 345.1\text{ m/s}\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li><b>Mach 数检验</b>：来流声速 \(a_\infty = \sqrt{1.4 \times 287 \times 262.11} = 324.5\text{ m/s}\)，来流 Mach 数 \(M_\infty = 300/324.5 = 0.924\) (高亚声速 / 跨声速)；当地声速 \(a = \sqrt{1.4 \times 287 \times 247.63} = 315.4\text{ m/s}\)，当地 Mach 数 \(M = 345.1/315.4 = 1.094\)，已加速进入超声速区。</li>
+  <li>若取 \(1\text{ atm} = 1.01325 \times 10^5\text{ N/m}^2\)，则 \(T_\infty = 262.95\text{ K}\)、\(V = 345.2\text{ m/s}\)，差异仅 \(0.04\%\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-7-10" data-level="practice">
+<h3><span class="tno">Prob. 7.10</span>用不可压缩 Bernoulli 方程求解 Prob. 7.9 的误差</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch14-7">笔记 §14.7 等熵总压关系 →</a>
+</div>
+<div class="q">
+  <p>Calculate the percentage error obtained if Problem 7.9 is solved using (incorrectly) the incompressible Bernoulli equation.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>若错误地假设密度为常数 \(\rho = \rho_\infty = 0.819\text{ kg/m}^3\)，套用不可压缩 Bernoulli 方程 \(p_\infty + \frac{1}{2}\rho_\infty V_\infty^2 = p + \frac{1}{2}\rho_\infty V_{\text{inc}}^2\)，取 \(1\text{ atm} = 1.01 \times 10^5\text{ N/m}^2\)：</p>
+\[V_{\text{inc}} = \sqrt{V_\infty^2 + \frac{2(p_\infty - p)}{\rho_\infty}} = \sqrt{300^2 + \frac{2(0.61 - 0.5)(1.01 \times 10^5)}{0.819}} = \sqrt{90{,}000 + 27{,}131} = 342.2\text{ m/s}\]
+<p>与 Prob. 7.9 的精确可压缩等熵解 \(V = 345.08\text{ m/s}\) 相比，百分误差为</p>
+\[\text{Error} = \frac{V_{\text{inc}} - V}{V} \times 100\% = \frac{342.24 - 345.08}{345.08} \times 100\% = -0.82\%\]
+<p>即不可压缩公式算出的速度偏小约 \(0.82\%\) (误差绝对值约 \(0.8\%\))。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li><b>为何 \(M_\infty \approx 0.92\) 时不可压缩公式在速度上误差仅 \(-0.82\%\)？</b>因为本题压强降 \(\Delta p = 0.11\text{ atm}\) 并不算剧烈，且质量守恒的密度下降效应尚未在极低压区充分放大；下一题 Prob. 7.11–7.12 将压降扩大到 \(p = 0.3\text{ atm}\) 后，误差就会迅速放大。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-7-11" data-level="practice">
+<h3><span class="tno">Prob. 7.11</span>等熵翼型表面低压区速度计算 (0.3 atm)</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch14-7">笔记 §14.7 等熵总压关系 →</a>
+</div>
+<div class="q">
+  <p>Repeat Problem 7.9, considering a point on the airfoil surface where the pressure is \(0.3\text{ atm}\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>沿用 Prob. 7.9 的来流条件：\(p_\infty = 0.61\text{ atm}\)、\(T_\infty = 262.11\text{ K}\)、\(V_\infty = 300\text{ m/s}\)、\(c_p = 1004.5\text{ J/(kg}\cdot\text{K)}\)。</p>
+<p>在 \(p = 0.3\text{ atm}\) 处，由等熵关系计算当地温度：</p>
+\[T = T_\infty \left(\frac{p}{p_\infty}\right)^{(\gamma - 1)/\gamma} = 262.11 \times \left(\frac{0.3}{0.61}\right)^{0.28571} = 262.11 \times 0.8165 = 214.01\text{ K}\]
+<p>再由绝热能量方程求当地速度：</p>
+\[V = \sqrt{V_\infty^2 + 2 c_p (T_\infty - T)} = \sqrt{300^2 + 2(1004.5)(262.11 - 214.01)} = \sqrt{90{,}000 + 96{,}633} = \sqrt{186{,}633} = 432.0\text{ m/s}\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>此时当地声速 \(a = \sqrt{1.4 \times 287 \times 214.01} = 293.2\text{ m/s}\)，当地 Mach 数已达到 \(M = 432.0/293.2 = 1.47\)。</li>
+  <li>压降越大，内能转化为动能的比例越高，因此不可压缩假设忽略密度减小与内能释放会明显低估当地加速程度。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-7-12" data-level="practice">
+<h3><span class="tno">Prob. 7.12</span>用不可压缩 Bernoulli 方程求解 Prob. 7.11 的误差</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch14-7">笔记 §14.7 等熵总压关系 →</a>
+</div>
+<div class="q">
+  <p>Repeat Problem 7.10, considering the flow of Problem 7.11.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>对 Prob. 7.11 (\(p = 0.3\text{ atm}\)) 误用不可压缩 Bernoulli 方程 (\(\rho_\infty = 0.819\text{ kg/m}^3\)，\(1\text{ atm} = 1.01 \times 10^5\text{ N/m}^2\))：</p>
+\[V_{\text{inc}} = \sqrt{V_\infty^2 + \frac{2(p_\infty - p)}{\rho_\infty}} = \sqrt{300^2 + \frac{2(0.61 - 0.3)(1.01 \times 10^5)}{0.819}} = \sqrt{90{,}000 + 76{,}459} = 408.0\text{ m/s}\]
+<p>与 Prob. 7.11 的精确等熵结果 \(V = 432.02\text{ m/s}\) 相比，百分误差为</p>
+\[\text{Error} = \frac{V_{\text{inc}} - V}{V} \times 100\% = \frac{407.99 - 432.02}{432.02} \times 100\% = -5.56\%\]
+<p>即不可压缩计算结果低估了约 \(5.6\%\)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>对比 Prob. 7.10 (\(-0.82\%\)) 与 Prob. 7.12 (\(-5.56\%\))：在加速流动 (膨胀减压) 中，不可压缩公式总是<b>低估</b>流速 (\(V_{\text{inc}} < V\))；而在减速增压 (如滞止过程，见 Prob. 8.13) 中，不可压缩公式则会<b>高估</b>流速。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-8-1" data-level="core">
+<h3><span class="tno">Prob. 8.1</span>给定静温下空气的声速</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch14-3">笔记 §14.3 完全气体中的声速 →</a>
+</div>
+<div class="q">
+  <p>Consider air at a temperature of \(230\text{ K}\). Calculate the speed of sound.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>对于量热完全气体空气，比热比 \(\gamma = 1.4\)，气体常数 \(R = 287\text{ J/(kg}\cdot\text{K)}\)。由声速公式：</p>
+\[a = \sqrt{\gamma R T} = \sqrt{1.4 \times 287 \times 230} = \sqrt{92{,}414} = 304.0\text{ m/s}\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>\(T = 230\text{ K}\) 接近平流层底部的标准大气温度 (如 \(11\text{ km}\) 以上约 \(216.65\text{ K}\)，声速约 \(295\text{ m/s}\))，明显低于海平面 \(288.16\text{ K}\) 时的 \(340.3\text{ m/s}\)。因此相同真空速下，高空的飞行 Mach 数更高。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-8-3" data-level="core">
+<h3><span class="tno">Prob. 8.3</span>等熵滞止参数与临界特征参数计算</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch14-7">笔记 §14.7 等熵总压关系 →</a>
+</div>
+<div class="q">
+  <p>At a given point in a flow, \(T = 300\text{ K}\), \(p = 1.2\text{ atm}\), and \(V = 250\text{ m/s}\). At this point, calculate the corresponding values of \(p_0\), \(T_0\), \(p^*\), \(T^*\), and \(M^*\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>第一步：求当地声速与 Mach 数</b></p>
+\[a = \sqrt{\gamma R T} = \sqrt{1.4 \times 287 \times 300} = 347.19\text{ m/s}\]
+\[M = \frac{V}{a} = \frac{250}{347.19} = 0.7201\]
+<p><b>第二步：求总温 \(T_0\) 与总压 \(p_0\)</b></p>
+<p>由等熵滞止关系 (Anderson Eqs. 8.40, 8.42；可与 Appendix A p. 1115 \(M = 0.72\) 行 \(p_0/p = 1.412,\ T_0/T = 1.104\) 核对)：</p>
+\[\frac{T_0}{T} = 1 + \frac{\gamma - 1}{2}M^2 = 1 + 0.2(0.7201)^2 = 1.1037 \quad \Longrightarrow \quad T_0 = 1.1037 \times 300 = 331.1\text{ K}\]
+\[\frac{p_0}{p} = \left(\frac{T_0}{T}\right)^{\gamma/(\gamma - 1)} = (1.1037)^{3.5} = 1.4125 \quad \Longrightarrow \quad p_0 = 1.4125 \times 1.2 = 1.695\text{ atm}\quad (1.712 \times 10^5\text{ N/m}^2)\]
+<p><b>第三步：求声速参考状态 \(T^*\)、\(p^*\) 与特征 Mach 数 \(M^*\)</b></p>
+<p>在 \(M = 1\) 的临界声速状态 (Anderson Eqs. 8.44, 8.45；或 Appendix A p. 1115 \(M = 1.00\) 行 \(T_0/T^* = 1.200,\ p_0/p^* = 1.893\))：</p>
+\[T^* = \frac{2}{\gamma + 1}T_0 = \frac{331.11}{1.2} = 275.9\text{ K}\]
+\[p^* = \left(\frac{2}{\gamma + 1}\right)^{\gamma/(\gamma - 1)} p_0 = \frac{1.695}{1.8929} = 0.8954\text{ atm}\quad (9.044 \times 10^4\text{ N/m}^2)\]
+<p>由临界声速 \(a^* = \sqrt{\gamma R T^*} = \sqrt{1.4 \times 287 \times 275.93} = 332.97\text{ m/s}\)，特征 Mach 数为</p>
+\[M^* = \frac{V}{a^*} = \frac{250}{332.97} = 0.7508\]
+<p>也可以直接由 Anderson Eq. (8.48) 检验：\(M^* = \sqrt{\dfrac{(\gamma + 1)M^2}{2 + (\gamma - 1)M^2}} = \sqrt{\dfrac{2.4 \times 0.7201^2}{2 + 0.4 \times 0.7201^2}} = 0.7508\)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>在亚声速区 (\(M < 1\)) 恒有 \(M < M^* < 1\) (本题 \(M = 0.720 < M^* = 0.751 < 1\))；在超声速区则恒有 \(1 < M^* < M\)，且当 \(M \to \infty\) 时 \(M^* \to \sqrt{(\gamma+1)/(\gamma-1)} = \sqrt{6} \approx 2.449\)。</li>
+  <li>物理上，\(T^*\)、\(p^*\) 表示把当前微元等熵加速或减速到当地声速 (\(M = 1\)) 时的温度与静压，仅取决于该微元的总温与总压。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-8-6" data-level="core">
+<h3><span class="tno">Prob. 8.6</span>10,000 ft 飞行时翼型声速点 (M = 1) 的静压与静温</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch14-7">笔记 §14.7 等熵总压关系 →</a>
+</div>
+<div class="q">
+  <p>Consider the isentropic flow over an airfoil. The freestream conditions correspond to a standard altitude of \(10{,}000\text{ ft}\) and \(M_\infty = 0.82\). At a given point on the airfoil, \(M = 1.0\). Calculate \(p\) and \(T\) at this point. (<em>Note</em>: You will have to use the standard atmosphere table in Appendix E for this problem.)</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>第一步：查 Appendix E 标准大气表确定来流状态 (附国际单位制换算)</b></p>
+<p>查 Appendix E (PDF p. 1139)，在标准几何高度 \(h_G = 10{,}000\text{ ft}\ (3048\text{ m})\) 处：</p>
+\[T_\infty = 483.04\,^\circ\text{R}\quad (268.36\text{ K}), \qquad p_\infty = 1.4556 \times 10^3\text{ lb/ft}^2\quad (6.9694 \times 10^4\text{ N/m}^2)\]
+<p><b>第二步：查 Appendix A 等熵流表计算总参数并求 \(M = 1.0\) 处当地值</b></p>
+<p>由于整个翼型绕流为等熵流，流场内总压 \(p_0\) 与总温 \(T_0\) 处处守恒。查 Appendix A (PDF p. 1115)：</p>
+<ul>
+  <li>在 \(M_\infty = 0.82\) 行：\(\dfrac{p_0}{p_\infty} = 1.555\)，\(\dfrac{T_0}{T_\infty} = 1.134\)；</li>
+  <li>在 \(M = 1.00\) 行：\(\dfrac{p_0}{p} = 1.893\)，\(\dfrac{T_0}{T} = 1.200\)。</li>
+</ul>
+<p>因此当地静压与静温分别为 (分别列出英制与国际单位制)：</p>
+\[p = p_\infty \frac{p_0/p_\infty}{p_0/p} = 1455.6 \times \frac{1.555}{1.893} = 1195.7\text{ lb/ft}^2\quad (5.725 \times 10^4\text{ N/m}^2)\]
+\[T = T_\infty \frac{T_0/T_\infty}{T_0/T} = 483.04 \times \frac{1.134}{1.200} = 456.47\,^\circ\text{R}\quad (253.6\text{ K})\]
+<p><b>解析公式校核</b>：直接利用 \(p_0/p_\infty = (1 + 0.2 \times 0.82^2)^{3.5} = 1.5549\)、\(p_0/p^* = 1.2^{3.5} = 1.8929\)，得 \(p = 1195.9\text{ lb/ft}^2\) (\(5.726 \times 10^4\text{ N/m}^2\))，\(T = 456.67\,^\circ\text{R}\) (\(253.7\text{ K}\))，与查表结果完全吻合。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>查表计算时先写比值形式 \(p = p_\infty \frac{(p_0/p_\infty)}{(p_0/p)}\)，可以避免中途对 \(p_0\) 四舍五入造成额外舍入误差。</li>
+  <li>\(M_\infty = 0.82\) 时翼面已经出现 \(M = 1.0\) 声速点，说明该来流 Mach 数已大于或等于该翼型在当前迎角下的临界 Mach 数 \(M_{cr}\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-8-11" data-level="core">
+<h3><span class="tno">Prob. 8.11</span>亚声速可压缩流中 Pitot 管测速</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch14-7">笔记 §14.7 等熵总压关系 →</a>
+</div>
+<div class="q">
+  <p>Consider a flow with a pressure and temperature of \(1\text{ atm}\) and \(288\text{ K}\). A Pitot tube is inserted into this flow and measures a pressure of \(1.555\text{ atm}\). What is the velocity of the flow?</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>第一步：判别流动处于亚声速还是超声速</b></p>
+<p>Pitot 管测得驻点压强 \(p_0 = 1.555\text{ atm}\)，来流静压 \(p = 1\text{ atm}\)，故总静压比为</p>
+\[\frac{p_0}{p} = 1.555\]
+<p>对于 \(\gamma = 1.4\) 的空气，声速 (\(M = 1\)) 对应的临界总静压比为 \(p_0/p^* = 1.2^{3.5} = 1.8929\) (Appendix A，PDF p. 1115)。因为</p>
+\[\frac{p_0}{p} = 1.555 < 1.8929\]
+<p>说明来流必然是<b>亚声速流动</b> (\(M < 1\))，Pitot 管前方没有正激波，滞止过程可按等熵关系处理。</p>
+<p><b>第二步：查表或解析反求 Mach 数 \(M\)</b></p>
+<p>查 Appendix A (PDF p. 1115)，在 \(p_0/p = 1.555\) 处恰好对应整行数据 \(M = 0.8200\)。也可用等熵总压公式解析求解：</p>
+\[M = \sqrt{\frac{2}{\gamma - 1}\left[\left(\frac{p_0}{p}\right)^{(\gamma - 1)/\gamma} - 1\right]} = \sqrt{5\left(1.555^{1/3.5} - 1\right)} = 0.8199 \approx 0.820\]
+<p><b>第三步：计算声速与来流速度</b></p>
+\[a = \sqrt{\gamma R T} = \sqrt{1.4 \times 287 \times 288} = 340.17\text{ m/s}\]
+\[V = M a = 0.8199 \times 340.17 = 278.9\text{ m/s}\quad (\text{若取 } M = 0.820\text{，得 } 278.94 \approx 279.0\text{ m/s})\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li><b>Pitot 管测速的先决判据</b>：拿到 \(p_0/p\) 后第一步永远是和 \(1.893\) 比较！只有 \(p_0/p < 1.893\) 才能用等熵关系；若 \(p_0/p > 1.893\)，说明 Pitot 管头前出现了脱体激波，必须用 Rayleigh Pitot 公式。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-8-13" data-level="practice">
+<h3><span class="tno">Prob. 8.13</span>对 Prob. 8.11 误用不可压缩 Bernoulli 方程的误差分析</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch14-7">笔记 §14.7 等熵总压关系 →</a>
+</div>
+<div class="q">
+  <p>Repeat Problems 8.11 and 8.12 using (incorrectly) Bernoulli's equation for incompressible flow. Calculate the percent error induced by using Bernoulli's equation.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>本题仅求解亚声速部分 (Prob. 8.11)</b>：</p>
+<p>对 Prob. 8.11 中的亚声速流场 (\(p = 1\text{ atm}\)、\(T = 288\text{ K}\)、\(p_0 = 1.555\text{ atm}\))，若错误地将其视为不可压缩流动，按不可压缩 Pitot 管公式 \(V_{\text{inc}} = \sqrt{\dfrac{2(p_0 - p)}{\rho}}\) 计算速度。</p>
+<p>采用标准海平面密度 \(\rho = 1.225\text{ kg/m}^3\) 及 Anderson 第 7–8 章采用的 \(1\text{ atm} = 1.01 \times 10^5\text{ N/m}^2\)：</p>
+\[V_{\text{inc}} = \sqrt{\frac{2(1.555 - 1.0)(1.01 \times 10^5)}{1.225}} = \sqrt{\frac{112{,}110}{1.225}} = 302.5\text{ m/s}\]
+<p>与 Prob. 8.11 的精确可压缩亚声速解 \(V = 278.94\text{ m/s}\) 相比，相对百分误差为</p>
+\[\text{Error} = \frac{302.52 - 278.94}{278.94} \times 100\% = +8.45\% \approx +8.4\%\]
+<p>(若严格由 \(1\text{ atm} = 1.01 \times 10^5\text{ N/m}^2\) 与状态方程算出 \(\rho = p/(RT) = 1.2219\text{ kg/m}^3\)，则 \(V_{\text{inc}} = \sqrt{2 R T (p_0/p - 1)} = 302.9\text{ m/s}\)，相对误差为 \(+8.6\%\)。)</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li><b>关于原题中的 Prob. 8.12 (超出 Ch. 14–15 范围说明)</b>：Prob. 8.12 给定 \(p = 2116\text{ lb/ft}^2\)、\(p_0 = 7712.8\text{ lb/ft}^2\)，其总静压比 \(p_0/p = 3.645 > 1.893\)，属于<b>超声速流动</b> (\(M \approx 1.57\))，真实可压缩解必须使用正激波后的 Rayleigh Pitot 公式 (教材 Ch. 8 后半部分)。因本课程笔记 Ch. 14–15 仅覆盖亚声速可压缩流与等熵基础、未涵盖正激波与超声速理论，故本题按教学范围仅计算并对比亚声速部分 (Prob. 8.11)。</li>
+  <li><b>误差符号与工程直觉</b>：在 \(M = 0.82\) 的高亚声速来流中，流体在 Pitot 管口受压缩密度增大，使得实测 \(p_0 - p\) 高于同速度的不可压缩动压 \(\frac{1}{2}\rho V^2\)，因此误用不可压缩 Bernoulli 方程会<b>高估</b>速度约 \(8.4\%\text{–}8.6\%\)。空速表必须做可压缩修正 (区分指示空速 IAS、校准空速 CAS 与真空速 TAS) 正源于此。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-8-19" data-level="practice">
+<h3><span class="tno">Prob. 8.19</span>证明等熵流动中总压处处为常数</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch14-7">笔记 §14.7 等熵总压关系 →</a>
+</div>
+<div class="q">
+  <p>Prove that the total pressure is constant throughout an isentropic flow.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>在等熵流动中考察流场内任意两点 \(1\) 与 \(2\)。根据总温与总压的物理定义，分别从状态 \(1\) 与状态 \(2\) 想象将流体微元<b>等熵减速</b>至静止，得到对应的滞止状态 \((T_{01}, p_{01})\) 与 \((T_{02}, p_{02})\)。</p>
+<p><b>第一步：确定总温不变</b></p>
+<p>等熵过程必然是绝热且无摩擦的过程。由定常绝热能量方程，沿流动全过程总焓 (对于量热完全气体即总温) 守恒：</p>
+\[T_{01} = T_{02}\]
+<p><b>第二步：联系滞止状态的熵变</b></p>
+<p>由于状态 \(1 \to 01\) 与状态 \(2 \to 02\) 都是可逆绝热 (等熵) 过程，有 \(s_{01} = s_1\) 且 \(s_{02} = s_2\)；同时流场本身也是等熵的，故 \(s_1 = s_2\)，从而两滞止状态的熵必然相等：</p>
+\[s_{02} - s_{01} = 0\]
+<p><b>第三步：由完全气体熵变公式推导出 \(p_{02} = p_{01}\)</b></p>
+<p>利用量热完全气体的熵变关系 (Anderson Eq. 7.25)：</p>
+\[s_{02} - s_{01} = c_p \ln\frac{T_{02}}{T_{01}} - R \ln\frac{p_{02}}{p_{01}} = 0\]
+<p>将第一步得到的 \(T_{02}/T_{01} = 1\) 代入上式，第一项 \(\ln 1 = 0\)，于是</p>
+\[-R \ln\frac{p_{02}}{p_{01}} = 0 \quad \Longrightarrow \quad \frac{p_{02}}{p_{01}} = 1 \quad \Longrightarrow \quad p_{02} = p_{01}\]
+<p>即在等熵流场中，各点总压 \(p_0\) 处处相等为常数，证毕。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>对比有激波的超声速流或有黏边界层：即使流动是绝热的 (仍保持 \(T_{02} = T_{01}\))，只要存在激波或黏性耗散导致熵增 \(\Delta s = s_2 - s_1 > 0\)，上式立即给出经典的<b>总压损失公式</b>：\(p_{02}/p_{01} = e^{-\Delta s/R} < 1\)。</li>
+  <li>该结论正是 Prob. 8.6 与 Ch. 15 中利用 \(p_A/p_\infty = (p_A/p_0)/(p_\infty/p_0)\) 推导可压缩压力系数的理论基石。</li>
+</ul></div>
+</details>
+</article>
+</section>

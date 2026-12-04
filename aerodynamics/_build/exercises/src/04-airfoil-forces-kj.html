@@ -1,0 +1,366 @@
+<section class="set" id="p2-1" data-short="Ch. 5–6 气动力与 K–J 定理">
+<h2 class="set-title"><span class="set-num">第二部分 · Ch. 5–6</span>气动力系数、压力中心与 Kutta–Joukowski 定理<span class="set-src">Anderson Ch. 1, 3, 4 · 12 题</span></h2>
+<p class="lead">本组对应课程笔记第二部分 Ch. 5–6，围绕翼型表面压力与切应力积分、法向/轴向力与升阻力的几何投影、压力中心 \(x_{\mathrm{cp}}/c\) 的移动规律、NACA 翼型实验曲线查图以及 Kutta–Joukowski 升力定理展开训练。</p>
+
+<article class="task" id="prob-1-2" data-level="practice">
+<h3><span class="tno">Prob. 1.2</span>由表面积分推导气动力与力矩系数的积分表达式</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch6-1">笔记 §6.1 气动系数 →</a>
+</div>
+<div class="q">
+  <p>Starting with Equations (1.7), (1.8), and (1.11), derive in detail Equations (1.15), (1.16), and (1.17).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>由 Anderson 第 1.5 节的几何关系 (图 1.22，取单位展长 \(b=1\)，参考面积 \(S = c\cdot 1 = c\))：</p>
+\[\mathrm{d}x = \mathrm{d}s\cos\theta,\qquad \mathrm{d}y = -\mathrm{d}s\sin\theta \implies \mathrm{d}s\sin\theta = -\mathrm{d}y = -\frac{\mathrm{d}y}{\mathrm{d}x}\,\mathrm{d}x\]
+<p>其中前缘 (LE) 到后缘 (TE) 对应 \(x\) 从 \(0\) 积到 \(c\)；\(y_u(x) \ge 0\) 为上表面纵坐标，\(y_l(x) \le 0\) 为下表面纵坐标，闭合翼型在前、后缘均满足 \(y_u(0)=y_l(0)=0\) 与 \(y_u(c)=y_l(c)=0\)。</p>
+<p><b>1. 法向力系数 \(c_n\) — 式 (1.15)：</b></p>
+<p>式 (1.7) 为</p>
+\[N' = -\int_{\mathrm{LE}}^{\mathrm{TE}} (p_u\cos\theta + \tau_u\sin\theta)\,\mathrm{d}s_u + \int_{\mathrm{LE}}^{\mathrm{TE}} (p_l\cos\theta - \tau_l\sin\theta)\,\mathrm{d}s_l\]
+<p>代入 \(\mathrm{d}s\cos\theta = \mathrm{d}x\) 与 \(\mathrm{d}s\sin\theta = -\mathrm{d}y\)：</p>
+\[N' = -\int_0^c \left(p_u - \tau_u\frac{\mathrm{d}y_u}{\mathrm{d}x}\right)\mathrm{d}x + \int_0^c \left(p_l + \tau_l\frac{\mathrm{d}y_l}{\mathrm{d}x}\right)\mathrm{d}x = \int_0^c (p_l - p_u)\,\mathrm{d}x + \int_0^c \left(\tau_u\frac{\mathrm{d}y_u}{\mathrm{d}x} + \tau_l\frac{\mathrm{d}y_l}{\mathrm{d}x}\right)\mathrm{d}x\]
+<p>利用 \(p_l - p_u = (p_l - p_\infty) - (p_u - p_\infty)\)，两边同除以 \(q_\infty S = q_\infty c\)，并代入 \(C_p = (p - p_\infty)/q_\infty\)、\(c_f = \tau/q_\infty\)，即得式 (1.15)：</p>
+\[c_n = \frac{1}{c}\left[\int_0^c (C_{p,l} - C_{p,u})\,\mathrm{d}x + \int_0^c \left(c_{f,u}\frac{\mathrm{d}y_u}{\mathrm{d}x} + c_{f,l}\frac{\mathrm{d}y_l}{\mathrm{d}x}\right)\mathrm{d}x\right]\]
+<p><b>2. 轴向力系数 \(c_a\) — 式 (1.16)：</b></p>
+<p>式 (1.8) 为</p>
+\[A' = \int_{\mathrm{LE}}^{\mathrm{TE}} (-p_u\sin\theta + \tau_u\cos\theta)\,\mathrm{d}s_u + \int_{\mathrm{LE}}^{\mathrm{TE}} (p_l\sin\theta + \tau_l\cos\theta)\,\mathrm{d}s_l\]
+<p>代入 \(\mathrm{d}s\cos\theta = \mathrm{d}x\) 与 \(\mathrm{d}s\sin\theta = -\mathrm{d}y\)：</p>
+\[A' = \int_0^c \left(p_u\frac{\mathrm{d}y_u}{\mathrm{d}x} - p_l\frac{\mathrm{d}y_l}{\mathrm{d}x}\right)\mathrm{d}x + \int_0^c (\tau_u + \tau_l)\,\mathrm{d}x\]
+<p>因为封闭翼型表面上 \(\int_0^c p_\infty\frac{\mathrm{d}y_u}{\mathrm{d}x}\,\mathrm{d}x = p_\infty[y_u(c)-y_u(0)] = 0\) 且 \(\int_0^c p_\infty\frac{\mathrm{d}y_l}{\mathrm{d}x}\,\mathrm{d}x = 0\) (均压对封闭曲面合力为零)，可将 \(p_u,p_l\) 替换为 \(p_u - p_\infty, p_l - p_\infty\)，同除以 \(q_\infty c\) 即得式 (1.16)：</p>
+\[c_a = \frac{1}{c}\left[\int_0^c \left(C_{p,u}\frac{\mathrm{d}y_u}{\mathrm{d}x} - C_{p,l}\frac{\mathrm{d}y_l}{\mathrm{d}x}\right)\mathrm{d}x + \int_0^c (c_{f,u} + c_{f,l})\,\mathrm{d}x\right]\]
+<p><b>3. 绕前缘俯仰力矩系数 \(c_{m,\mathrm{le}}\) — 式 (1.17)：</b></p>
+<p>式 (1.11) 为</p>
+\[M'_{\mathrm{LE}} = \int_{\mathrm{LE}}^{\mathrm{TE}} \big[(p_u\cos\theta + \tau_u\sin\theta)x - (p_u\sin\theta - \tau_u\cos\theta)y_u\big]\,\mathrm{d}s_u + \int_{\mathrm{LE}}^{\mathrm{TE}} \big[(-p_l\cos\theta + \tau_l\sin\theta)x + (p_l\sin\theta + \tau_l\cos\theta)y_l\big]\,\mathrm{d}s_l\]
+<p>代入 \(\mathrm{d}s\cos\theta = \mathrm{d}x\) 与 \(\mathrm{d}s\sin\theta = -\mathrm{d}y\)，逐项整理得：</p>
+\[M'_{\mathrm{LE}} = \int_0^c (p_u - p_l)x\,\mathrm{d}x - \int_0^c \left(\tau_u\frac{\mathrm{d}y_u}{\mathrm{d}x} + \tau_l\frac{\mathrm{d}y_l}{\mathrm{d}x}\right)x\,\mathrm{d}x + \int_0^c \left(p_u\frac{\mathrm{d}y_u}{\mathrm{d}x} + \tau_u\right)y_u\,\mathrm{d}x + \int_0^c \left(-p_l\frac{\mathrm{d}y_l}{\mathrm{d}x} + \tau_l\right)y_l\,\mathrm{d}x\]
+<p>同样地，常数 \(p_\infty\) 产生的绕前缘力矩为 \(\int_0^c p_\infty(y_u\,\mathrm{d}y_u - y_l\,\mathrm{d}y_l) = \frac{1}{2}p_\infty[y_u^2 - y_l^2]_0^c = 0\)，因此可直接将 \(p\) 替换为 \(p - p_\infty\)。两边同除以 \(q_\infty S c = q_\infty c^2\)，即得式 (1.17)：</p>
+\[c_{m,\mathrm{le}} = \frac{1}{c^2}\left[\int_0^c (C_{p,u} - C_{p,l})x\,\mathrm{d}x - \int_0^c \left(c_{f,u}\frac{\mathrm{d}y_u}{\mathrm{d}x} + c_{f,l}\frac{\mathrm{d}y_l}{\mathrm{d}x}\right)x\,\mathrm{d}x + \int_0^c \left(C_{p,u}\frac{\mathrm{d}y_u}{\mathrm{d}x} + c_{f,u}\right)y_u\,\mathrm{d}x + \int_0^c \left(-C_{p,l}\frac{\mathrm{d}y_l}{\mathrm{d}x} + c_{f,l}\right)y_l\,\mathrm{d}x\right]\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>整个推导的关键在于封闭物体上均匀静压 \(p_\infty\) 的合力与合力矩均为零，从而能够自然引入压力系数 \(C_p = (p - p_\infty)/q_\infty\)。</li>
+<li>在式 (1.17) 中，抬头力矩为正，因此 \(p_u > p_l\) 在前缘下游 (\(x>0\)) 会使后半段受压而产生正 (抬头) 力矩，这与首项积分中 \((C_{p,u} - C_{p,l})x\) 的符号一致。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-1-5" data-level="core">
+<h3><span class="tno">Prob. 1.5</span>由法向与轴向力系数求升力与阻力系数</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch5-7">笔记 §5.7 气动力与迎角 →</a>
+</div>
+<div class="q">
+  <p>Consider an airfoil at \(12^\circ\) angle of attack. The normal and axial force coefficients are \(1.2\) and \(0.03\), respectively. Calculate the lift and drag coefficients.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>已知迎角 \(\alpha = 12^\circ\)，\(c_n = 1.2\)，\(c_a = 0.03\)。由二维翼型力系数投影关系式 (1.18) 与 (1.19)：</p>
+\[c_l = c_n\cos\alpha - c_a\sin\alpha\]
+\[c_d = c_n\sin\alpha + c_a\cos\alpha\]
+<p>取 \(\cos 12^\circ = 0.97815\)、\(\sin 12^\circ = 0.20791\)，代入计算：</p>
+\[c_l = 1.2 \times 0.97815 - 0.03 \times 0.20791 = 1.17378 - 0.00624 = 1.1675 \approx 1.17\]
+\[c_d = 1.2 \times 0.20791 + 0.03 \times 0.97815 = 0.24949 + 0.02934 = 0.2788 \approx 0.279\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>注意 \(12^\circ\) 下 \(c_d \approx 0.279\) 远大于典型低迎角阻力，其中约 \(89\%\) (\(c_n\sin 12^\circ \approx 0.2495\)) 来自法向力在来流方向上的投影分量；同时给出了 \(c_a = 0.03 > 0\) 时轴向力仍使 \(c_l\) 略小于 \(c_n\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-1-6" data-level="core">
+<h3><span class="tno">Prob. 1.6</span>NACA 2412 翼型压力中心随迎角的变化规律</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch6-2">笔记 §6.2 气动力矩、压力中心与气动中心 →</a>
+</div>
+<div class="q">
+  <p>Consider an NACA 2412 airfoil (the meaning of the number designations for standard NACA airfoil shapes is discussed in Chapter 4). The following is a tabulation of the lift, drag, and moment coefficients about the quarter chord for this airfoil, as a function of angle of attack.</p>
+  <div class="table-wrap"><table class="tbl cols-4">
+  <tr><th>\(\alpha\) (degrees)</th><th>\(c_l\)</th><th>\(c_d\)</th><th>\(c_{m,c/4}\)</th></tr>
+  <tr><td>\(-2.0\)</td><td>\(0.05\)</td><td>\(0.006\)</td><td>\(-0.042\)</td></tr>
+  <tr><td>\(0\)</td><td>\(0.25\)</td><td>\(0.006\)</td><td>\(-0.040\)</td></tr>
+  <tr><td>\(2.0\)</td><td>\(0.44\)</td><td>\(0.006\)</td><td>\(-0.038\)</td></tr>
+  <tr><td>\(4.0\)</td><td>\(0.64\)</td><td>\(0.007\)</td><td>\(-0.036\)</td></tr>
+  <tr><td>\(6.0\)</td><td>\(0.85\)</td><td>\(0.0075\)</td><td>\(-0.036\)</td></tr>
+  <tr><td>\(8.0\)</td><td>\(1.08\)</td><td>\(0.0092\)</td><td>\(-0.036\)</td></tr>
+  <tr><td>\(10.0\)</td><td>\(1.26\)</td><td>\(0.0115\)</td><td>\(-0.034\)</td></tr>
+  <tr><td>\(12.0\)</td><td>\(1.43\)</td><td>\(0.0150\)</td><td>\(-0.030\)</td></tr>
+  <tr><td>\(14.0\)</td><td>\(1.56\)</td><td>\(0.0186\)</td><td>\(-0.025\)</td></tr>
+  </table></div>
+  <p>From this table, plot on graph paper the variation of \(x_{\mathrm{cp}}/c\) as a function of \(\alpha\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>由四分之一弦点力矩与压力中心 (center of pressure) 的关系式 (1.20) 与 (1.22)，合力的法向分量为 \(N'\)，故精确公式应使用法向力系数 \(c_n = c_l\cos\alpha + c_d\sin\alpha\)：</p>
+\[\frac{x_{\mathrm{cp}}}{c} = \frac{1}{4} - \frac{c_{m,c/4}}{c_n}\]
+<p>在小迎角近似 (\(\cos\alpha\approx 1\)、\(c_d\sin\alpha \ll c_l\)) 下，常用 \(x_{\mathrm{cp}}/c \approx 0.25 - c_{m,c/4}/c_l\)。下表同时列出两种结果以作对比：</p>
+<div class="table-wrap"><table class="tbl cols-5">
+<tr><th>\(\alpha\) (°)</th><th>\(c_n = c_l\cos\alpha + c_d\sin\alpha\)</th><th>\(c_{m,c/4}\)</th><th>\(x_{\mathrm{cp}}/c\) (精确用 \(c_n\))</th><th>\(x_{\mathrm{cp}}/c\) (小迎角用 \(c_l\))</th></tr>
+<tr><td>\(-2.0\)</td><td>\(0.0498\)</td><td>\(-0.042\)</td><td>\(1.094\)</td><td>\(1.090\)</td></tr>
+<tr><td>\(0.0\)</td><td>\(0.2500\)</td><td>\(-0.040\)</td><td>\(0.410\)</td><td>\(0.410\)</td></tr>
+<tr><td>\(2.0\)</td><td>\(0.4399\)</td><td>\(-0.038\)</td><td>\(0.336\)</td><td>\(0.336\)</td></tr>
+<tr><td>\(4.0\)</td><td>\(0.6389\)</td><td>\(-0.036\)</td><td>\(0.306\)</td><td>\(0.306\)</td></tr>
+<tr><td>\(6.0\)</td><td>\(0.8461\)</td><td>\(-0.036\)</td><td>\(0.293\)</td><td>\(0.292\)</td></tr>
+<tr><td>\(8.0\)</td><td>\(1.0708\)</td><td>\(-0.036\)</td><td>\(0.284\)</td><td>\(0.283\)</td></tr>
+<tr><td>\(10.0\)</td><td>\(1.2429\)</td><td>\(-0.034\)</td><td>\(0.277\)</td><td>\(0.277\)</td></tr>
+<tr><td>\(12.0\)</td><td>\(1.4019\)</td><td>\(-0.030\)</td><td>\(0.271\)</td><td>\(0.271\)</td></tr>
+<tr><td>\(14.0\)</td><td>\(1.5182\)</td><td>\(-0.025\)</td><td>\(0.266\)</td><td>\(0.266\)</td></tr>
+</table></div>
+<p><b>变化规律分析：</b>在坐标纸上以 \(\alpha\) 为横轴、\(x_{\mathrm{cp}}/c\) 为纵轴作图可见，NACA 2412 属于正弯度翼型 (\(c_{m,c/4} < 0\))，其压力中心随迎角增大从后缘外侧 (\(x_{\mathrm{cp}}/c = 1.094\) at \(\alpha = -2^\circ\)) 迅速前移，并在高迎角下渐近趋近于气动中心 (\(x_{\mathrm{cp}}/c = 0.266\) at \(\alpha = 14^\circ\))。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>当 \(\alpha \to \alpha_{L=0} \approx -2.1^\circ\) 时，\(c_l \to 0\) 而低头力矩 \(c_{m,c/4} \approx -0.04\) 仍有限，因此 \(x_{\mathrm{cp}}/c \to +\infty\) (偶极力矩效应)；正因压力中心随迎角剧烈移动，工程上才改用几乎与迎角无关的气动中心 (\(x_{\mathrm{ac}} \approx c/4\)) 来表述翼型力矩特性。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-1-20" data-level="core">
+<h3><span class="tno">Prob. 1.20</span>平板迎角流动中是否存在向前的轴向力</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch5-7">笔记 §5.7 气动力与迎角 →</a>
+</div>
+<div class="q">
+  <p>Consider the existence of a forward-facing axial aerodynamic force on an airfoil, as discussed in Section 1.16. Can a forward-facing axial force exist on a flat plate at an angle of attack in a flow? Thoroughly explain your answer.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>结论：不可能。</b>平板在任意迎角流动中都不可能产生向前的轴向力 (即总有 \(A' \ge 0\)，方向恒指向后缘)。</p>
+<p><b>严格证明：</b>对于无厚度平板，上下表面均沿弦线分布，因此几何斜率为零：</p>
+\[y_u(x) = y_l(x) = 0 \implies \frac{\mathrm{d}y_u}{\mathrm{d}x} = \frac{\mathrm{d}y_l}{\mathrm{d}x} = 0\]
+<p>代入式 (1.16) (或直接对式 (1.8) 取 \(\theta = 0\))，压力对轴向力的积分项恒为零：</p>
+\[A' = \int_0^c \left(p_u\frac{\mathrm{d}y_u}{\mathrm{d}x} - p_l\frac{\mathrm{d}y_l}{\mathrm{d}x}\right)\mathrm{d}x + \int_0^c (\tau_u + \tau_l)\,\mathrm{d}x = \int_0^c (\tau_u + \tau_l)\,\mathrm{d}x\]
+<p><b>物理机制解释：</b></p>
+<ol>
+<li><b>压力垂直于物面：</b>平板上表面与下表面的法线全部垂直于弦线方向，因此无论上下压差有多大，压力只能产生法向力 \(N'\)，在弦线方向的分量为零。</li>
+<li><b>切应力恒指向下游：</b>在附着流动 (无回流) 中，表面摩擦切应力 \(\tau_u, \tau_l \ge 0\) 总是顺着来流方向指向后缘，从而提供向后的阻力性轴向力 \(A' > 0\)。(即便局部发生分离回流，平板微弱负切应力也无法抵消全板其余区域的摩擦阻力。)</li>
+<li><b>与有厚度/有弯度翼型的对比：</b>Lilienthal 与 Anderson 1.16 节指出，真实翼型之所以能出现向前的轴向力 (\(A' < 0\)，条件为 \(L/D > \cot\alpha\))，是因为前缘具有有限厚度与弯度 (前缘上表面 \(\mathrm{d}y_u/\mathrm{d}x > 0\) 处受到强烈的低负压抽吸，即"前缘吸力" leading-edge suction)，从而把压力的合力向前倾斜。零厚度平板没有任何迎风/前缘几何斜率来承接这股前缘吸力，故绝无可能产生向前的轴向力。</li>
+</ol>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>在无黏薄翼理论中，零厚度平板理论上会在前缘 \(x=0\) 出现 \(\gamma \sim x^{-1/2}\) 奇异性，形成集中于前缘点的有限"前缘吸力" \(A'_{\text{suction}} = -L'\sin\alpha\) 从而使无黏阻力 \(D' = 0\)；但本题立足于 Anderson 1.16 节的真实物面应力积分视角，真实物理平板没有厚度来承受该奇异低压，流经锐利前缘即发生分离，不可能实现无黏理论中的前缘吸力。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-1-23" data-level="practice">
+<h3><span class="tno">Prob. 1.23</span>NACA 1408 翼型在标准海平面常温常压下的升力估算</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch5-6">笔记 §5.6 NACA 翼型 →</a>
+</div>
+<div class="q">
+  <p>Calculate the lift force generated by a NACA 1408 airfoil with a chord of \(1.5\text{ m}\) and a span of \(15\text{ m}\) operating at \(50\text{ m/s}\) and an angle of attack of \(8\text{ degrees}\) in air at a temperature of \(20^\circ\text{C}\) and a pressure of \(1\text{ atm}\). The kinematic viscosity of air at \(20^\circ\text{C}\) is \(15.11 \times 10^{-6}\text{ m}^2/\text{s}\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>1. 几何参数与自由来流状态：</b></p>
+<p>平面面积 \(S = c\cdot b = 1.5 \times 15 = 22.5\text{ m}^2\)；温度 \(T = 20 + 273.15 = 293.15\text{ K}\)，压力 \(p = 1\text{ atm} = 1.01325 \times 10^5\text{ N/m}^2\)，气体常数 \(R = 287\text{ J/(kg}\cdot\text{K)}\)。由完全气体状态方程得空气密度与动压：</p>
+\[\rho_\infty = \frac{p_\infty}{R T_\infty} = \frac{1.01325 \times 10^5}{287 \times 293.15} = 1.2043\text{ kg/m}^3\]
+\[q_\infty = \frac{1}{2}\rho_\infty V_\infty^2 = \frac{1}{2}(1.2043)(50)^2 = 1505.4\text{ N/m}^2\]
+<p>弦长 Reynolds 数 (用于确认实验曲线区间)：</p>
+\[Re_c = \frac{V_\infty c}{\nu} = \frac{50 \times 1.5}{15.11 \times 10^{-6}} = 4.964 \times 10^6 \approx 5.0 \times 10^6\]
+<p><b>2. 升力系数 \(c_l\) 的确定：</b></p>
+<p>Anderson 第 7 版教材未直接附 NACA 1408 的气动曲线图，可通过薄翼理论与实验基准两条路径相互印证：</p>
+<ul>
+<li><b>路径 A (薄翼理论解析)：</b>NACA 1408 的最大弯度 \(m = 0.01\)，最大弯度位置 \(p = 0.4\)。利用第 4.8 节弯度翼型零升迎角公式 \(\alpha_{L=0} = -\frac{1}{\pi}\int_0^\pi \frac{\mathrm{d}z}{\mathrm{d}x}(\cos\theta_0 - 1)\,\mathrm{d}\theta_0\) 对分段抛物中弧线积分 (其中 \(\theta_p = \arccos(1 - 2p) = \arccos(0.2) = 1.3694\text{ rad}\))，得 \(\alpha_{L=0} \approx -1.04^\circ\) (\(-0.0181\text{ rad}\))。因此在 \(\alpha = 8^\circ = 0.1396\text{ rad}\) 时：
+\[c_l = 2\pi(\alpha - \alpha_{L=0}) = 2\pi\left(\frac{8 + 1.039}{180}\pi\right) \approx 0.991\]
+对应升力为：
+\[L = q_\infty S c_l = (1505.4)(22.5)(0.991) \approx 3.36 \times 10^4\text{ N}\]
+</li>
+<li><b>路径 B (Abbott &amp; von Doenhoff 实验数据)：</b>查阅 NACA 报告 (Ref. 11, Abbott &amp; von Doenhoff <i>Theory of Wing Sections</i>) 中 \(Re \approx 5\times 10^6\) 的 NACA 1408 实测数据，在 \(\alpha = 8^\circ\) 时由于黏性边界层轻微削弱弯度，实测升力系数约为 \(c_l \approx 0.96\)，对应升力为：
+\[L = q_\infty S c_l = (1505.4)(22.5)(0.96) \approx 3.25 \times 10^4\text{ N}\]
+</li>
+</ul>
+<p><b>结果汇总：</b>该机翼产生的升力约为 \(L \approx 3.25\text{–}3.36 \times 10^4\text{ N}\) (实验值约 \(32.5\text{ kN}\)，薄翼理论值约 \(33.6\text{ kN}\))。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>本例中给出运动黏度 \(\nu = 15.11 \times 10^{-6}\text{ m}^2/\text{s}\)，是为了在查阅 Abbott &amp; von Doenhoff 风洞图谱时先算出 \(Re_c \approx 5\times 10^6\)，从而在 \(Re = 3\times 10^6\) 与 \(Re = 6\times 10^6\) 两档曲线之间插值，并确认 \(\alpha = 8^\circ\) 仍远低于失速迎角。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-1-24" data-level="practice">
+<h3><span class="tno">Prob. 1.24</span>将升力/阻力与法向/轴向力关系化为无量纲系数形式</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch5-7">笔记 §5.7 气动力与迎角 →</a>
+</div>
+<div class="q">
+  <p>Starting with Equations (1.1) and (1.2), use the definitions of the force coefficients to show that:</p>
+  \[C_L = C_N\cos\alpha - C_A\sin\alpha \quad\text{and}\quad C_D = C_N\sin\alpha + C_A\cos\alpha\]
+</div>
+<details class="sol"><summary>解答</summary>
+<p>Anderson 式 (1.1) 与 (1.2) 给出了气动合力在风轴系与体轴系之间的几何投影关系：</p>
+\[L = N\cos\alpha - A\sin\alpha,\qquad D = N\sin\alpha + A\cos\alpha\]
+<p>依据第 1.5 节对三维全机气动力系数的定义 (设自由来流动压为 \(q_\infty = \frac{1}{2}\rho_\infty V_\infty^2\)，参考面积为 \(S\))：</p>
+\[C_L \equiv \frac{L}{q_\infty S},\quad C_D \equiv \frac{D}{q_\infty S},\quad C_N \equiv \frac{N}{q_\infty S},\quad C_A \equiv \frac{A}{q_\infty S}\]
+<p>将式 (1.1) 与式 (1.2) 两边同时除以同一个正标量 \(q_\infty S\)：</p>
+\[\frac{L}{q_\infty S} = \frac{N}{q_\infty S}\cos\alpha - \frac{A}{q_\infty S}\sin\alpha \implies C_L = C_N\cos\alpha - C_A\sin\alpha\]
+\[\frac{D}{q_\infty S} = \frac{N}{q_\infty S}\sin\alpha + \frac{A}{q_\infty S}\cos\alpha \implies C_D = C_N\sin\alpha + C_A\cos\alpha\]
+<p>对于二维翼型，只需将 \(L,D,N,A\) 替换为单位展长量 \(L',D',N',A'\) 且取参考面积 \(S = c(1)\)，即可得到完全同构的小写形式式 (1.18) 与 (1.19)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>投影关系完全是几何旋转变换；由于四个力系数共用同一组参考量 \((q_\infty, S)\)，系数之间的线性变换矩阵与力矢量本身完全一致。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-20" data-level="core">
+<h3><span class="tno">Prob. 3.20</span>任意形状二维绕流适用 Kutta–Joukowski 定理的远场物理论证</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch5-4">笔记 §5.4 Kutta–Joukowski 定理 →</a>
+</div>
+<div class="q">
+  <p>The Kutta–Joukowski theorem, Equation (3.140), was derived exactly for the case of the lifting cylinder. In Section 3.16, it is stated without proof that Equation (3.140) also applies in general to a two-dimensional body of arbitrary shape. Make a physical argument by drawing a closed curve around the body where the closed curve is very far away from the body, so far away that in perspective the body becomes a very small speck in the middle of the domain enclosed by the closed curve.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>设想在任意形状二维物体周围取一个半径 \(R \to \infty\) 的极大封闭控制面 (闭合曲线 \(C\))，远大于物体的特征尺度 \(c\)。从控制面 \(C\) 的视角向内看，物体在空间中心缩为一个极小的点。</p>
+<ol>
+<li><b>远场速度场的渐近展开：</b>在无黏、不可压缩、无旋的外流中，任何封闭物体及其表面涡量分布对远场造成的扰动可用多极展开表示：
+<ul>
+<li>物体为封闭无源汇物面，净源汇强度 \(Q = 0\) (不存在 \(1/r\) 的净径向流量项)；</li>
+<li>物体的有限几何体积与厚度等效为偶极子及更高阶多极子，其诱导速度以 \(O(1/r^2)\) 及更快速度衰减，当 \(R \to \infty\) 时在曲线 \(C\) 上可忽略不计；</li>
+<li>唯一在远场保持 \(O(1/r)\) 量级的速度扰动来自环绕物体的总环量 \(\Gamma = -\oint_C \vec{V}\cdot\mathrm{d}\vec{s}\)。由于曲线 \(C\) 之外无涡量 (无旋)，\(\Gamma\) 与曲线半径 \(R\) 无关，且在远场表现为位于原点的单个点涡。</li>
+</ul>
+</li>
+<li><b>与有升力圆柱远场的等价性：</b>由此可见，在远场控制面 \(C\) 附近，任意二维物体周围的流场渐近等价于"均匀来流 \(V_\infty\) + 强度为 \(\Gamma\) 的点涡"，这与有升力圆柱在远场的速度与压力分布完全一致。</li>
+<li><b>控制体动量定理：</b>对曲线 \(C\) 与物面围成的环形控制体应用定常二维动量定理。由于内外控制面之间流体处于定常无黏平衡，物体所受气动力 \(L'\) 完全等于外边界 \(C\) 上的压力积分与动量通量积分。既然远场边界 \(C\) 上的 \(\vec{V}\) 与 \(p\) 只依赖于 \(V_\infty, \rho_\infty, \Gamma\) 而与内部物体的具体几何外形无关，积分结果必然与圆柱情形完全相同，即：
+\[L' = \rho_\infty V_\infty \Gamma,\qquad D' = 0\]
+</li>
+</ol>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>这正是"宏观守恒律不依赖微观细节"的典范：无论翼型前缘多尖、弯度多复杂，它们只决定"使后缘光滑脱流所需的 \(\Gamma\) 是多少" (Kutta 条件)；一旦 \(\Gamma\) 确定，远场动量通量就唯一锁定了单位展长升力 \(L' = \rho_\infty V_\infty \Gamma\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-4-1" data-level="core">
+<h3><span class="tno">Prob. 4.1</span>NACA 2412 翼型风洞曲线查图求升力与四分之一弦点力矩</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch5-6">笔记 §5.6 NACA 翼型 →</a>
+</div>
+<div class="q">
+  <p>Consider the data for the NACA 2412 airfoil given in Figure 4.10. Calculate the lift and moment about the quarter chord (per unit span) for this airfoil when the angle of attack is \(4^\circ\) and the freestream is at standard sea level conditions with a velocity of \(50\text{ ft/s}\). The chord of the airfoil is \(2\text{ ft}\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<figure class="fig"><img src="exercises/fig-4-10-naca2412.png" alt="Anderson Fig. 4.10 NACA 2412 升力系数与四分之一弦点力矩系数曲线"></figure>
+<p><b>1. 查图读数 (Anderson Fig. 4.10，PDF p. 357)：</b></p>
+<p>在 \(\alpha = 4^\circ\) 处读取 NACA 2412 实验数据曲线：</p>
+\[c_l \approx 0.65,\qquad c_{m,c/4} \approx -0.04 \quad (\text{精确点读约为 }-0.037\text{ 至 }-0.042)\]
+<p><b>2. 英制原单位求解 (标准海平面 SSL，Appendix E p. 1139)：</b></p>
+<p>已知 \(V_\infty = 50\text{ ft/s}\)、\(c = 2\text{ ft}\)，查 Appendix E 得标准海平面密度 \(\rho_\infty = 2.3769 \times 10^{-3}\text{ slug/ft}^3\) (教材常用约数 \(0.002377\text{ slug/ft}^3\))，则自由来流动压为：</p>
+\[q_\infty = \frac{1}{2}\rho_\infty V_\infty^2 = \frac{1}{2}(2.3769 \times 10^{-3})(50)^2 = 2.971\text{ lb/ft}^2\]
+<p>参考面积取单位展长 \(S = c(1) = 2\text{ ft}^2/\text{ft}\)，得单位展长升力与绕四分之一弦点的俯仰力矩：</p>
+\[L' = q_\infty c c_l = (2.971)(2)(0.65) = 3.86\text{ lb/ft}\]
+\[M'_{c/4} = q_\infty c^2 c_{m,c/4} = (2.971)(2)^2(-0.04) = -0.475\text{ ft}\cdot\text{lb/ft}\]
+<p>(若按 Prob. 4.10 所给精确读数 \(c_{m,c/4} = -0.037\)，则 \(M'_{c/4} = -0.440\text{ ft}\cdot\text{lb/ft}\)，负号表示低头力矩。)</p>
+<p><b>3. 国际单位制 (SI) 换算对照：</b></p>
+<ul>
+<li>\(V_\infty = 50 \times 0.3048 = 15.24\text{ m/s}\)，\(c = 2 \times 0.3048 = 0.6096\text{ m}\)</li>
+<li>\(q_\infty = 2.971 \times 47.8803 = 142.26\text{ N/m}^2\)</li>
+<li>\(L' = 3.8625 \times (4.44822 / 0.3048) = 56.37\text{ N/m}\)</li>
+<li>\(M'_{c/4} = -0.4754 \times 4.44822 = -2.11\text{ N}\cdot\text{m/m}\) (若用 \(c_{m,c/4}=-0.037\) 则为 \(-1.96\text{ N}\cdot\text{m/m}\))</li>
+</ul>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>如需同时估算该工况下的剖面阻力 \(D'\)，可配合 Fig. 4.11 (见下方附图) 在 \(\alpha = 4^\circ\) 处读取 \(c_d \approx 0.0065\text{–}0.0070\)，从而估算 \(D' = q_\infty c c_d \approx 0.04\text{ lb/ft}\)，升阻比约为 \(L'/D' \approx 95\)。</li>
+</ul>
+<figure class="fig"><img src="exercises/fig-4-11-naca2412-drag.png" alt="Anderson Fig. 4.11 NACA 2412 剖面阻力系数与气动中心力矩系数曲线"></figure>
+</div>
+</details>
+</article>
+
+<article class="task" id="prob-4-2" data-level="core">
+<h3><span class="tno">Prob. 4.2</span>由给定单位展长升力反推 NACA 2412 迎角</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch5-6">笔记 §5.6 NACA 翼型 →</a>
+</div>
+<div class="q">
+  <p>Consider an NACA 2412 airfoil with a \(2\text{-m}\) chord in an airstream with a velocity of \(50\text{ m/s}\) at standard sea level conditions. If the lift per unit span is \(1353\text{ N/m}\), what is the angle of attack?</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>已知 \(c = 2\text{ m}\)，\(V_\infty = 50\text{ m/s}\)，\(L' = 1353\text{ N/m}\)。查 Appendix D (p. 1130) 标准海平面条件：\(\rho_\infty = 1.2250\text{ kg/m}^3\) (Anderson 部分例题简记为 \(1.23\text{ kg/m}^3\))。</p>
+<p>自由来流动压为：</p>
+\[q_\infty = \frac{1}{2}\rho_\infty V_\infty^2 = \frac{1}{2}(1.2250)(50)^2 = 1531.25\text{ N/m}^2\]
+<p>由 \(c_l = L'/(q_\infty c)\) 求得升力系数：</p>
+\[c_l = \frac{1353}{1531.25 \times 2} = 0.4418 \approx 0.44\]
+<p>(注：若取 \(\rho_\infty = 1.23\text{ kg/m}^3\)，则 \(q_\infty = 1537.5\text{ N/m}^2\)，恰好得到 \(c_l = 0.4400\)。)</p>
+<p>对照上题中的 <b>Anderson Fig. 4.10</b> (PDF p. 357，亦可互证 Prob. 1.6 数据表在 \(\alpha = 2.0^\circ\) 处为 \(c_l = 0.44\))，查得该迎角为：</p>
+\[\alpha \approx 2.0^\circ\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>从直线段关系快速验算：NACA 2412 的零升迎角 \(\alpha_{L=0} = -2.1^\circ\)，实验升力线斜率 \(a_0 \approx 0.105/\text{deg}\)，则 \(\alpha \approx \alpha_{L=0} + c_l/a_0 = -2.1^\circ + 0.44/0.105 \approx +2.09^\circ\)，与查图结果 \(2^\circ\) 高度吻合。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-4-11" data-level="practice">
+<h3><span class="tno">Prob. 4.11</span>3 km 标准高度下 NACA 2412 翼型的单位展长升力</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch6-1">笔记 §6.1 气动系数 →</a>
+</div>
+<div class="q">
+  <p>Consider again the NACA 2412 airfoil discussed in Problem 4.10. The airfoil is flying at a velocity of \(60\text{ m/s}\) at a standard altitude of \(3\text{ km}\) (see Appendix D). The chord length of the airfoil is \(2\text{ m}\). Calculate the lift per unit span when the angle of attack is \(4^\circ\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>由 Prob. 4.10 所给 NACA 2412 在 \(\alpha = 4^\circ\) 时的实验升力系数为 \(c_l = 0.65\) (与 Fig. 4.10 一致)。</p>
+<p>查 <b>Appendix D</b> (PDF p. 1130) 几何高度 \(h_G = 3{,}000\text{ m}\) 处标准大气密度为：</p>
+\[\rho_\infty = 9.0926 \times 10^{-1}\text{ kg/m}^3 = 0.90926\text{ kg/m}^3\]
+<p>已知 \(V_\infty = 60\text{ m/s}\)、\(c = 2\text{ m}\)，计算动压与单位展长升力：</p>
+\[q_\infty = \frac{1}{2}\rho_\infty V_\infty^2 = \frac{1}{2}(0.90926)(60)^2 = 1636.67\text{ N/m}^2\]
+\[L' = q_\infty c c_l = (1636.67)(2)(0.65) = 2127.7\text{ N/m} \approx 2.13\text{ kN/m}\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>在 \(3\text{ km}\) 高空，空气密度约为海平面的 \(74.2\%\)；因此即使飞行速度达 \(60\text{ m/s}\)，动压与海平面 \(V_\infty \approx 51.7\text{ m/s}\) 时相当，体现高空密度下降对气动力的直接折减。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-4-12" data-level="practice">
+<h3><span class="tno">Prob. 4.12</span>由 Kutta–Joukowski 定理求翼型绕流环量</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch5-4">笔记 §5.4 Kutta–Joukowski 定理 →</a>
+</div>
+<div class="q">
+  <p>For the airfoil in Problem 4.11, calculate the value of the circulation around the airfoil.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>根据 Kutta–Joukowski 定理式 (3.140) \(L' = \rho_\infty V_\infty \Gamma\)，结合 Prob. 4.11 的结果 (\(\rho_\infty = 0.90926\text{ kg/m}^3\)，\(V_\infty = 60\text{ m/s}\)，\(L' = 2127.67\text{ N/m}\))：</p>
+\[\Gamma = \frac{L'}{\rho_\infty V_\infty} = \frac{2127.67}{0.90926 \times 60} = 39.0\text{ m}^2/\text{s}\]
+<p>亦可直接用无量纲关系化简检验 (完全不依赖 \(\rho_\infty\))：</p>
+\[\Gamma = \frac{\frac{1}{2}\rho_\infty V_\infty^2 c c_l}{\rho_\infty V_\infty} = \frac{1}{2}V_\infty c c_l = \frac{1}{2}(60)(2)(0.65) = 39.0\text{ m}^2/\text{s}\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>注意环量 \(\Gamma = \frac{1}{2}V_\infty c c_l\) 仅取决于速度、弦长与升力系数，与大气密度无关：只要迎角与飞行速度不变，海平面与 \(3\text{ km}\) 高空所需的束缚环量完全相同，高空升力减小单纯源自密度 \(\rho_\infty\) 降低。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-4-13" data-level="practice">
+<h3><span class="tno">Prob. 4.13</span>产生同等升力的旋转圆柱所需角速度</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch5-4">笔记 §5.4 Kutta–Joukowski 定理 →</a>
+</div>
+<div class="q">
+  <p>For a cylinder of radius \(R\) rotating with an angular velocity \(\omega\) in an otherwise stationary fluid, the viscous flow solution for the velocity field obtained from the Navier–Stokes equations (Chapter 15) is \(V_\theta = R^2\omega/r\), where \(V_\theta\) is the tangential velocity along the circular streamlines and \(r\) is the radial distance from the center of the cylinder. Note that \(V_\theta\) varies inversely with \(r\) and is of the same form as the inviscid flow velocity for a point vortex given by Equation (3.105). If the rotating cylinder has a radius of \(1\text{ m}\) and is flying at the same velocity and altitude as the airfoil in Problem 4.11, what must its angular velocity be to produce the same lift as the airfoil in Problem 4.11?</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>要使旋转圆柱在相同来流速度与大气密度下产生与 Prob. 4.11 相同的单位展长升力 \(L'\)，由 Kutta–Joukowski 定理 \(L' = \rho_\infty V_\infty \Gamma\) 可知，其周向环量必须等于 Prob. 4.12 所求值 \(\Gamma = 39.0\text{ m}^2/\text{s}\)。</p>
+<p>将黏性定常解 \(V_\theta = R^2\omega/r\) 沿圆柱外任意同心圆 \(r \ge R\) 积分求环量 (顺时针旋转为正环量，对应式 (3.105) \(V_\theta = -\Gamma/(2\pi r)\) 逆时针取负号)：</p>
+\[\Gamma = \oint V_\theta\,\mathrm{d}s = \int_0^{2\pi} \left(\frac{R^2\omega}{r}\right) r\,\mathrm{d}\theta = 2\pi R^2 \omega\]
+<p>已知 \(R = 1\text{ m}\)，解出所需角速度 \(\omega\)：</p>
+\[\omega = \frac{\Gamma}{2\pi R^2} = \frac{39.0}{2\pi (1)^2} = 6.207\text{ rad/s}\]
+<p>换算为每分钟转速 (rpm)：</p>
+\[n = \frac{60\,\omega}{2\pi} = \frac{60 \times 6.207}{2\pi} = 59.3\text{ rpm}\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>这正是 Magnus 效应的工程直观体现：半径 \(1\text{ m}\) 的圆柱只需约 \(59.3\text{ rpm}\) (表面切向速度 \(\omega R = 6.21\text{ m/s}\)，仅占来流速度的 \(10.3\%\))，在无黏无分离势流假设下就能获得与弦长 \(2\text{ m}\) 翼型相当的环量。然而实际高 \(Re\) 圆柱绕流存在尾流分离，实测升力会明显低于理论 K–J 预估值。</li>
+</ul></div>
+</details>
+</article>
+</section>

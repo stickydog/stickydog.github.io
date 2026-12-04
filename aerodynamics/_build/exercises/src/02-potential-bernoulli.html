@@ -1,0 +1,308 @@
+<section class="set" id="p1-2" data-short="Ch. 3 势与 Bernoulli">
+<h2 class="set-title"><span class="set-num">第一部分 · Ch. 3</span>速度势、Bernoulli 方程、Pitot 管与 Laplace 方程<span class="set-src">Anderson Ch. 3 · 12 题</span></h2>
+<p class="lead">围绕 Anderson 第 3 章前半部分 (对应课程笔记第 3 章及 §4.1) 展开：无旋流中 Bernoulli 方程的全局有效性、风洞与 Pitot 管测速、压力系数 \(C_p\)、速度势与流函数的存在条件及 Laplace 方程验证。按教材 §3.24 题头统一约定，本组及下一组习题均假定定常、无黏、不可压缩流动，标准海平面大气密度与静压分别取 \(\rho_\infty = 1.23\text{ kg/m}^3\) (\(0.002377\text{ slug/ft}^3\)) 与 \(p_\infty = 1.01\times 10^5\text{ N/m}^2\) (\(2116\text{ lb/ft}^2\))。</p>
+
+<article class="task" id="prob-3-1" data-level="core">
+<h3><span class="tno">Prob. 3.1</span>无旋流中 Bernoulli 方程在流场任意两点间成立</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch3-3">笔记 §3.3 Bernoulli 方程 →</a>
+</div>
+<div class="q"><p>For an irrotational flow, show that Bernoulli's equation holds between <em>any</em> points in the flow, not just along a streamline.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>对于定常、无黏、忽略体积力的流动，微分形式的 Euler 动量方程为：</p>
+\[(\vec{V}\cdot\nabla)\vec{V} = -\frac{1}{\rho}\nabla p\]
+<p>利用矢量微积分中的 Lamb–Gromeka 恒等式展开左端对流加速度项：</p>
+\[(\vec{V}\cdot\nabla)\vec{V} = \nabla\left(\frac{V^2}{2}\right) - \vec{V}\times(\nabla\times\vec{V})\]
+<p>若流动是<strong>无旋流动</strong>，则流场处处满足 \(\nabla\times\vec{V} = \vec{0}\)，交叉项 \(\vec{V}\times(\nabla\times\vec{V})\) 恒为零。在不可压缩条件 (\(\rho = \text{const}\)) 下，Euler 方程化为全梯度方程：</p>
+\[\nabla\left(\frac{V^2}{2}\right) + \frac{1}{\rho}\nabla p = \nabla\left(\frac{p}{\rho} + \frac{V^2}{2}\right) = \vec{0}\]
+<p>全流场的梯度为零意味着标量 \(p/\rho + V^2/2\) 不随任何空间坐标变化，即在<strong>整个无旋不可压缩流场中的任意两点</strong>间均有相同的 Bernoulli 常数：</p>
+\[p_1 + \frac{1}{2}\rho V_1^2 = p_2 + \frac{1}{2}\rho V_2^2 = \text{const}\]
+<p><b>等价线积分证明：</b>沿连接流场任意两点 \(A, B\) 的任意空间路径积分 Euler 方程，结合不可压缩条件，左侧给出 \(\int_A^B \nabla(V^2/2)\cdot d\vec{s} = (V_B^2 - V_A^2)/2\)，右侧给出 \(-(p_B - p_A)/\rho\)，结果与路径是否沿着同一流线无关。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>在有旋流动 (如带剪切的边界层或尾迹) 中，Lamb 矢量 \(\vec{V}\times\vec{\zeta}\) 垂直于流线方向，使总压 \(p_0 = p + \frac{1}{2}\rho V^2\) 沿不同流线可以取不同常数 (Crocco 定理的不可压缩版本：\(\nabla p_0 = \rho\,\vec{V}\times\vec{\zeta}\))；而在无旋外流中 \(\vec{\zeta} = \vec{0}\)，不同流线间的总压才必然相等。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-4" data-level="core">
+<h3><span class="tno">Prob. 3.4</span>开路低速风洞实验段速度计算</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch3-3">笔记 §3.3 Bernoulli 方程 →</a>
+</div>
+<div class="q"><p>Consider a low-speed open-circuit subsonic wind tunnel with an inlet-to-throat area ratio of 12. The tunnel is turned on, and the pressure difference between the inlet (the settling chamber) and the test section is read as a height difference of 10 cm on a U-tube mercury manometer. (The density of liquid mercury is \(1.36 \times 10^4\text{ kg/m}^3\).) Calculate the velocity of the air in the test section.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>记稳定段 (进口) 为截面 1，实验段 (喉道) 为截面 2，已知收缩比 \(A_1/A_2 = 12\)，U 形水银压差计液柱高度差 \(\Delta h = 10\text{ cm} = 0.10\text{ m}\)，水银密度 \(\rho_{\text{Hg}} = 1.36\times 10^4\text{ kg/m}^3\)，海平面空气密度取教材 Ch. 3 标准值 \(\rho = 1.23\text{ kg/m}^3\)，重力加速度取 \(g = 9.81\text{ m/s}^2\)。</p>
+<p><b>第一步：由静水压差计求截面 1 与 2 的静压差。</b></p>
+\[\Delta p = p_1 - p_2 = \rho_{\text{Hg}}\,g\,\Delta h = (1.36\times 10^4)(9.81)(0.10) = 1.3342\times 10^4\text{ N/m}^2\]
+<p>(注：若取 \(g = 9.8\text{ m/s}^2\)，则 \(\Delta p = 1.3328\times 10^4\text{ N/m}^2\)。)</p>
+<p><b>第二步：联立不可压缩连续方程与 Bernoulli 方程。</b></p>
+\[A_1 V_1 = A_2 V_2 \implies V_1 = \frac{A_2}{A_1}V_2 = \frac{V_2}{12}\]
+\[p_1 + \frac{1}{2}\rho V_1^2 = p_2 + \frac{1}{2}\rho V_2^2 \implies p_1 - p_2 = \frac{1}{2}\rho V_2^2\left[1 - \left(\frac{A_2}{A_1}\right)^2\right]\]
+<p>解出实验段气流速度 \(V_2\)：</p>
+\[V_2 = \sqrt{\frac{2(p_1 - p_2)}{\rho\left[1 - (A_2/A_1)^2\right]}} = \sqrt{\frac{2 \times 1.3342\times 10^4}{1.23\times\left[1 - (1/12)^2\right]}} = \sqrt{\frac{26\,683.2}{1.22146}} = 147.8\text{ m/s}\]
+<p>(若取 \(g = 9.8\text{ m/s}^2\)，结果为 \(V_2 = 147.7\text{ m/s}\)；若空气密度取附录 D 海平面值 \(1.225\text{ kg/m}^3\) 且 \(g = 9.81\text{ m/s}^2\)，则为 \(148.1\text{ m/s}\)。)</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>\(V_2 \approx 147.8\text{ m/s}\) 对应的海平面 Mach 数约 \(M_2 \approx 0.43 > 0.3\)，严格来说在实际风洞中已开始出现轻微的可压缩效应，但按 Anderson 第 3 章题头要求本题仍作不可压缩处理。</li>
+<li>由于收缩比高达 \(12:1\)，\((A_2/A_1)^2 = 1/144 \approx 0.69\%\)，稳定段动压远小于实验段动压，忽略 \(V_1^2\) 估算得 \(147.3\text{ m/s}\)，仅差约 \(0.35\%\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-5" data-level="core">
+<h3><span class="tno">Prob. 3.5</span>密封风洞实验段 Pitot 管测得的总压</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch3-4">笔记 §3.4 应用：Pitot 管 →</a>
+</div>
+<div class="q"><p>Assume that a Pitot tube is inserted into the test-section flow of the wind tunnel in Problem 3.4. The tunnel test section is completely sealed from the outside ambient pressure. Calculate the pressure measured by the Pitot tube, assuming the static pressure at the tunnel inlet is atmospheric.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>Pitot 管头部开孔正对来流，使气流等熵 (无黏、绝热) 滞止至零速度，因此 Pitot 管测量的是实验段气流的<strong>总压 (滞止压力)</strong> \(p_0\)。</p>
+<p>由定常、无黏、不可压缩流动中 Bernoulli 方程沿流线守恒，实验段总压 \(p_{0,2}\) 等于进口稳定段总压 \(p_{0,1}\)：</p>
+\[p_{0,2} = p_2 + \frac{1}{2}\rho V_2^2 = p_1 + \frac{1}{2}\rho V_1^2 = p_{0,1}\]
+<p>虽然实验段四周与外界大气完全密封隔离 (实验段静压 \(p_2 = p_1 - \Delta p \approx 1.01\times 10^5 - 1.334\times 10^4 = 8.766\times 10^4\text{ N/m}^2\) 明显低于外界大气压)，但总压完全取决于从进口进入的流线状态：</p>
+<ul>
+<li>若将"进口静态为大气压"理解为稳定段入口处于静止大气储室近似 (\(V_1 \ll V_2\)，从大气静止吸气加速进入风洞)，则进口总压即大气压：
+\[p_0 = p_1 = p_{\text{atm}} = 1.01\times 10^5\text{ N/m}^2\]
+</li>
+<li>若严格取截面 1 处 \(p_1 = p_{\text{atm}} = 1.01\times 10^5\text{ N/m}^2\) 且计入进口速度 \(V_1 = V_2/12 = 12.32\text{ m/s}\)，则进口动压 \(\frac{1}{2}\rho V_1^2 = \frac{1}{2}(1.23)(12.32)^2 = 93.3\text{ N/m}^2\)，得 \(p_0 = 1.0109\times 10^5\text{ N/m}^2 \approx 1.01\times 10^5\text{ N/m}^2\) (相差不足 \(0.1\%\))。</li>
+</ul>
+<p>因此，Pitot 管测得的压力即为 \(p_0 \approx 1.01\times 10^5\text{ N/m}^2\)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li><b>工程易错点：</b>本题之所以强调"实验段完全密封"，正是为了提醒学习者不要把实验段<strong>静压</strong> \(p_2\) (约为 \(0.87\text{ atm}\)) 误认为等于外界大气压，也不要误以为密封实验段会改变流线内的总压——无黏等熵加速过程中静压下降的份额全部转化为动压，总压始终守恒。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-6" data-level="core">
+<h3><span class="tno">Prob. 3.6</span>由海平面 Pitot 管读数计算飞行速度</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch3-4">笔记 §3.4 应用：Pitot 管 →</a>
+</div>
+<div class="q"><p>A Pitot tube on an airplane flying at standard sea level reads \(1.07 \times 10^5\text{ N/m}^2\). What is the velocity of the airplane?</p></div>
+<details class="sol"><summary>解答</summary>
+<p>Pitot 管读数为总压 \(p_0 = 1.07\times 10^5\text{ N/m}^2\)。按 Anderson Ch. 3 标准海平面参数，静压 \(p_\infty = 1.01\times 10^5\text{ N/m}^2\)，空气密度 \(\rho_\infty = 1.23\text{ kg/m}^3\)。</p>
+<p>应用不可压缩 Pitot 管测速公式 (由 \(p_0 = p_\infty + \frac{1}{2}\rho_\infty V_\infty^2\) 导出)：</p>
+\[V_\infty = \sqrt{\frac{2(p_0 - p_\infty)}{\rho_\infty}} = \sqrt{\frac{2\times(1.07\times 10^5 - 1.01\times 10^5)}{1.23}} = \sqrt{\frac{12\,000}{1.23}} = 98.77\text{ m/s}\]
+<p>因此，飞机的飞行速度为 \(V_\infty \approx 98.8\text{ m/s}\) (约 \(356\text{ km/h}\))。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>若改用附录 D 精确海平面大气表 (\(p_\infty = 1.01325\times 10^5\text{ N/m}^2\)，\(\rho_\infty = 1.225\text{ kg/m}^3\))，结果为 \(V_\infty = 96.26\text{ m/s}\)；Anderson Ch. 3 习题统一在 §3.24 开头注明使用三位有效数字基准 \(1.01\times 10^5\text{ N/m}^2\) 与 \(1.23\text{ kg/m}^3\)，故主结果取 \(98.77\text{ m/s}\)。</li>
+<li>海平面声速约 \(a_\infty \approx 340\text{ m/s}\)，对应 \(M_\infty \approx 0.29 < 0.3\)，不可压缩假定合理。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-7" data-level="core">
+<h3><span class="tno">Prob. 3.7</span>由翼面局部速度计算压力系数</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch3-5">笔记 §3.5 压力系数 →</a>
+</div>
+<div class="q"><p>At a given point on the surface of the wing of the airplane in Problem 3.6, the flow velocity is \(130\text{ m/s}\). Calculate the pressure coefficient at this point.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>由 Prob. 3.6 已求得飞机来流速度 \(V_\infty = 98.773\text{ m/s}\) (且 \(V_\infty^2 = 12\,000/1.23 = 9756.10\text{ m}^2/\text{s}^2\))。翼面指定点局部速度为 \(V = 130\text{ m/s}\)。</p>
+<p>应用不可压缩流动压力系数公式 (Eq. 3.38)：</p>
+\[C_p = 1 - \left(\frac{V}{V_\infty}\right)^2 = 1 - \frac{130^2}{9756.10} = 1 - 1.7322 = -0.732\]
+<p>负的压力系数 \(C_p = -0.732\) 表明该处局部静压低于自由来流静压 (处于机翼吸力区)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>在不可压缩无黏流动中，压力系数 \(C_p = 1 - (V/V_\infty)^2\) 仅取决于局部速度与来流速度之比：滞止点 \(V=0 \Rightarrow C_p = +1\)；速度等于来流 \(V=V_\infty \Rightarrow C_p = 0\)；加速吸力区 \(V > V_\infty \Rightarrow C_p < 0\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-8" data-level="practice">
+<h3><span class="tno">Prob. 3.8</span>均匀流的不可压缩性与无旋性证明</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch3-7">笔记 §3.7 均匀流 →</a>
+</div>
+<div class="q"><p>Consider a uniform flow with velocity \(V_\infty\). Show that this flow is a physically possible incompressible flow and that it is irrotational.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>设沿 \(+x\) 方向 (或任意常方向) 流动的均匀流速度矢量为 \(\vec{V} = V_\infty\hat{i}\)，即 \(u = V_\infty = \text{const}\)、\(v = 0\)、\(w = 0\)。</p>
+<p><b>1. 检验物理上可实现的不可压缩流动 (质量守恒)：</b>不可压缩流场满足连续性方程 \(\nabla\cdot\vec{V} = 0\)。代入均匀流分量：</p>
+\[\nabla\cdot\vec{V} = \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = \frac{\partial V_\infty}{\partial x} + 0 + 0 = 0\]
+<p>由于常数导数为零，连续性方程在全流场恒等成立，故均匀流是物理上可实现的不可压缩流动。</p>
+<p><b>2. 检验无旋性：</b>计算速度旋度 (涡量) \(\vec{\zeta} = \nabla\times\vec{V}\)：</p>
+\[\nabla\times\vec{V} = \left(\frac{\partial w}{\partial y} - \frac{\partial v}{\partial z}\right)\hat{i} + \left(\frac{\partial u}{\partial z} - \frac{\partial w}{\partial x}\right)\hat{j} + \left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right)\hat{k} = \vec{0}\]
+<p>涡量处处为零，因此均匀流处处无旋 (irrotational)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>若均匀流以迎角 \(\alpha\) 倾斜入射，即 \(u = V_\infty\cos\alpha\)、\(v = V_\infty\sin\alpha\)，各分量仍是空间常值，散度与旋度依然恒为零，同时存在速度势 \(\phi = V_\infty(x\cos\alpha + y\sin\alpha)\) 与流函数 \(\psi = V_\infty(y\cos\alpha - x\sin\alpha)\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-9" data-level="practice">
+<h3><span class="tno">Prob. 3.9</span>二维源流的可压缩性检验与无旋性证明</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch4-1">笔记 §4.1 源与汇 →</a>
+</div>
+<div class="q"><p>Show that a source flow is a physically possible incompressible flow everywhere except at the origin. Also show that it is irrotational everywhere.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>在平面极坐标 \((r,\theta)\) 中，强度为 \(\Lambda\) 的二维点源速度场为：</p>
+\[V_r = \frac{\Lambda}{2\pi r}, \qquad V_\theta = 0\]
+<p><b>1. 不可压缩连续方程检验 (对 \(r > 0\))：</b></p>
+\[\nabla\cdot\vec{V} = \frac{1}{r}\frac{\partial(rV_r)}{\partial r} + \frac{1}{r}\frac{\partial V_\theta}{\partial\theta} = \frac{1}{r}\frac{\partial}{\partial r}\left(\frac{\Lambda}{2\pi}\right) + 0 = 0 \quad (r > 0)\]
+<p>因此在除原点外的整个平面上，点源严格满足不可压缩质量守恒。而在原点 \(r = 0\) 处，\(V_r \to \infty\) 形成奇点，且绕原点任意封闭曲线的单位展长体积流量恒为 \(\oint V_r r\,d\theta = \Lambda \ne 0\)，等价于原点处存在单位时间 \(\Lambda\) 的体积生成源，故不可压缩连续方程在 \(r = 0\) 奇点处失效。</p>
+<p><b>2. 无旋性检验：</b></p>
+\[\zeta_z = (\nabla\times\vec{V})_z = \frac{1}{r}\frac{\partial(rV_\theta)}{\partial r} - \frac{1}{r}\frac{\partial V_r}{\partial\theta} = 0 - \frac{1}{r}\frac{\partial}{\partial\theta}\left(\frac{\Lambda}{2\pi r}\right) = 0\]
+<p>且对平面内任意封闭回路 \(C\) (即使包围原点 \(r=0\))，沿回路只有径向速度而无切向分量，环量 \(\Gamma = -\oint_C \vec{V}\cdot d\vec{s} = 0\)。因此点源流动处处无旋。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>对比二维点源与二维点涡 (Prob. 2.8)：两者均以原点为奇点，在 \(r > 0\) 处都满足 \(\nabla\cdot\vec{V} = 0\) 和 \(\nabla\times\vec{V} = \vec{0}\)；区别在于源流在原点有非零"通量奇性" (\(\dot{\mathcal{V}}' = \Lambda\))、零环量，而点涡在原点有非零"涡量奇性" (\(\Gamma \ne 0\))、零体积通量。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-10" data-level="practice">
+<h3><span class="tno">Prob. 3.10</span>验证均匀流的速度势与流函数满足 Laplace 方程</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch3-6">笔记 §3.6 Laplace 方程 →</a>
+</div>
+<div class="q"><p>Prove that the velocity potential and the stream function for a uniform flow, Equations (3.53) and (3.55), respectively, satisfy Laplace's equation.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>沿 \(+x\) 方向的二维均匀流，Anderson Eq. (3.53) 与 Eq. (3.55) 分别为：</p>
+\[\phi = V_\infty x, \qquad \psi = V_\infty y\]
+<p>在二维直角坐标系中，Laplace 方程 (Eq. 3.41) 为 \(\nabla^2 f = \dfrac{\partial^2 f}{\partial x^2} + \dfrac{\partial^2 f}{\partial y^2} = 0\)。直接求二阶偏导数并代入：</p>
+<ul>
+<li>对速度势 \(\phi = V_\infty x\)：
+\[\frac{\partial\phi}{\partial x} = V_\infty, \quad \frac{\partial^2\phi}{\partial x^2} = 0; \qquad \frac{\partial\phi}{\partial y} = 0, \quad \frac{\partial^2\phi}{\partial y^2} = 0 \implies \nabla^2\phi = 0 + 0 = 0\]
+</li>
+<li>对流函数 \(\psi = V_\infty y\)：
+\[\frac{\partial\psi}{\partial x} = 0, \quad \frac{\partial^2\psi}{\partial x^2} = 0; \qquad \frac{\partial\psi}{\partial y} = V_\infty, \quad \frac{\partial^2\psi}{\partial y^2} = 0 \implies \nabla^2\psi = 0 + 0 = 0\]
+</li>
+</ul>
+<p>两者均满足 Laplace 方程，因此均匀流可作为线性叠加的基本势流单元。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>从物理上对应来看，\(\nabla^2\phi = 0\) 等价于连续方程 \(\nabla\cdot\vec{V} = 0\) (用 \(\vec{V}=\nabla\phi\) 代入)，而 \(\nabla^2\psi = 0\) 等价于无旋条件 \(\zeta_z = 0\) (将 \(u=\partial\psi/\partial y, v=-\partial\psi/\partial x\) 代入 \(\partial v/\partial x - \partial u/\partial y = 0\))。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-11" data-level="practice">
+<h3><span class="tno">Prob. 3.11</span>验证源流的速度势与流函数满足极坐标 Laplace 方程</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch3-6">笔记 §3.6 Laplace 方程 →</a>
+</div>
+<div class="q"><p>Prove that the velocity potential and the stream function for a source flow, Equations (3.67) and (3.72), respectively, satisfy Laplace's equation.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>二维点源的速度势 Eq. (3.67) 与流函数 Eq. (3.72) 为：</p>
+\[\phi = \frac{\Lambda}{2\pi}\ln r, \qquad \psi = \frac{\Lambda}{2\pi}\theta\]
+<p>在平面极坐标 \((r,\theta)\) 中，Laplace 方程 (Eq. 3.42，二维情形 \(\partial/\partial z = 0\)) 写作：</p>
+\[\nabla^2 f = \frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial f}{\partial r}\right) + \frac{1}{r^2}\frac{\partial^2 f}{\partial\theta^2} = 0 \quad (r > 0)\]
+<p>分别代入 \(\phi\) 与 \(\psi\)：</p>
+<ul>
+<li>对速度势 \(\phi = \dfrac{\Lambda}{2\pi}\ln r\)：
+\[\frac{\partial\phi}{\partial r} = \frac{\Lambda}{2\pi r} \implies r\frac{\partial\phi}{\partial r} = \frac{\Lambda}{2\pi} \implies \frac{\partial}{\partial r}\left(r\frac{\partial\phi}{\partial r}\right) = 0, \qquad \frac{\partial^2\phi}{\partial\theta^2} = 0\]
+故 \(\nabla^2\phi = 0 + 0 = 0\)。</li>
+<li>对流函数 \(\psi = \dfrac{\Lambda}{2\pi}\theta\)：
+\[\frac{\partial\psi}{\partial r} = 0 \implies \frac{\partial}{\partial r}\left(r\frac{\partial\psi}{\partial r}\right) = 0, \qquad \frac{\partial\psi}{\partial\theta} = \frac{\Lambda}{2\pi} \implies \frac{\partial^2\psi}{\partial\theta^2} = 0\]
+故 \(\nabla^2\psi = 0 + 0 = 0\)。</li>
+</ul>
+<p>因此，在除原点奇点外的所有区域 (\(r > 0\))，二维点源的 \(\phi\) 与 \(\psi\) 均满足 Laplace 方程。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>\(\ln r\) 是二维 Laplace 方程最基本的径向对称基本解 (Green 函数)，正如 \(1/r\) 是三维 Laplace 方程的基本解一样。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-24" data-level="core">
+<h3><span class="tno">Prob. 3.24</span>三维流场速度势的存在性判定与求解</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch3-1">笔记 §3.1 速度势 →</a>
+</div>
+<div class="q">
+<p>Consider the velocity given by:</p>
+\[\mathbf{V} = (9x^2 + 5y)\hat{i} + (5x)\hat{j} + \hat{k}\]
+<p>Does a velocity potential exist and if so, what is it?</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>已知速度分量为 \(u = 9x^2 + 5y\)、\(v = 5x\)、\(w = 1\)。</p>
+<p><b>第一步：检验无旋条件 \(\nabla\times\mathbf{V} = \vec{0}\)。</b></p>
+\[\zeta_x = \frac{\partial w}{\partial y} - \frac{\partial v}{\partial z} = 0 - 0 = 0\]
+\[\zeta_y = \frac{\partial u}{\partial z} - \frac{\partial w}{\partial x} = 0 - 0 = 0\]
+\[\zeta_z = \frac{\partial v}{\partial x} - \frac{\partial u}{\partial y} = 5 - 5 = 0\]
+<p>全流场处处 \(\nabla\times\mathbf{V} = \vec{0}\) (且定义域 \(\mathbb{R}^3\) 单连通)，因此<strong>速度势 \(\phi(x,y,z)\) 存在</strong>。(注：速度势的存在性仅要求流场无旋，不要求不可压缩；此处 \(\nabla\cdot\mathbf{V} = 18x \ne 0\) 表明它是可压缩无旋流，依然存在速度势！)</p>
+<p><b>第二步：由 \(\mathbf{V} = \nabla\phi\) 逐次积分求解 \(\phi\)。</b></p>
+\[\frac{\partial\phi}{\partial x} = 9x^2 + 5y \implies \phi(x,y,z) = 3x^3 + 5xy + g(y,z)\]
+<p>对 \(y\) 求偏导并与 \(v\) 比较：</p>
+\[\frac{\partial\phi}{\partial y} = 5x + \frac{\partial g}{\partial y} = 5x \implies \frac{\partial g}{\partial y} = 0 \implies g = h(z)\]
+<p>再对 \(z\) 求偏导并与 \(w\) 比较：</p>
+\[\frac{\partial\phi}{\partial z} = h'(z) = 1 \implies h(z) = z + C\]
+<p>因此，该流场的速度势为：</p>
+\[\phi(x,y,z) = 3x^3 + 5xy + z + C \quad (C\text{ 为任意常数})\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>这是一个绝佳的概念辨析题：很多人误以为"存在速度势 \(\phi\) 必须满足 \(\nabla^2\phi = 0\)"，其实不然——只要流场无旋 (\(\nabla\times\mathbf{V} = \vec{0}\)) 就一定存在速度势 \(\phi\) (包括可压缩无旋流如亚/超声速小扰动势流)；只有当流动<strong>同时</strong>无旋且不可压缩时，\(\phi\) 才满足 Laplace 方程 \(\nabla^2\phi = 0\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-25" data-level="practice">
+<h3><span class="tno">Prob. 3.25</span>证明存在速度势的流动必为无旋流动</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch3-1">笔记 §3.1 速度势 →</a>
+</div>
+<div class="q"><p>Prove that flows that can be represented using a velocity potential are irrotational.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>设流动可用二阶连续可微的速度势 \(\phi(x,y,z)\) 表示，即速度矢量满足 \(\vec{V} = \nabla\phi\)，其直角坐标分量为：</p>
+\[u = \frac{\partial\phi}{\partial x}, \qquad v = \frac{\partial\phi}{\partial y}, \qquad w = \frac{\partial\phi}{\partial z}\]
+<p>计算速度场的旋度 (涡量) \(\vec{\zeta} = \nabla\times\vec{V} = \nabla\times(\nabla\phi)\)：</p>
+\[\nabla\times(\nabla\phi) = \left(\frac{\partial w}{\partial y} - \frac{\partial v}{\partial z}\right)\hat{i} + \left(\frac{\partial u}{\partial z} - \frac{\partial w}{\partial x}\right)\hat{j} + \left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right)\hat{k}\]
+\[= \left(\frac{\partial^2\phi}{\partial y\partial z} - \frac{\partial^2\phi}{\partial z\partial y}\right)\hat{i} + \left(\frac{\partial^2\phi}{\partial z\partial x} - \frac{\partial^2\phi}{\partial x\partial z}\right)\hat{j} + \left(\frac{\partial^2\phi}{\partial x\partial y} - \frac{\partial^2\phi}{\partial y\partial x}\right)\hat{k}\]
+<p>对于连续可微流场，二阶混合偏导数与求导次序无关 (Clairaut–Schwarz 定理)，每一项括号内的差均恒等于零，故：</p>
+\[\vec{\zeta} = \nabla\times\vec{V} \equiv \vec{0}\]
+<p>即一切能够用标量速度势表示的流动必定是无旋流动 (势流)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>本结论是矢量恒等式 \(\nabla\times(\nabla\phi) \equiv \vec{0}\) 在流体力学中的直接体现，与流体是否可压缩无关。反之在单连通域中，若 \(\nabla\times\vec{V} = \vec{0}\)，也一定存在速度势 \(\phi\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-26" data-level="practice">
+<h3><span class="tno">Prob. 3.26</span>有旋流场的流函数、角速度及速度势存在性</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch2-4">笔记 §2.4 流函数 →</a>
+</div>
+<div class="q">
+<p>Calculate the stream function and angular velocity associated with the following velocity field:</p>
+\[\mathbf{V} = -y^3\hat{i} + x^4\hat{j}\]
+<p>Can this flow have a velocity potential?</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>已知速度分量为 \(u = -y^3\)、\(v = x^4\)。</p>
+<p><b>1. 检验不可压缩条件并求流函数 \(\psi\)：</b></p>
+\[\nabla\cdot\mathbf{V} = \frac{\partial(-y^3)}{\partial x} + \frac{\partial(x^4)}{\partial y} = 0 + 0 = 0\]
+<p>满足不可压缩连续方程，故不可压缩流函数 \(\psi(x,y)\) 存在。由 \(u = \dfrac{\partial\psi}{\partial y}\)、\(v = -\dfrac{\partial\psi}{\partial x}\)：</p>
+\[\frac{\partial\psi}{\partial y} = -y^3 \implies \psi(x,y) = -\frac{1}{4}y^4 + f(x)\]
+\[-\frac{\partial\psi}{\partial x} = -f'(x) = x^4 \implies f'(x) = -x^4 \implies f(x) = -\frac{1}{5}x^5 + C\]
+<p>因此流函数为：</p>
+\[\psi(x,y) = -\frac{1}{4}y^4 - \frac{1}{5}x^5 + C\]
+<p><b>2. 计算流体微元角速度 \(\vec{\omega}\)：</b></p>
+\[\omega_z = \frac{1}{2}\left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right) = \frac{1}{2}\big(4x^3 - (-3y^2)\big) = \frac{1}{2}(4x^3 + 3y^2)\]
+<p>即角速度矢量为 \(\vec{\omega} = \dfrac{1}{2}(4x^3 + 3y^2)\hat{k}\)。</p>
+<p><b>3. 速度势是否存在：</b><strong>不能</strong>存在速度势。因为 \(\vec{\omega} \ne \vec{0}\) (除曲线 \(4x^3 + 3y^2 = 0\) 外涡量 \(\zeta_z = 2\omega_z = 4x^3 + 3y^2 \ne 0\))，该流动为有旋流，由 Prob. 3.25 的逆否命题可知不可能存在速度势 \(\phi\)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>将 Prob. 3.24 与 Prob. 3.26 放在一起记忆最为清晰：<b>流函数 \(\psi\)</b> 存在 \(\Leftrightarrow\) 不可压缩 (或二维定常质量守恒)，不要求无旋；<b>速度势 \(\phi\)</b> 存在 \(\Leftrightarrow\) 无旋，不要求不可压缩。本例有 \(\psi\) 无 \(\phi\)，而 Prob. 3.24 恰好有 \(\phi\) 无不可压缩 \(\psi\)。</li>
+</ul></div>
+</details>
+</article>
+
+</section>

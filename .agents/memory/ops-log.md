@@ -2,6 +2,12 @@
 
 > 每次 Agent 完成资料入库、课程新增、故障修复或全站巡检后，在此文件顶部追加一条简洁记录。
 
+## 2026-12-04 · 新增空气动力学 Anderson 习题与解答网页
+
+- **新建习题集源码与构建**：新增 `aerodynamics/_build/exercises/` (`package.json` 锁定 `katex@0.16.47`、`build.js`、`template.html`、`src/01-*.html` 至 `src/09-*.html`)，预渲染生成单文件 `aerodynamics/exercises.html` (2725 个 KaTeX 公式，0 错误，约 5.26 MB)，并从 Anderson & Cadou 第 7 版教材裁剪 11 张附图至 `aerodynamics/exercises/`。
+- **内容编排与功能**：按 `aerodynamics/course-notes.html` 五大部分与九大专题收录第 1–15 章共 103 道习题 (核心必做 54 题、巩固练习 49 题)，每题均附英文原题、逐步推导与数值验算、课程笔记 `#chX-Y` 锚点及补充说明，支持顶栏 "仅看核心必做" 筛选与全部展开/收起。
+- **站点整合与校验**：更新 `aerodynamics/index.html`、`index.html` (保留原有 Tutorial 1–4 链接) 与 `AGENTS.md` 第 1 节页面表；`node scripts/check-site.mjs --check-builds` 全部通过 (`0` 错误)。
+
 ## 2026-12-02 · 每日巡检定时任务改为手动执行
 
 - **停用每日定时新建对话任务**：移除 `~/.gemini/config/sidecars/stickydog-weekly-audit/sidecar.json` (`Study Notes Drive Inbox & Weekly Audit`)，消除每日 21:00 自动新建对话与弹窗通知；保留轻量事件监听哨兵 `Study Notes Inbox & Issue Watcher` (仅本地 `_inbox/` 或 `agent-todo` Issue 触发)。

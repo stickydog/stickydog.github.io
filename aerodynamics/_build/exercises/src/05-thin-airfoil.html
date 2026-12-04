@@ -1,0 +1,285 @@
+<section class="set" id="p2-2" data-short="Ch. 7–8 薄翼理论">
+<h2 class="set-title"><span class="set-num">第二部分 · Ch. 7–8</span>Kelvin 环量定理与薄翼理论<span class="set-src">Anderson Ch. 4 · 9 题</span></h2>
+<p class="lead">本组对应课程笔记第二部分 Ch. 7–8，涵盖 Kelvin 环量守恒定理的推导、对称与有弯度薄翼的涡面积分求解、NACA 4412 分段中弧线解析积分、理论与实验的黏性减弯对比，以及气动中心位置与倒飞升力特性。</p>
+
+<article class="task" id="prob-4-3" data-level="core">
+<h3><span class="tno">Prob. 4.3</span>推导 Kelvin 环量定理</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch7-1">笔记 §7.1 Kelvin 环量定理 →</a>
+</div>
+<div class="q">
+  <p>Starting with the definition of circulation, derive Kelvin's circulation theorem, Equation (4.11).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>由环量的定义 (采用 Anderson 顺时针为正的约定，式 (2.138))，沿随流体质点运动的封闭流体曲线 \(C(t)\)：</p>
+\[\Gamma(t) = -\oint_{C(t)} \vec{V}\cdot\mathrm{d}\vec{s}\]
+<p>对环量取随流体微元运动的时间导数 (物质导数 \(\frac{\mathrm{D}}{\mathrm{D}t}\))，注意曲线 \(C(t)\) 随时间变形，微元弧长矢量为 \(\mathrm{d}\vec{s} = \vec{r}(\xi + \mathrm{d}\xi, t) - \vec{r}(\xi, t)\)，由乘积求导法则：</p>
+\[\frac{\mathrm{D}\Gamma}{\mathrm{D}t} = -\oint_{C(t)} \frac{\mathrm{D}\vec{V}}{\mathrm{D}t}\cdot\mathrm{d}\vec{s} - \oint_{C(t)} \vec{V}\cdot\frac{\mathrm{D}(\mathrm{d}\vec{s})}{\mathrm{D}t}\]
+<p>分别化简右侧两项积分：</p>
+<ol>
+<li><b>第二项积分：</b>由于 \(\frac{\mathrm{D}(\mathrm{d}\vec{s})}{\mathrm{D}t} = \mathrm{d}\left(\frac{\mathrm{D}\vec{r}}{\mathrm{D}t}\right) = \mathrm{d}\vec{V}\)，故
+\[\oint_{C(t)} \vec{V}\cdot\mathrm{d}\vec{V} = \oint_{C(t)} \mathrm{d}\left(\frac{V^2}{2}\right) = 0\]
+因为 \(V^2/2\) 是空间单值函数，沿封闭曲线积分恒为零。</li>
+<li><b>第一项积分：</b>在无黏、无体力 (\(\vec{f} = 0\)) 的假设下，Euler 动量方程给出 \(\frac{\mathrm{D}\vec{V}}{\mathrm{D}t} = -\frac{1}{\rho}\nabla p\)。代入后得：
+\[-\oint_{C(t)} \frac{\mathrm{D}\vec{V}}{\mathrm{D}t}\cdot\mathrm{d}\vec{s} = \oint_{C(t)} \frac{1}{\rho}\nabla p\cdot\mathrm{d}\vec{s} = \oint_{C(t)} \frac{\mathrm{d}p}{\rho}\]
+对于不可压缩流 (\(\rho = \text{const}\)) 或正压可压缩流 (\(\rho = \rho(p)\)，例如等熵流)，\(\int \mathrm{d}p/\rho\) 为恰当微分 (只依赖于压力 \(p\) 这一单值状态量)，沿闭合回路 \(C(t)\) 积分同样恒为零。</li>
+</ol>
+<p>合并两项即得 Kelvin 环量定理 — 式 (4.11)：</p>
+\[\frac{\mathrm{D}\Gamma}{\mathrm{D}t} = 0\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>Kelvin 定理是翼型启动涡 (starting vortex) 机制的理论基石：翼型从静止启动前，包围整个流场的大流体回路总环量为零；启动后若在翼型周围形成环量 \(\Gamma_{\text{airfoil}}\)，则后缘必然同时脱落一个等大反向的启动涡 \(\Gamma_{\text{start}} = -\Gamma_{\text{airfoil}}\)，以维持整个材料回路总环量守恒。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-4-4" data-level="practice">
+<h3><span class="tno">Prob. 4.4</span>由前缘力矩积分推导对称薄翼的式 (4.36)</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch7-7">笔记 §7.7 绕前缘的力矩 →</a>
+</div>
+<div class="q">
+  <p>Starting from Equation (4.35), derive Equation (4.36).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>Anderson 式 (4.35) 给出了任意涡分布 \(\gamma(\xi)\) 绕前缘的单位展长俯仰力矩：</p>
+\[M'_{\mathrm{LE}} = -\rho_\infty V_\infty \int_0^c \xi\,\gamma(\xi)\,\mathrm{d}\xi\]
+<p>对于对称薄翼，涡面强度分布由式 (4.24) 给出，变量代换由式 (4.20) 与式 (4.22) 给出：</p>
+\[\xi = \frac{c}{2}(1 - \cos\theta),\qquad \mathrm{d}\xi = \frac{c}{2}\sin\theta\,\mathrm{d}\theta,\qquad \gamma(\theta) = 2\alpha V_\infty \frac{1+\cos\theta}{\sin\theta}\]
+<p>当 \(\xi\) 从 \(0\) 积到 \(c\) 时，\(\theta\) 从 \(0\) 积到 \(\pi\)。代入式 (4.35)：</p>
+\[M'_{\mathrm{LE}} = -\rho_\infty V_\infty \int_0^\pi \left[\frac{c}{2}(1-\cos\theta)\right]\left[2\alpha V_\infty\frac{1+\cos\theta}{\sin\theta}\right]\left[\frac{c}{2}\sin\theta\,\mathrm{d}\theta\right]\]
+<p>整理常数与三角项 (\(\sin\theta\) 消去，且 \((1-\cos\theta)(1+\cos\theta) = 1-\cos^2\theta = \sin^2\theta\))：</p>
+\[M'_{\mathrm{LE}} = -\frac{1}{2}\rho_\infty V_\infty^2 c^2 \alpha \int_0^\pi \sin^2\theta\,\mathrm{d}\theta\]
+<p>利用 \(\int_0^\pi \sin^2\theta\,\mathrm{d}\theta = \frac{\pi}{2}\) 以及动压定义 \(q_\infty = \frac{1}{2}\rho_\infty V_\infty^2\)，立即得到式 (4.36)：</p>
+\[M'_{\mathrm{LE}} = -q_\infty c^2 \frac{\pi\alpha}{2}\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>由此可得 \(c_{m,\mathrm{le}} = M'_{\mathrm{LE}}/(q_\infty c^2) = -\frac{\pi\alpha}{2} = -\frac{c_l}{4}\)，进而 \(c_{m,c/4} = c_{m,\mathrm{le}} + \frac{c_l}{4} = 0\)，直接证明了薄翼理论下对称翼型的压力中心与气动中心均精确位于四分之一弦点 \(x = c/4\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-4-5" data-level="core">
+<h3><span class="tno">Prob. 4.5</span>薄对称翼型在 1.5° 迎角下的升力与前缘力矩系数</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch7-6">笔记 §7.6 升力系数与升力线斜率 →</a>
+</div>
+<div class="q">
+  <p>Consider a thin, symmetric airfoil at \(1.5^\circ\) angle of attack. From the results of thin airfoil theory, calculate the lift coefficient and the moment coefficient about the leading edge.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>先将迎角换算为弧度 (thin airfoil theory 公式中的 \(\alpha\) 必须使用弧度)：</p>
+\[\alpha = 1.5^\circ \times \frac{\pi}{180^\circ} = 0.026180\text{ rad}\]
+<p>由对称薄翼理论式 (4.33) 与式 (4.39) (或式 (4.37))：</p>
+\[c_l = 2\pi\alpha = 2\pi(0.026180) = 0.1645\]
+\[c_{m,\mathrm{le}} = -\frac{c_l}{4} = -\frac{\pi\alpha}{2} = -\frac{0.16449}{4} = -0.0411\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>\(c_{m,\mathrm{le}} < 0\) 表示绕前缘产生低头 (pitch-down) 力矩，这与正向升力作用在前缘下游 \(c/4\) 处完全吻合。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-4-6" data-level="core">
+<h3><span class="tno">Prob. 4.6</span>NACA 4412 分段中弧线解析积分求零升迎角与升力系数</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch8-2">笔记 §8.2 弯度的影响 →</a>
+</div>
+<div class="q">
+  <p>The NACA 4412 airfoil has a mean camber line given by</p>
+  \[\frac{z}{c} = \begin{cases} 0.25\left[0.8\dfrac{x}{c} - \left(\dfrac{x}{c}\right)^2\right] & \text{for } 0 \le \dfrac{x}{c} \le 0.4 \\[8pt] 0.111\left[0.2 + 0.8\dfrac{x}{c} - \left(\dfrac{x}{c}\right)^2\right] & \text{for } 0.4 \le \dfrac{x}{c} \le 1 \end{cases}\]
+  <p>Using thin airfoil theory, calculate (a) \(\alpha_{L=0}\), (b) \(c_l\) when \(\alpha = 3^\circ\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>1. 中弧线斜率 \(\frac{\mathrm{d}z}{\mathrm{d}x}\) 与角度变量代换：</b></p>
+<p>对分段表达式分别关于 \(x/c\) 求导：</p>
+\[\frac{\mathrm{d}z}{\mathrm{d}x} = \begin{cases} 0.25\left(0.8 - 2\dfrac{x}{c}\right), & 0 \le \dfrac{x}{c} \le 0.4 \\[6pt] 0.111\left(0.8 - 2\dfrac{x}{c}\right), & 0.4 \le \dfrac{x}{c} \le 1 \end{cases}\]
+<p>引入变换 \(\frac{x}{c} = \frac{1}{2}(1 - \cos\theta)\)，则 \(0.8 - 2\frac{x}{c} = \cos\theta - 0.2\)，且分段点 \(\frac{x}{c} = 0.4\) 对应：</p>
+\[\cos\theta_p = 1 - 2(0.4) = 0.2 \implies \theta_p = \arccos(0.2) = 1.369438\text{ rad}\ (78.46^\circ),\qquad \sin\theta_p = \sqrt{1 - 0.2^2} = 0.979796\]
+<p>由此分段斜率为：</p>
+\[\frac{\mathrm{d}z}{\mathrm{d}x} = \begin{cases} 0.25(\cos\theta - 0.2), & 0 \le \theta \le \theta_p \\ 0.111(\cos\theta - 0.2), & \theta_p \le \theta \le \pi \end{cases}\]
+<p><b>2. (a) 计算零升迎角 \(\alpha_{L=0}\) — 式 (4.61)：</b></p>
+\[\alpha_{L=0} = -\frac{1}{\pi}\int_0^\pi \frac{\mathrm{d}z}{\mathrm{d}x}(\cos\theta_0 - 1)\,\mathrm{d}\theta_0 = -\frac{1}{\pi}\left[0.25\int_0^{\theta_p} (\cos\theta - 0.2)(\cos\theta - 1)\,\mathrm{d}\theta + 0.111\int_{\theta_p}^\pi (\cos\theta - 0.2)(\cos\theta - 1)\,\mathrm{d}\theta\right]\]
+<p>展开被积函数 \((\cos\theta - 0.2)(\cos\theta - 1) = \cos^2\theta - 1.2\cos\theta + 0.2 = 0.7 - 1.2\cos\theta + 0.5\cos 2\theta\)，取其原函数：</p>
+\[F(\theta) = \int (\cos\theta - 0.2)(\cos\theta - 1)\,\mathrm{d}\theta = 0.7\theta - 1.2\sin\theta + 0.25\sin 2\theta\]
+<p>代入上下限 \(\theta_p = 1.369438\text{ rad}\)、\(\sin\theta_p = 0.979796\)、\(\sin 2\theta_p = 2(0.2)(0.979796) = 0.391918\)：</p>
+<ul>
+<li>前段积分：\(F(\theta_p) - F(0) = 0.7(1.369438) - 1.2(0.979796) + 0.25(0.391918) = -0.119168\)，乘以 \(0.25\) 得 \(-0.029792\)</li>
+<li>后段积分：\(F(\pi) - F(\theta_p) = 0.7\pi - (-0.119168) = 2.318283\)，乘以 \(0.111\) 得 \(+0.257329\)</li>
+</ul>
+<p>两段相加并乘以 \(-1/\pi\)：</p>
+\[\alpha_{L=0} = -\frac{-0.029792 + 0.257329}{\pi} = -\frac{0.227537}{\pi} = -0.072427\text{ rad} = -4.15^\circ\]
+<p><b>3. (b) 计算 \(\alpha = 3^\circ\) 时的升力系数 \(c_l\) — 式 (4.60)：</b></p>
+<p>将 \(\alpha = 3^\circ = 0.052360\text{ rad}\) 代入：</p>
+\[c_l = 2\pi(\alpha - \alpha_{L=0}) = 2\pi(0.052360 - (-0.072427)) = 2\pi(0.124787) = 0.784\]
+<p>(或直接以角度制计算：\(c_l = 2\pi\frac{\pi}{180}(3^\circ - (-4.150^\circ)) = 0.10966 \times 7.150 = 0.784\)。)</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>若后半段系数按 NACA 四位数理论精确值 \(m/(1-p)^2 = 0.04/0.36 = 1/9 \approx 0.11111\) 计算，则 \(\alpha_{L=0} = -4.154^\circ\)、\(c_l(3^\circ) = 0.7846\)，与题面所给 \(0.111\) 结果 (\(-4.15^\circ\)、\(0.784\)) 在三位有效数字内完全一致。</li>
+<li>分段点处 (\(\theta \in [\theta_p,\pi]\)) 贡献了绝大部分的负 \(\alpha_{L=0}\)，这印证了薄翼理论的核心物理洞察：越靠近后缘的弯度 (\(1 - \cos\theta\) 权重更大) 对零升迎角和升力的提升越显著。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-4-7" data-level="core">
+<h3><span class="tno">Prob. 4.7</span>NACA 4412 薄翼理论力矩系数与压力中心位置</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch8-2">笔记 §8.2 弯度的影响 →</a>
+</div>
+<div class="q">
+  <p>For the airfoil given in Problem 4.6, calculate \(c_{m,c/4}\) and \(x_{\mathrm{cp}}/c\) when \(\alpha = 3^\circ\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>1. 求 Fourier 系数 \(A_1\) 与 \(A_2\) — 式 (4.51)：</b></p>
+\[A_n = \frac{2}{\pi}\int_0^\pi \frac{\mathrm{d}z}{\mathrm{d}x}\cos n\theta_0\,\mathrm{d}\theta_0 \quad (n=1,2,\dots)\]
+<p>沿用 Prob. 4.6 的分段斜率与分段角 \(\theta_p = \arccos(0.2) = 1.369438\text{ rad}\)，其中 \(\sin\theta_p = 0.979796\)、\(\sin 2\theta_p = 0.391918\)、\(\sin 3\theta_p = \sin\theta_p(4\cos^2\theta_p - 1) = -0.823029\)。</p>
+<ul>
+<li><b>计算 \(A_1\)：</b>被积因子 \((\cos\theta - 0.2)\cos\theta = \frac{1}{2} + \frac{1}{2}\cos 2\theta - 0.2\cos\theta\)，原函数为 \(G_1(\theta) = 0.5\theta + 0.25\sin 2\theta - 0.2\sin\theta\)：
+<ul>
+<li>\(G_1(\theta_p) - G_1(0) = 0.5(1.369438) + 0.25(0.391918) - 0.2(0.979796) = 0.586739\)</li>
+<li>\(G_1(\pi) - G_1(\theta_p) = 0.5\pi - 0.586739 = 0.984057\)</li>
+</ul>
+\[A_1 = \frac{2}{\pi}\big[0.25(0.586739) + 0.111(0.984057)\big] = \frac{2}{\pi}(0.255915) = 0.16292\]
+</li>
+<li><b>计算 \(A_2\)：</b>被积因子 \((\cos\theta - 0.2)\cos 2\theta = \frac{1}{2}(\cos\theta + \cos 3\theta) - 0.2\cos 2\theta\)，原函数为 \(G_2(\theta) = 0.5\sin\theta + \frac{1}{6}\sin 3\theta - 0.1\sin 2\theta\)：
+<ul>
+<li>\(G_2(\theta_p) - G_2(0) = 0.5(0.979796) + \frac{1}{6}(-0.823029) - 0.1(0.391918) = 0.313535\)</li>
+<li>\(G_2(\pi) - G_2(\theta_p) = 0 - 0.313535 = -0.313535\)</li>
+</ul>
+\[A_2 = \frac{2}{\pi}\big[0.25(0.313535) + 0.111(-0.313535)\big] = \frac{2}{\pi}(0.043581) = 0.02774\]
+</li>
+</ul>
+<p><b>2. 计算四分之一弦点力矩系数 \(c_{m,c/4}\) — 式 (4.64)：</b></p>
+\[c_{m,c/4} = \frac{\pi}{4}(A_2 - A_1) = \frac{\pi}{4}(0.027745 - 0.162921) = -0.1062\]
+<p><b>3. 计算 \(\alpha = 3^\circ\) 时的压力中心位置 \(x_{\mathrm{cp}}/c\) — 式 (4.66)：</b></p>
+<p>取 Prob. 4.6 结果 \(c_l(3^\circ) = 0.78406\)：</p>
+\[\frac{x_{\mathrm{cp}}}{c} = \frac{1}{4} - \frac{c_{m,c/4}}{c_l} = 0.25 - \frac{-0.10617}{0.78406} = 0.25 + 0.13541 = 0.3854\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>薄翼理论下 \(c_{m,c/4} = -0.1062\) 完全不随迎角 \(\alpha\) 变化，再次说明 \(c/4\) 点即为理论气动中心；而压力中心 \(x_{\mathrm{cp}}/c = 0.3854\) 落在四分之一弦点之后 (符合正弯度翼型的普遍规律)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-4-8" data-level="practice">
+<h3><span class="tno">Prob. 4.8</span>NACA 4412 薄翼理论预测与风洞实验数据的对比与黏性解释</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch8-2">笔记 §8.2 弯度的影响 →</a>
+</div>
+<div class="q">
+  <p>Compare the results of Problems 4.6 and 4.7 with experimental data for the NACA 4412 airfoil, and note the percentage difference between theory and experiment. (<i>Hint</i>: A good source of experimental airfoil data is Reference 11.)</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>将 Prob. 4.6 与 Prob. 4.7 的薄翼理论预测值与两类 NACA 4412 实验基准逐项对比：</p>
+<p><b>1. 与高 Reynolds 数实验数据对比 (Ref. 11, Abbott &amp; von Doenhoff，以及 Anderson 例 1.3，\(Re \approx 3\times 10^6\text{–}6\times 10^6\))：</b></p>
+<div class="table-wrap"><table class="tbl cols-4">
+<tr><th>气动参数</th><th>薄翼理论 (Prob. 4.6–4.7)</th><th>高 \(Re\) 实验 (Ref. 11 / 例 1.3)</th><th>理论相对实验偏差</th></tr>
+<tr><td>零升迎角 \(\alpha_{L=0}\)</td><td>\(-4.15^\circ\)</td><td>\(\approx -3.9^\circ\text{ 至 }-4.0^\circ\)</td><td>偏负约 \(4\%\text{–}6\%\)</td></tr>
+<tr><td>升力系数 \(c_l(3^\circ)\)</td><td>\(0.784\)</td><td>\(\approx 0.74\text{–}0.75\) (由例 1.3 \(\alpha=4^\circ, c_l=0.85\) 推算)</td><td>偏高约 \(4.5\%\text{–}6\%\)</td></tr>
+<tr><td>四分之一弦点力矩 \(c_{m,c/4}\)</td><td>\(-0.1062\)</td><td>\(-0.090\) (例 1.3 直接给出)</td><td>绝对值偏大 \(18.0\%\) (相对理论值低 \(15.2\%\))</td></tr>
+<tr><td>压力中心 \(x_{\mathrm{cp}}/c\ (3^\circ)\)</td><td>\(0.3854\)</td><td>\(0.25 - (-0.09)/0.745 \approx 0.371\)</td><td>偏后约 \(3.9\%\)</td></tr>
+</table></div>
+<p><b>2. 与低 Reynolds 数流态实验对比 (Anderson Fig. 4.49，PDF p. 423，\(Re = 2.1 \times 10^5\))：</b></p>
+<figure class="fig"><img src="exercises/fig-4-49-naca4412.png" alt="Anderson Fig. 4.49 NACA 4412 流线图与低 Reynolds 数实验升力曲线"></figure>
+<p>在 Fig. 4.49 (a)(b) 与 (f) 中，\(Re = 2.1\times 10^5\) 较低，实测 \(\alpha = 2^\circ\) 时 \(c_l = 0.35\)、\(\alpha = 5^\circ\) 时 \(c_l = 0.60\)，线性内插得 \(\alpha = 3^\circ\) 时 \(c_l \approx 0.43\text{–}0.48\) (读图约 \(0.45\)–\(0.50\))，且零升迎角 \(\alpha_{L=0} \approx -2.0^\circ\text{ 至 }-2.5^\circ\)。此时薄翼理论预估的 \(c_l(3^\circ) = 0.784\) 比低 \(Re\) 实验值高出约 \(55\%\text{–}80\%\)，\(\alpha_{L=0}\) 绝对值偏大近一倍。</p>
+<p><b>3. 理论与实验产生差异的物理原因 (黏性减弯效应 viscous decambering)：</b></p>
+<ul>
+<li><b>有效外形减弯：</b>真实黏性流中，上表面逆压梯度区的边界层位移厚度 \(\delta^*\) 从前缘向后缘迅速增厚，远大于下表面边界层厚度，相当于把翼型有效中弧线向上抬平、有效弯度减小，并在后缘减弱了上下表面的环量建立，从而使实验零升迎角向 \(0^\circ\) 移动、同迎角下的 \(c_l\) 与 \(|c_{m,c/4}|\) 均低于无黏薄翼理论值。</li>
+<li><b>Reynolds 数越低差异越显著：</b>高 \(Re\) (\(6\times 10^6\)) 下边界层很薄，减弯效应仅约 \(5\%\text{–}15\%\)；低 \(Re\) (\(2.1\times 10^5\)) 下边界层更厚甚至在后缘附近出现局部层流分离，导致减弯效应急剧放大。此外，NACA 4412 具有 \(12\%\) 相对厚度，薄翼理论忽略了有限厚度的修正作用。</li>
+</ul>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>工程经验结论：对于中等厚度与弯度的翼型，在高 \(Re\) 附着流动区间内，薄翼理论对升力的预测精度通常优于 \(5\%\text{–}10\%\)，但对力矩系数 \(c_{m,c/4}\) 的高估往往达到 \(15\%\text{–}20\%\)，这正是后缘边界层对后部载荷最敏感的直接体现。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-4-9" data-level="practice">
+<h3><span class="tno">Prob. 4.9</span>推导有弯度薄翼绕前缘力矩系数的级数公式 (4.62)</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch8-2">笔记 §8.2 弯度的影响 →</a>
+</div>
+<div class="q">
+  <p>Starting with Equations (4.35) and (4.43), derive Equation (4.62).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>由式 (4.35) 与有弯度翼型的涡面强度通解式 (4.43)：</p>
+\[M'_{\mathrm{LE}} = -\rho_\infty V_\infty \int_0^c \xi\,\gamma(\xi)\,\mathrm{d}\xi,\qquad \gamma(\theta) = 2V_\infty\left(A_0\frac{1+\cos\theta}{\sin\theta} + \sum_{n=1}^\infty A_n\sin n\theta\right)\]
+<p>代入坐标变换 \(\xi = \frac{c}{2}(1 - \cos\theta)\) 与 \(\mathrm{d}\xi = \frac{c}{2}\sin\theta\,\mathrm{d}\theta\)：</p>
+\[M'_{\mathrm{LE}} = -\rho_\infty V_\infty \int_0^\pi \frac{c}{2}(1-\cos\theta)\cdot 2V_\infty\left(A_0\frac{1+\cos\theta}{\sin\theta} + \sum_{n=1}^\infty A_n\sin n\theta\right)\frac{c}{2}\sin\theta\,\mathrm{d}\theta\]
+<p>注意到 \(\frac{1}{2}\rho_\infty V_\infty^2 c^2 = q_\infty c^2\)，两边同除以 \(q_\infty c^2\) 得力矩系数 \(c_{m,\mathrm{le}} = M'_{\mathrm{LE}}/(q_\infty c^2)\)：</p>
+\[c_{m,\mathrm{le}} = -\int_0^\pi \left[A_0(1-\cos^2\theta) + \sum_{n=1}^\infty A_n(1-\cos\theta)\sin n\theta\sin\theta\right]\mathrm{d}\theta\]
+<p>逐项计算正交积分：</p>
+<ol>
+<li>\(A_0\) 项：\(\int_0^\pi \sin^2\theta\,\mathrm{d}\theta = \frac{\pi}{2}\)。</li>
+<li>\(\sin n\theta\sin\theta\) 项：由三角正交性，\(\int_0^\pi \sin n\theta\sin\theta\,\mathrm{d}\theta = \frac{\pi}{2}\delta_{n,1}\) (仅 \(n=1\) 非零)。</li>
+<li>\(-\cos\theta\sin n\theta\sin\theta\) 项：利用二倍角公式 \(\sin\theta\cos\theta = \frac{1}{2}\sin 2\theta\)，故
+\[-\int_0^\pi \cos\theta\sin n\theta\sin\theta\,\mathrm{d}\theta = -\frac{1}{2}\int_0^\pi \sin n\theta\sin 2\theta\,\mathrm{d}\theta = -\frac{\pi}{4}\delta_{n,2}\]
+(仅 \(n=2\) 非零)。</li>
+</ol>
+<p>汇总以上三项并保留外部负号，立即得到式 (4.62)：</p>
+\[c_{m,\mathrm{le}} = -\left(\frac{\pi}{2}A_0 + \frac{\pi}{2}A_1 - \frac{\pi}{4}A_2\right) = -\frac{\pi}{2}\left(A_0 + A_1 - \frac{A_2}{2}\right)\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>令人惊叹的是，无限项 Fourier 级数 \(\sum_{n=1}^\infty A_n\sin n\theta\) 对升力只涉及 \(A_0, A_1\)，对前缘力矩也仅涉及 \(A_0, A_1, A_2\) 这前三项，其余高阶谐波 (\(n \ge 3\)) 对总升力与总俯仰力矩的积分贡献严格为零。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-4-10" data-level="core">
+<h3><span class="tno">Prob. 4.10</span>由两点实验数据计算 NACA 2412 气动中心位置</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch8-3">笔记 §8.3 气动中心的位置 →</a>
+</div>
+<div class="q">
+  <p>For the NACA 2412 airfoil, the lift coefficient and moment coefficient about the quarter-chord at \(-6^\circ\) angle of attack are \(-0.39\) and \(-0.045\), respectively. At \(4^\circ\) angle of attack, these coefficients are \(0.65\) and \(-0.037\), respectively. Calculate the location of the aerodynamic center.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>由四分之一弦点与气动中心 (aerodynamic center, \(x_{\mathrm{ac}}\)) 之间的力矩平移关系：</p>
+\[M'_{\mathrm{ac}} = M'_{c/4} + L'\left(x_{\mathrm{ac}} - \frac{c}{4}\right) \implies c_{m,\mathrm{ac}} = c_{m,c/4} + c_l\left(\frac{x_{\mathrm{ac}}}{c} - \frac{1}{4}\right)\]
+<p>按照气动中心的定义，\(c_{m,\mathrm{ac}}\) 不随迎角 (从而不随 \(c_l\)) 变化，即 \(\frac{\mathrm{d}c_{m,\mathrm{ac}}}{\mathrm{d}c_l} = 0\)。对 \(\alpha_1 = -6^\circ\) 与 \(\alpha_2 = 4^\circ\) 两个状态列差商：</p>
+\[\frac{x_{\mathrm{ac}}}{c} = \frac{1}{4} - \frac{\Delta c_{m,c/4}}{\Delta c_l} = 0.25 - \frac{c_{m,c/4}(\alpha_2) - c_{m,c/4}(\alpha_1)}{c_l(\alpha_2) - c_l(\alpha_1)}\]
+<p>代入已知数据 (\(c_{l,1} = -0.39, c_{m,1} = -0.045\)；\(c_{l,2} = 0.65, c_{m,2} = -0.037\))：</p>
+\[\frac{x_{\mathrm{ac}}}{c} = 0.25 - \frac{-0.037 - (-0.045)}{0.65 - (-0.39)} = 0.25 - \frac{0.008}{1.04} = 0.25 - 0.00769 = 0.2423\]
+<p>即 NACA 2412 的实测气动中心位于距前缘约 \(24.2\%\) 弦长处 (在四分之一弦点之前 \(0.77\%\) 弦长)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>回代检验：在 \(-6^\circ\) 与 \(4^\circ\) 处，\(c_{m,\mathrm{ac}} = -0.045 + (-0.39)(-0.00769) = -0.0420\)，恰好与 Anderson Fig. 4.11 (见第 4 组 Prob. 4.1 附图) 中水平不变的 \(c_{m,\mathrm{ac}} \approx -0.04\text{ 至 }-0.05\) 曲线吻合。实际有厚度亚声速翼型的气动中心常略位于 \(0.24c\text{–}0.25c\) 之间。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-4-14" data-level="practice">
+<h3><span class="tno">Prob. 4.14</span>正弯度翼型正飞与倒飞的升力特性对比</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch8-2">笔记 §8.2 弯度的影响 →</a>
+</div>
+<div class="q">
+  <p>The question is often asked: Can an airfoil fly upside-down? To answer this, make the following calculation. Consider a positively cambered airfoil with a zero-lift angle of \(-3^\circ\). The lift slope is \(0.1\text{ per degree}\). (<i>a</i>) Calculate the lift coefficient at an angle of attack of \(5^\circ\). (<i>b</i>) Now imagine the same airfoil turned upside-down, but at the same \(5^\circ\) angle of attack as part (<i>a</i>). Calculate its lift coefficient. (<i>c</i>) At what angle of attack must the upside-down airfoil be set to generate the same lift as that when it is right-side-up at a \(5^\circ\) angle of attack?</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>在线性升力区内，升力系数遵循公式 \(c_l = a_0(\alpha - \alpha_{L=0})\)，其中 \(a_0 = 0.1/\text{deg}\)。</p>
+<p><b>(a) 正常正飞状态 (\(\alpha_{L=0} = -3^\circ\)，\(\alpha = 5^\circ\))：</b></p>
+\[c_l = 0.1 \times \big[5^\circ - (-3^\circ)\big] = 0.80\]
+<p><b>(b) 倒扣飞行状态 (\(\alpha = 5^\circ\)，正迎角指前缘朝上抬起)：</b></p>
+<p>翼型上下倒置后，弯度反号 (变为负弯度翼型)，根据对称性，零升迎角也随之反号：\(\alpha_{L=0,\text{inv}} = +3^\circ\)。在相同 \(\alpha = 5^\circ\) 下：</p>
+\[c_{l,\text{inv}} = 0.1 \times (5^\circ - 3^\circ) = 0.20\]
+<p>正升力仅为正飞时的四分之一。</p>
+<p><b>(c) 倒飞时欲获得与正飞 \(\alpha = 5^\circ\) 相同的升力 (\(c_{l,\text{inv}} = 0.80\))：</b></p>
+\[0.80 = 0.1 \times (\alpha_{\text{inv}} - 3^\circ) \implies \alpha_{\text{inv}} = 8^\circ + 3^\circ = 11^\circ\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>因此"弯度翼型可以倒飞"，只需将迎角大幅上仰 (如本题需从 \(5^\circ\) 增至 \(11^\circ\) 来补偿 \(6^\circ\) 的零升迎角损失)。代价是倒飞时不仅阻力显著增大，而且最大升力系数降低、更接近失速迎角；所以特技飞机通常采用对称翼型 (\(\alpha_{L=0} = 0^\circ\))，使正飞与倒飞特性完全对称。</li>
+</ul></div>
+</details>
+</article>
+</section>

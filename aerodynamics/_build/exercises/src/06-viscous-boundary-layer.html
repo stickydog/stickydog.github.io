@@ -1,0 +1,317 @@
+<section class="set" id="p3-1" data-short="Ch. 9–10 边界层与阻力">
+<h2 class="set-title"><span class="set-num">第三部分 · Ch. 9–10</span>边界层、摩擦阻力、压差阻力与流动分离<span class="set-src">Anderson Ch. 1, 3, 4, 15, 19 · 9 题</span></h2>
+<p class="lead">本组对应课程笔记第三部分 Ch. 9–10，涵盖飞行器典型 Reynolds 数数量级、钝体圆柱压差阻力与阻力危机、两类经典精确黏性解 (Couette 流与 Poiseuille 流)、平板层流/湍流边界层厚度与双面摩擦阻力，以及层流向湍流转捩对翼型总阻力的影响。</p>
+
+<article class="task" id="prob-1-18" data-level="practice">
+<h3><span class="tno">Prob. 1.18</span>典型飞行器 DC-3 与 F-22 翼根弦长 Reynolds 数计算</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch9-3">笔记 §9.3 平板边界层与当地 Reynolds 数 →</a>
+</div>
+<div class="q">
+  <p>The purpose of this problem is to give you a feel for the magnitude of Reynolds number appropriate to real airplanes in actual flight.</p>
+  <ol class="parts" type="a">
+  <li>Consider the DC-3. The wing root chord length is \(14.25\text{ ft}\). Consider the DC-3 flying at \(200\text{ miles per hour}\) at sea level. Calculate the Reynolds number for the flow over the wing root chord.</li>
+  <li>Consider the F-22. The chord length where the wing joins the center body is \(21.5\text{ ft}\). Consider the airplane making a high-speed pass at a velocity of \(1320\text{ ft/s}\) at sea level (Mach \(1.2\)). Calculate the Reynolds number at the wing root.</li>
+  </ol>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>查 <b>Appendix E</b> (PDF p. 1139) 与 <b>Ch. 19</b> (PDF p. 1097) 得标准海平面 (SSL) 空气物性参数：</p>
+\[\rho_\infty = 2.3769 \times 10^{-3}\text{ slug/ft}^3,\qquad \mu_\infty = 3.7373 \times 10^{-7}\text{ slug/(ft}\cdot\text{s)}\]
+<p>由此标准海平面运动黏度为 \(\nu_\infty = \mu_\infty/\rho_\infty = 1.5723 \times 10^{-4}\text{ ft}^2/\text{s}\) (SI 对照：\(\rho_\infty = 1.2250\text{ kg/m}^3\)，\(\mu_\infty = 1.7894 \times 10^{-5}\text{ kg/(m}\cdot\text{s)}\)，\(\nu_\infty = 1.4607 \times 10^{-5}\text{ m}^2/\text{s}\))。</p>
+<p><b>(a) DC-3 巡航状态 (英制原单位 + SI 对照)：</b></p>
+<p>先将速度换算为 \(\text{ft/s}\)：\(1\text{ mi/h} = \frac{5280}{3600}\text{ ft/s} = \frac{22}{15}\text{ ft/s}\)，故</p>
+\[V_\infty = 200 \times \frac{5280}{3600} = 293.33\text{ ft/s}\ (89.41\text{ m/s}),\qquad c = 14.25\text{ ft}\ (4.343\text{ m})\]
+\[Re_c = \frac{\rho_\infty V_\infty c}{\mu_\infty} = \frac{V_\infty c}{\nu_\infty} = \frac{(293.33)(14.25)}{1.5723 \times 10^{-4}} = 2.658 \times 10^7 \approx 2.66 \times 10^7\]
+<p><b>(b) F-22 海平面低空高速通场 (英制原单位 + SI 对照)：</b></p>
+<p>已知 \(V_\infty = 1320\text{ ft/s}\ (402.34\text{ m/s})\)，\(c = 21.5\text{ ft}\ (6.553\text{ m})\)：</p>
+\[Re_c = \frac{(1320)(21.5)}{1.5723 \times 10^{-4}} = 1.805 \times 10^8 \approx 1.81 \times 10^8\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>真实全尺寸客机与战斗机翼面上的 Reynolds 数通常在 \(10^7\text{–}10^8\) 量级，远高于一般转捩临界值 (\(Re_{cr} \sim 5\times 10^5\text{–}3\times 10^6\))，因此全尺寸机翼表面的边界层绝大部分处于湍流状态。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-19" data-level="core">
+<h3><span class="tno">Prob. 3.19</span>一战双翼机 SPAD 支柱与张线的圆柱阻力及其占总零升阻力的比例</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch9-9">笔记 §9.9 Reynolds 数对圆柱绕流分离的影响 →</a>
+</div>
+<div class="q">
+  <p>A typical World War I biplane fighter (such as the French SPAD) has a number of vertical interwing struts and diagonal bracing wires. Assume for a given airplane that the total length for the vertical struts (summed together) is \(25\text{ ft}\), and that the struts are cylindrical with a diameter of \(2\text{ in}\). Assume also that the total length of the bracing wires is \(80\text{ ft}\), with a cylindrical diameter of \(\frac{3}{32}\text{ in}\). Calculate the drag (in pounds) contributed by these struts and bracing wires when the airplane is flying at \(120\text{ mi/h}\) at standard sea level. Compare this component of drag with the total zero-lift drag for the airplane, for which the total wing area is \(230\text{ ft}^2\) and the zero-lift drag coefficient is \(0.036\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<figure class="fig"><img src="exercises/fig-3-44-cylinder-cd.png" alt="Anderson Fig. 3.44 圆柱阻力系数 C_D 随 Reynolds 数的变化曲线"></figure>
+<p><b>1. 飞行条件与物性 (Appendix E p. 1139 &amp; Ch. 19 p. 1097)：</b></p>
+<p>飞行速度与海平面标准大气参数：</p>
+\[V_\infty = 120\text{ mi/h} = 120 \times \frac{5280}{3600} = 176.0\text{ ft/s}\ (53.64\text{ m/s})\]
+\[\rho_\infty = 2.3769 \times 10^{-3}\text{ slug/ft}^3,\qquad \mu_\infty = 3.7373 \times 10^{-7}\text{ slug/(ft}\cdot\text{s)},\qquad \nu_\infty = 1.5723 \times 10^{-4}\text{ ft}^2/\text{s}\]
+<p>自由来流动压：</p>
+\[q_\infty = \frac{1}{2}\rho_\infty V_\infty^2 = \frac{1}{2}(2.3769 \times 10^{-3})(176.0)^2 = 36.81\text{ lb/ft}^2\ (1762.6\text{ N/m}^2)\]
+<p><b>2. 计算支柱与张线的直径 Reynolds 数并查 Anderson Fig. 3.44 (PDF p. 322)：</b></p>
+<ul>
+<li><b>翼间支柱 (struts)：</b>\(L_s = 25\text{ ft}\ (7.62\text{ m})\)，\(d_s = \frac{2}{12}\text{ ft} = 0.1667\text{ ft}\ (5.08\text{ cm})\)，迎风参考面积 \(S_s = L_s d_s = 4.167\text{ ft}^2\ (0.3871\text{ m}^2)\)。
+\[Re_s = \frac{V_\infty d_s}{\nu_\infty} = \frac{176.0 \times 0.1667}{1.5723 \times 10^{-4}} = 1.87 \times 10^5\]
+由 <b>Fig. 3.44</b>，\(Re_s = 1.87 \times 10^5\) 位于亚临界层流分离平台末端 (阻力危机发生前)，读取 \(C_{D,s} \approx 1.15\) (读图范围 \(1.1\text{–}1.2\))。</li>
+<li><b>对角张线 (bracing wires)：</b>\(L_w = 80\text{ ft}\ (24.38\text{ m})\)，\(d_w = \frac{3/32}{12}\text{ ft} = 0.007813\text{ ft}\ (2.38\text{ mm})\)，迎风参考面积 \(S_w = L_w d_w = 0.6250\text{ ft}^2\ (0.05806\text{ m}^2)\)。
+\[Re_w = \frac{V_\infty d_w}{\nu_\infty} = \frac{176.0 \times 0.007813}{1.5723 \times 10^{-4}} = 8.74 \times 10^3\]
+由 <b>Fig. 3.44</b>，\(Re_w = 8.74 \times 10^3\) 处于亚临界平台区，读取 \(C_{D,w} \approx 1.1\)。</li>
+</ul>
+<p><b>3. 支柱与张线总阻力计算 (英制 + SI 对照)：</b></p>
+\[D_s = q_\infty S_s C_{D,s} = (36.813)(4.167)(1.15) = 176.4\text{ lb}\ (784.7\text{ N})\]
+\[D_w = q_\infty S_w C_{D,w} = (36.813)(0.6250)(1.1) = 25.3\text{ lb}\ (112.6\text{ N})\]
+\[D_{\text{struts+wires}} = 176.4 + 25.3 = 201.7\text{ lb}\ (897.2\text{ N})\]
+<p>(若取 \(C_{D,s} = 1.1\text{–}1.2\)，则合计阻力区间为 \(194.0\text{–}209.4\text{ lb}\)，即 \(863\text{–}931\text{ N}\)。)</p>
+<p><b>4. 与全机总零升阻力对比：</b></p>
+\[D_0 = q_\infty S C_{D,0} = (36.813)(230)(0.036) = 304.8\text{ lb}\ (1355.9\text{ N})\]
+\[\frac{D_{\text{struts+wires}}}{D_0} = \frac{201.7}{304.8} = 66.2\%\quad (\text{区间 } 63.7\%\text{–}68.7\%)\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>这是一道经典的航空史启示题：外露圆截面支柱和细钢丝张线虽然迎风面积之和只有 \(4.79\text{ ft}^2\) (仅占机翼参考面积 \(230\text{ ft}^2\) 的 \(2.1\%\))，却因钝体流动分离产生高达 \(C_D \approx 1.1\) 的压差阻力，竟吞噬了全机大约三分之二的零升阻力！这直接解释了 1920–1930 年代单翼悬臂结构与流线型包皮支柱取代双翼张线布局的技术革命。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-4-15" data-level="core">
+<h3><span class="tno">Prob. 4.15</span>Spitfire 战斗机翼根全湍流摩擦阻力估算与压差阻力占比</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch9-5">笔记 §9.5 摩擦阻力 →</a>
+</div>
+<div class="q">
+  <p>The airfoil section of the wing of the British Spitfire of World War II fame (see Figure 5.19) is an NACA 2213 at the wing root, tapering to an NACA 2205 at the wing tip. The root chord is \(8.33\text{ ft}\). The measured profile drag coefficient of the NACA 2213 airfoil is \(0.006\) at a Reynolds number of \(9 \times 10^6\). Consider the Spitfire cruising at an altitude of \(18{,}000\text{ ft}\).</p>
+  <ol class="parts" type="a">
+  <li>At what velocity is it flying for the root chord Reynolds number to be \(9 \times 10^6\)?</li>
+  <li>At this velocity and altitude, assuming completely turbulent flow, estimate the skin-friction drag coefficient for the NACA 2213 airfoil, and compare this with the total profile drag coefficient. Calculate the percentage of the profile drag coefficient that is due to pressure drag. <i>Note</i>: Assume that \(\mu\) varies as the square root of temperature, as first discussed in Section 1.8.</li>
+  </ol>
+</div>
+<details class="sol"><summary>解答</summary>
+<figure class="fig"><img src="exercises/fig-5-19-spitfire.png" alt="Anderson Fig. 5.19 英国喷火式战斗机 Spitfire 三视图"></figure>
+<p><b>1. (a) 18,000 ft 高空大气参数与飞行速度 (Appendix E p. 1139 &amp; Ch. 19 p. 1097)：</b></p>
+<p>查 <b>Appendix E</b> 得 \(h_G = 18{,}000\text{ ft}\) 处标准大气参数：</p>
+\[T = 454.55\,^\circ\text{R}\ (252.53\text{ K}),\qquad \rho = 1.3553 \times 10^{-3}\text{ slug/ft}^3\ (0.6985\text{ kg/m}^3)\]
+<p>海平面标准基准值 (\(h_G = 0\text{ ft}\)) 为 \(T_{\mathrm{SL}} = 518.69\,^\circ\text{R}\)、\(\mu_{\mathrm{SL}} = 3.7373 \times 10^{-7}\text{ slug/(ft}\cdot\text{s)}\)。依题注 \(\mu \propto T^{1/2}\) 计算 \(18{,}000\text{ ft}\) 处动力黏度：</p>
+\[\mu = \mu_{\mathrm{SL}}\sqrt{\frac{T}{T_{\mathrm{SL}}}} = 3.7373 \times 10^{-7}\sqrt{\frac{454.55}{518.69}} = 3.4986 \times 10^{-7}\text{ slug/(ft}\cdot\text{s)}\ \big(1.6751 \times 10^{-5}\text{ kg/(m}\cdot\text{s)}\big)\]
+<p>由 \(Re_c = \rho V c/\mu = 9 \times 10^6\)，已知 \(c = 8.33\text{ ft}\ (2.539\text{ m})\)，解出飞行速度 (英制 + SI)：</p>
+\[V = \frac{Re_c\,\mu}{\rho\,c} = \frac{(9 \times 10^6)(3.4986 \times 10^{-7})}{(1.3553 \times 10^{-3})(8.33)} = 278.9\text{ ft/s} = 190.2\text{ mi/h}\ (85.01\text{ m/s})\]
+<p><b>2. (b) 全湍流双面摩擦阻力系数与压差阻力占比：</b></p>
+<p>将翼型上下表面近似为平板，单面湍流摩擦阻力系数由式 (4.88) / 式 (19.2) 给出：</p>
+\[C_{f,\text{one-side}} = \frac{0.074}{Re_c^{1/5}} = \frac{0.074}{(9 \times 10^6)^{0.2}} = \frac{0.074}{24.595} = 0.003009\]
+<p>翼型具有<b>上下两个表面</b> (因子 \(2\))，故全湍流总摩擦阻力系数为：</p>
+\[c_{d,f} = 2\,C_{f,\text{one-side}} = 2 \times 0.003009 = 0.00602\]
+<p>与实测总剖面阻力系数 \(c_d = 0.006\) 对比：全湍流估算的摩擦阻力系数 \(c_{d,f} = 0.00602\) 已经与实测总剖面阻力 \(0.006\) 几乎相等 (甚至略高出 \(0.3\%\))，按名义差值计算：</p>
+\[\frac{c_d - c_{d,f}}{c_d} = \frac{0.006 - 0.00602}{0.006} \approx -0.3\% \approx 0\%\]
+<p>这表面上看似"压差阻力约为 \(0\%\)"，实则暴露了<b>假设全弦长均为湍流高估了前缘附近的摩擦阻力</b>——真实翼型从前缘起始必然存在一段层流边界层，这正是 Prob. 4.16 引入转捩修正的原因。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>若只算单面 \(0.00301\) 就会误以为压差阻力高达 \(50\%\)，从而违背流线型翼型以摩擦阻力为主 (约 \(80\%\text{–}90\%\)) 的基本物理事实；计入双面因子 \(2\) 后才立刻发现全湍流模型偏高，进而自然引出下一题的层流–湍流转捩分析。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-4-16" data-level="practice">
+<h3><span class="tno">Prob. 4.16</span>考虑前缘层流段转捩后的 Spitfire 翼型双面摩擦阻力</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch9-4">笔记 §9.4 层流与湍流边界层 →</a>
+</div>
+<div class="q">
+  <p>For the conditions given in Problem 4.15, a more reasonable calculation of the skin friction coefficient would be to assume an initially laminar boundary layer starting at the leading edge, and then transitioning to a turbulent boundary layer at some point downstream. Calculate the skin-friction coefficient for the Spitfire's airfoil described in Problem 4.15, but this time assuming a critical Reynolds number of \(10^6\) for transition.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>在 Prob. 4.15 工况下，总弦长 Reynolds 数 \(Re_c = 9 \times 10^6\)，取临界转捩 Reynolds 数 \(Re_{cr} = 10^6\)，则转捩点相对位置为：</p>
+\[\frac{x_1}{c} = \frac{Re_{cr}}{Re_c} = \frac{10^6}{9 \times 10^6} = \frac{1}{9} = 0.1111\]
+<p>按照 Anderson 第 4.12 节混合边界层公式 (式 (4.92))，先计算单面三个分量：</p>
+<ul>
+<li>前缘至 \(x_1\) 段层流系数 (式 (4.86))：
+\[(C_{f,1})_{\mathrm{lam}} = \frac{1.328}{\sqrt{Re_{cr}}} = \frac{1.328}{\sqrt{10^6}} = 0.001328\]
+</li>
+<li>全弦长湍流系数 (来自 Prob. 4.15)：
+\[(C_{f,c})_{\mathrm{turb}} = \frac{0.074}{(9 \times 10^6)^{0.2}} = 0.003009\]
+</li>
+<li>前缘至 \(x_1\) 段虚拟湍流系数 (式 (4.88))：
+\[(C_{f,1})_{\mathrm{turb}} = \frac{0.074}{(10^6)^{0.2}} = \frac{0.074}{15.849} = 0.004669\]
+</li>
+</ul>
+<p>代入单面合成公式式 (4.92)：</p>
+\[C_{f,\text{one-side}} = \frac{x_1}{c}(C_{f,1})_{\mathrm{lam}} + (C_{f,c})_{\mathrm{turb}} - \frac{x_1}{c}(C_{f,1})_{\mathrm{turb}} = \frac{1}{9}(0.001328) + 0.003009 - \frac{1}{9}(0.004669) = 0.002637\]
+<p>计及翼型<b>上下双面</b> (因子 \(2\))，得净摩擦阻力系数：</p>
+\[c_{d,f} = 2\,C_{f,\text{one-side}} = 2 \times 0.002637 = 0.005275 \approx 0.00528\]
+<p>与实测总剖面阻力 \(c_d = 0.006\) 对比，此时压差阻力占总剖面阻力的比例为：</p>
+\[\frac{c_d - c_{d,f}}{c_d} = \frac{0.006 - 0.005275}{0.006} = 12.1\%\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>\(87.9\%\) 摩擦阻力 + \(12.1\%\) 压差阻力的分配完全符合流线型亚声速翼型的物理真实 (Anderson 第 4.12 节指出一般流线型翼型约 \(80\%\text{–}85\%\) 为摩擦阻力，\(15\%\text{–}20\%\) 为压差阻力)。仅仅前缘 \(11.1\%\) 弦长的层流区就使总摩擦阻力下降了 \(12.3\%\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-15-1" data-level="core">
+<h3><span class="tno">Prob. 15.1</span>无压力梯度的平面 Couette 流动速度剖面与壁面切应力</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch9-2">笔记 §9.2 边界层速度剖面与壁面切应力 →</a>
+</div>
+<div class="q">
+  <p>Consider the incompressible viscous flow of air between two infinitely long parallel plates separated by a distance \(h\). The bottom plate is stationary, and the top plate is moving at the constant velocity \(u_e\) in the direction of the plate. Assume that no pressure gradient exists in the flow direction.</p>
+  <ol class="parts" type="a">
+  <li>Obtain an expression for the variation of velocity between the plates.</li>
+  <li>If \(T = \text{constant} = 320\text{ K}\), \(u_e = 30\text{ m/s}\), and \(h = 0.01\text{ m}\), calculate the shear stress on the top and bottom plates.</li>
+  </ol>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>1. (a) 由 Navier–Stokes 方程推导速度分布：</b></p>
+<p>取下板为 \(y = 0\)、上板为 \(y = h\)，两板沿 \(x\) 方向无限长且流动定常、不可压缩，因此所有流动量与 \(x\) 无关 (\(\frac{\partial}{\partial x} = 0\)) 且 \(\frac{\partial}{\partial t} = 0\)。由二维连续性方程 \(\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0\) 得 \(\frac{\partial v}{\partial y} = 0\)；结合壁面无穿透条件 \(v(0) = 0\)，全流场法向速度 \(v \equiv 0\)。又已知无压力梯度 (\(\frac{\partial p}{\partial x} = 0\)) 且等温常黏度 (\(\mu = \text{const}\))，\(x\) 向 Navier–Stokes 方程简化为：</p>
+\[\mu\frac{\mathrm{d}^2 u}{\mathrm{d}y^2} = 0 \implies u(y) = C_1 y + C_2\]
+<p>施加上下壁面无滑移边界条件 \(u(0) = 0\)、\(u(h) = u_e\)，解得 \(C_2 = 0\)、\(C_1 = u_e/h\)，即线性速度剖面 (平面 Couette 流)：</p>
+\[u(y) = u_e\frac{y}{h}\]
+<p><b>2. (b) 计算 \(T = 320\text{ K}\) 下上下平板的壁面切应力：</b></p>
+<p>首先求 \(T = 320\text{ K}\) 处空气的动力黏度 \(\mu\)。利用 Ch. 19 p. 1097 标准海平面参考值 \(\mu_0 = 1.7894 \times 10^{-5}\text{ kg/(m}\cdot\text{s)}\)、\(T_0 = 288\text{ K}\) 代入 Sutherland 公式式 (15.3)：</p>
+\[\mu = \mu_0\left(\frac{T}{T_0}\right)^{3/2}\frac{T_0 + 110}{T + 110} = 1.7894 \times 10^{-5}\left(\frac{320}{288}\right)^{3/2}\frac{288 + 110}{320 + 110} = 1.940 \times 10^{-5}\text{ kg/(m}\cdot\text{s)}\]
+<p>(注：若采用粗糙幂次近似 \(\mu \propto T^{1/2}\)，则得 \(\mu \approx 1.886 \times 10^{-5}\text{ kg/(m}\cdot\text{s)}\)，偏差约 \(2.8\%\)；黏性流动章节以 Sutherland 公式为准。)</p>
+<p>由于速度梯度在板间处处为常数 \(\frac{\mathrm{d}u}{\mathrm{d}y} = \frac{u_e}{h}\)，牛顿内摩擦定律给出上下壁面承受的切应力大小相等：</p>
+\[\tau_w = \mu\frac{\mathrm{d}u}{\mathrm{d}y} = \mu\frac{u_e}{h} = (1.940 \times 10^{-5})\frac{30}{0.01} = 0.0582\text{ N/m}^2\]
+<p>方向说明：流体对<b>下静止板</b>施加沿 \(+x\) 方向 (向右拖曳) 的切应力 \(0.0582\text{ N/m}^2\)；流体对<b>上运动板</b>施加沿 \(-x\) 方向 (阻碍上板向右运动) 的切应力 \(0.0582\text{ N/m}^2\)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>从动量平衡看也一目了然：因为没有压力梯度，流体微元层间切应力 \(\tau_{xy}(y) = \mu\,\mathrm{d}u/\mathrm{d}y\) 必须处处相等，否则水平合力无法平衡；上下两板传递着等大反向的切应力。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-15-2" data-level="practice">
+<h3><span class="tno">Prob. 15.2</span>恒定压力梯度下的平面 Poiseuille 流动速度剖面与壁面切应力</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch9-2">笔记 §9.2 边界层速度剖面与壁面切应力 →</a>
+</div>
+<div class="q">
+  <p>Assume that the two parallel plates in Problem 15.1 are both stationary but that a constant pressure gradient exists in the flow direction (i.e., \(\mathrm{d}p/\mathrm{d}x = \text{constant}\)).</p>
+  <ol class="parts" type="a">
+  <li>Obtain an expression for the variation of velocity between the plates.</li>
+  <li>Obtain an expression for the shear stress on the plates in terms of \(\mathrm{d}p/\mathrm{d}x\).</li>
+  </ol>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>1. (a) 抛物线型速度分布：</b></p>
+<p>两板均静止且平行无限长，与 Prob. 15.1 同理得定常充分发展条件 \(\frac{\partial}{\partial x} = 0\) (对速度)、\(v \equiv 0\)，但保留恒定流向压力梯度 \(\frac{\mathrm{d}p}{\mathrm{d}x} = \text{const}\)。\(x\) 向 Navier–Stokes 方程化为：</p>
+\[\mu\frac{\mathrm{d}^2 u}{\mathrm{d}y^2} = \frac{\mathrm{d}p}{\mathrm{d}x} \implies \frac{\mathrm{d}^2 u}{\mathrm{d}y^2} = \frac{1}{\mu}\frac{\mathrm{d}p}{\mathrm{d}x}\]
+<p>对 \(y\) 积分两次得通解：</p>
+\[u(y) = \frac{1}{2\mu}\frac{\mathrm{d}p}{\mathrm{d}x}\,y^2 + C_1 y + C_2\]
+<p>代入上下静止壁面无滑移边界条件 \(u(0) = 0\) 与 \(u(h) = 0\)，解得 \(C_2 = 0\) 与 \(C_1 = -\frac{h}{2\mu}\frac{\mathrm{d}p}{\mathrm{d}x}\)，因此速度剖面为对称抛物线：</p>
+\[u(y) = \frac{1}{2\mu}\frac{\mathrm{d}p}{\mathrm{d}x}(y^2 - hy) = -\frac{h^2}{2\mu}\frac{\mathrm{d}p}{\mathrm{d}x}\left[\frac{y}{h}\left(1 - \frac{y}{h}\right)\right]\]
+<p>(当顺压梯度 \(\frac{\mathrm{d}p}{\mathrm{d}x} < 0\) 时，流速 \(u(y) > 0\) 沿 \(+x\) 方向流动，中心面 \(y = h/2\) 处达到最大速度 \(u_{\max} = -\frac{h^2}{8\mu}\frac{\mathrm{d}p}{\mathrm{d}x}\)。)</p>
+<p><b>2. (b) 两板壁面切应力：</b></p>
+<p>先求速度梯度 \(\frac{\mathrm{d}u}{\mathrm{d}y} = \frac{1}{2\mu}\frac{\mathrm{d}p}{\mathrm{d}x}(2y - h)\)。依据定义 \(\tau_{yx} = \mu\frac{\mathrm{d}u}{\mathrm{d}y}\)：</p>
+<ul>
+<li>在<b>下板 (\(y = 0\))</b>：\(\left.\mu\frac{\mathrm{d}u}{\mathrm{d}y}\right|_{y=0} = -\frac{h}{2}\frac{\mathrm{d}p}{\mathrm{d}x}\)，流体对下板施加沿流向 (\(+x\) 当 \(\mathrm{d}p/\mathrm{d}x < 0\)) 的切应力：
+\[\tau_{w,\text{bottom}} = -\frac{h}{2}\frac{\mathrm{d}p}{\mathrm{d}x}\]
+</li>
+<li>在<b>上板 (\(y = h\))</b>：\(\left.\mu\frac{\mathrm{d}u}{\mathrm{d}y}\right|_{y=h} = +\frac{h}{2}\frac{\mathrm{d}p}{\mathrm{d}x}\)；因上板朝下面对流体，流体对上板施加的切应力为 \(-\tau_{yx}(h) = -\frac{h}{2}\frac{\mathrm{d}p}{\mathrm{d}x}\) (同样沿流向拖曳上板)，即两板所受拖曳切应力大小完全相等：
+\[|\tau_w| = -\frac{h}{2}\frac{\mathrm{d}p}{\mathrm{d}x} \quad \left(\text{当 }\frac{\mathrm{d}p}{\mathrm{d}x} < 0\text{ 时为正}\right)\]
+</li>
+</ul>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>总控制体力平衡验证：取单位宽度、长度为 \(\Delta x\) 的槽道流体控制体，左右端面净压差推力为 \((-\frac{\mathrm{d}p}{\mathrm{d}x}\Delta x)h\)，必然等于上下两壁面对流体的反作用摩擦阻力之和 \(2|\tau_w|\Delta x\)，立刻得到 \(|\tau_w| = -\frac{h}{2}\frac{\mathrm{d}p}{\mathrm{d}x}\)，与 Navier–Stokes 精确解完全一致。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-19-1" data-level="core">
+<h3><span class="tno">Prob. 19.1</span>Piper Cherokee 矩形机翼全层流与全湍流双面摩擦阻力对比</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch9-5">笔记 §9.5 摩擦阻力 →</a>
+</div>
+<div class="q">
+  <p>The wing on a Piper Cherokee general aviation aircraft is rectangular, with a span of \(9.75\text{ m}\) and a chord of \(1.6\text{ m}\). The aircraft is flying at cruising speed (\(141\text{ mi/h}\)) at sea level. Assume that the skin-friction drag on the wing can be approximated by the drag on a flat plate of the same dimensions. Calculate the skin-friction drag:</p>
+  <ol class="parts" type="a">
+  <li>If the flow were completely laminar (which is not the case in real life)</li>
+  <li>If the flow were completely turbulent (which is more realistic)</li>
+  </ol>
+  <p>Compare the two results.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>1. 单位换算与标准海平面条件 (Appendix D p. 1130 &amp; Ch. 19 p. 1097)：</b></p>
+<ul>
+<li>\(V_\infty = 141\text{ mi/h} \times 0.44704 = 63.03\text{ m/s}\) (英制对照：\(206.80\text{ ft/s}\))</li>
+<li>机翼平面面积 \(S = b\cdot c = 9.75 \times 1.6 = 15.60\text{ m}^2\)</li>
+<li>标准海平面空气参数：\(\rho_\infty = 1.2250\text{ kg/m}^3\)，\(\mu_\infty = 1.7894 \times 10^{-5}\text{ kg/(m}\cdot\text{s)}\) (注：课程笔记 §9.2 简记 \(\mu \approx 1.78\times 10^{-5}\)，本题按 Ch. 19 题首所给精确值 \(1.7894\times 10^{-5}\) 计算)</li>
+</ul>
+<p>计算动压与弦长 Reynolds 数：</p>
+\[q_\infty = \frac{1}{2}\rho_\infty V_\infty^2 = \frac{1}{2}(1.2250)(63.033)^2 = 2433.5\text{ N/m}^2\]
+\[Re_c = \frac{\rho_\infty V_\infty c}{\mu_\infty} = \frac{(1.2250)(63.033)(1.6)}{1.7894 \times 10^{-5}} = 6.904 \times 10^6\]
+<p><b>2. (a) 全层流假设 (上下双面因子 \(2\))：</b></p>
+<p>由 Blasius 平板层流单面摩擦阻力公式 (式 (18.22))：</p>
+\[C_{f,\mathrm{lam}} = \frac{1.328}{\sqrt{Re_c}} = \frac{1.328}{\sqrt{6.904 \times 10^6}} = 5.054 \times 10^{-4}\]
+<p>机翼有<b>上下两个表面</b>，总湿面积为 \(2S\)，故全机翼层流摩擦阻力为：</p>
+\[D_{f,\mathrm{lam}} = 2\,q_\infty S\,C_{f,\mathrm{lam}} = 2(2433.5)(15.60)(5.054 \times 10^{-4}) = 38.37\text{ N}\ (8.63\text{ lb})\]
+<p><b>3. (b) 全湍流假设 (上下双面因子 \(2\))：</b></p>
+<p>由平板湍流单面摩擦阻力公式 (式 (19.2))：</p>
+\[C_{f,\mathrm{turb}} = \frac{0.074}{Re_c^{1/5}} = \frac{0.074}{(6.904 \times 10^6)^{0.2}} = 3.173 \times 10^{-3}\]
+<p>双面湍流总摩擦阻力为：</p>
+\[D_{f,\mathrm{turb}} = 2\,q_\infty S\,C_{f,\mathrm{turb}} = 2(2433.5)(15.60)(3.173 \times 10^{-3}) = 240.9\text{ N}\ (54.15\text{ lb})\]
+<p><b>4. 结果对比：</b>在相同飞行条件下，全湍流摩擦阻力是全层流的 \(\frac{240.88}{38.37} = 6.28\) 倍！这直观说明了湍流边界层内部动量交换剧烈、近壁速度梯度远高于层流，从而导致表面摩擦阻力大幅攀升。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>工程上之所以不惜代价设计"自然层流翼型 (NLF)"甚至采用边界层抽吸来推迟转捩，根源就在这里：维持层流区能把局部摩擦阻力压低一个量级 (本例中达 \(6.28\) 倍的差距)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-19-2" data-level="core">
+<h3><span class="tno">Prob. 19.2</span>Piper Cherokee 机翼后缘处的层流与湍流边界层厚度</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch9-4">笔记 §9.4 层流与湍流边界层 →</a>
+</div>
+<div class="q">
+  <p>For the case in Problem 19.1, calculate the boundary-layer thickness at the trailing edge for (<i>a</i>) completely laminar flow and (<i>b</i>) completely turbulent flow.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>沿用 Prob. 19.1 的弦长 \(c = 1.6\text{ m}\) 与后缘 (\(x = c\)) 处的弦长 Reynolds 数 \(Re_c = 6.904 \times 10^6\)。</p>
+<p><b>(a) 全层流边界层厚度 (Blasius 解，式 (18.23) / Ch. 19 对比式)：</b></p>
+\[\delta_{\mathrm{lam}}(c) = \frac{5.0\,c}{\sqrt{Re_c}} = \frac{5.0 \times 1.6}{\sqrt{6.904 \times 10^6}} = 3.045 \times 10^{-3}\text{ m} = 3.04\text{ mm}\]
+<p><b>(b) 全湍流边界层厚度 (1/7 次方律，式 (19.1))：</b></p>
+\[\delta_{\mathrm{turb}}(c) = \frac{0.37\,c}{Re_c^{1/5}} = \frac{0.37 \times 1.6}{(6.904 \times 10^6)^{0.2}} = 2.538 \times 10^{-2}\text{ m} = 25.4\text{ mm}\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>后缘处湍流边界层厚度 (\(25.4\text{ mm}\)) 约为层流 (\(3.04\text{ mm}\)) 的 \(8.34\) 倍，但相对于 \(1.6\text{ m}\) 的弦长仍然只有 \(\delta/c \approx 1.6\%\)，这从数值上直接验证了 Prandtl 薄边界层假设 (\(\delta \ll c\)) 在高 Reynolds 数飞行器上的高度适用性。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-19-3" data-level="practice">
+<h3><span class="tno">Prob. 19.3</span>计入层流–湍流转捩后 Piper Cherokee 机翼的摩擦阻力</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch9-4">笔记 §9.4 层流与湍流边界层 →</a>
+</div>
+<div class="q">
+  <p>For the case in Problem 19.1, calculate the skin-friction drag accounting for transition. Assume the transition Reynolds number \(= 5 \times 10^5\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>已知 \(Re_c = 6.904 \times 10^6\)、转捩临界 Reynolds 数 \(Re_{cr} = 5 \times 10^5\)，则转捩位置位于：</p>
+\[\frac{x_{cr}}{c} = \frac{Re_{cr}}{Re_c} = \frac{5 \times 10^5}{6.904 \times 10^6} = 0.07242 \implies x_{cr} = 0.07242 \times 1.6 = 0.1159\text{ m}\ (11.6\text{ cm})\]
+<p>利用混合边界层单面总摩擦阻力系数公式 (式 (4.92))：</p>
+\[C_{f,\text{one-side}} = \frac{x_{cr}}{c}(C_{f,1})_{\mathrm{lam}} + (C_{f,c})_{\mathrm{turb}} - \frac{x_{cr}}{c}(C_{f,1})_{\mathrm{turb}}\]
+<p>分别计算各段系数：</p>
+<ul>
+<li>\((C_{f,1})_{\mathrm{lam}} = \dfrac{1.328}{\sqrt{5 \times 10^5}} = 1.878 \times 10^{-3}\)</li>
+<li>\((C_{f,c})_{\mathrm{turb}} = 3.173 \times 10^{-3}\) (来自 Prob. 19.1b)</li>
+<li>\((C_{f,1})_{\mathrm{turb}} = \dfrac{0.074}{(5 \times 10^5)^{0.2}} = 5.360 \times 10^{-3}\)</li>
+</ul>
+<p>代入得单面平均摩擦阻力系数：</p>
+\[C_{f,\text{one-side}} = 0.07242(1.878 \times 10^{-3}) + 3.173 \times 10^{-3} - 0.07242(5.360 \times 10^{-3}) = 2.920 \times 10^{-3}\]
+<p>计及机翼<b>上下双面</b> (因子 \(2\))，得实际含转捩的机翼总摩擦阻力：</p>
+\[D_f = 2\,q_\infty S\,C_{f,\text{one-side}} = 2(2433.5)(15.60)(2.920 \times 10^{-3}) = 221.7\text{ N}\ (49.84\text{ lb})\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>尽管机翼前缘只有前 \(7.2\%\) 弦长 (\(11.6\text{ cm}\)) 处于层流状态，已使全翼面摩擦阻力从全湍流的 \(240.9\text{ N}\) 降至 \(221.7\text{ N}\) (减阻约 \(8.0\%\))。顺便注意在 Prob. 19.1–19.3 中，我们利用机翼表面面积相对翼型厚度近似为平板展开求解；真实弧形曲面因加速区压力梯度变化还会略微修正局部切应力。</li>
+</ul></div>
+</details>
+</article>
+</section>

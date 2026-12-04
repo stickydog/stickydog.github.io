@@ -1,0 +1,411 @@
+<section class="set" id="p4-1" data-short="Ch. 11–13 有限翼展机翼">
+<h2 class="set-title"><span class="set-num">第四部分 · Ch. 11–13</span>有限翼展机翼、升力线理论与全机升阻比<span class="set-src">Anderson Ch. 5, 1 · 13 题</span></h2>
+<p class="lead">围绕有限翼展机翼的三维气动特性展开：先用 Biot–Savart 定律求闭合圆涡环的诱导速度 (Prob. 5.1–5.2)，再运用 Prandtl 升力线理论与 Helmbold / Kuchemann 修正式计算有限翼展升力斜率与诱导阻力 (Prob. 5.3–5.11)，最后结合全机极曲线分析巡航升阻比与最小阻力点 (Prob. 1.15, 1.28)。对应课程笔记第 11–13 章。</p>
+
+<article class="task" id="prob-5-1" data-level="core">
+<h3><span class="tno">Prob. 5.1</span>圆涡环圆心处的诱导速度</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch11-4">笔记 §11.4 涡丝与 Biot–Savart 定律 →</a>
+</div>
+<div class="q">
+  <p>Consider a vortex filament of strength \(\Gamma\) in the shape of a closed circular loop of radius \(R\). Obtain an expression for the velocity induced at the center of the loop in terms of \(\Gamma\) and \(R\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>由三维 Biot–Savart 定律，涡丝微元 \(d\vec{l}\) 在距其 \(\vec{r}\) 处诱导的无穷小速度矢量为</p>
+\[d\vec{V} = \frac{\Gamma}{4\pi}\frac{d\vec{l}\times \vec{r}}{|\vec{r}|^3}\]
+<p>取圆涡环位于 \(xy\) 平面内、圆心在原点 \(O\)，半径为 \(R\)。以极角 \(\theta \in [0, 2\pi)\) 参数化圆环上的微元位置，沿涡环切向有 \(|d\vec{l}| = R\,d\theta\)，从微元指向圆心 \(O\) 的矢量为 \(\vec{r}\)，其模长 \(|\vec{r}| = R\) 且恒与切向微元 \(d\vec{l}\) 正交，即两者夹角为 \(90^\circ\)。</p>
+<p>根据右手定则，若涡量沿逆时针方向循环，则圆环上每一段微元在圆心处诱导的速度 \(d\vec{V}\) 均指向同一法向 (垂直于圆环平面向上)，方向完全一致，因此大小可以直接沿圆周积分：</p>
+\[V = \int_0^{2\pi} \frac{\Gamma}{4\pi}\frac{|d\vec{l}|\,|\vec{r}|\sin 90^\circ}{|\vec{r}|^3} = \frac{\Gamma}{4\pi}\int_0^{2\pi}\frac{R\,d\theta}{R^2} = \frac{\Gamma}{4\pi R}\cdot 2\pi = \frac{\Gamma}{2R}\]
+<p>若圆环内的涡丝方向为顺时针，则圆心处的诱导速度大小仍为 \(\Gamma/(2R)\)，方向垂直于圆环平面向下。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>无限长直涡丝在距离 \(h\) 处的诱导速度为 \(\Gamma/(2\pi h)\)，而闭圆环在圆心处的诱导速度 \(\Gamma/(2R)\) 比相切直涡丝大 \(\pi\) 倍，原因是圆周上各个微元都向圆心聚焦叠加、贡献同向分量。</li>
+  <li>该结果也可作为下一题 Prob. 5.2 在轴向距离 \(A \to 0\) 时的极限检验。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-5-2" data-level="practice">
+<h3><span class="tno">Prob. 5.2</span>圆涡环轴线上任意点处的诱导速度</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch11-4">笔记 §11.4 涡丝与 Biot–Savart 定律 →</a>
+</div>
+<div class="q">
+  <p>Consider the same vortex filament as in Problem 5.1. Consider also a straight line through the center of the loop, perpendicular to the plane of the loop. Let \(A\) be the distance along this line, measured from the plane of the loop. Obtain an expression for the velocity at distance \(A\) on the line, as induced by the vortex filament.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>建立柱坐标系，使圆涡环位于 \(z = 0\) 平面内、圆心在原点，轴线为 \(z\) 轴，待求点 \(P\) 位于 \((0, 0, A)\)。圆环上极角 \(\theta\) 处的弧微元为</p>
+\[d\vec{l} = (-R\sin\theta\,\hat{i} + R\cos\theta\,\hat{j})\,d\theta\]
+<p>从该弧微元指向点 \(P(0, 0, A)\) 的位置矢量为</p>
+\[\vec{r} = -R\cos\theta\,\hat{i} - R\sin\theta\,\hat{j} + A\,\hat{k}, \qquad |\vec{r}| = \sqrt{R^2 + A^2}\]
+<p>计算叉乘 \(d\vec{l}\times \vec{r}\) (或者注意到 \(d\vec{l}\) 恒与 \(\vec{r}\) 垂直，\(d\vec{V}\) 与 \(z\) 轴夹角为 \(\beta\)，且 \(\sin\beta = R/\sqrt{R^2+A^2}\))：</p>
+\[d\vec{l}\times \vec{r} = \big(A R\cos\theta\,\hat{i} + A R\sin\theta\,\hat{j} + R^2\,\hat{k}\big)\,d\theta\]
+<p>代入 Biot–Savart 定律并沿 \(\theta \in [0, 2\pi)\) 积分，水平分量 \(\int_0^{2\pi}\cos\theta\,d\theta = \int_0^{2\pi}\sin\theta\,d\theta = 0\) 因轴对称而完全抵消，只剩沿轴线方向的分量：</p>
+\[V_z = \frac{\Gamma}{4\pi}\int_0^{2\pi} \frac{R^2\,d\theta}{(R^2 + A^2)^{3/2}} = \frac{\Gamma R^2}{2(R^2 + A^2)^{3/2}}\]
+<p>因此轴线上距环面 \(A\) 处的诱导速度大小为 \(\dfrac{\Gamma R^2}{2(R^2 + A^2)^{3/2}}\)，方向沿轴线。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li><b>极限检验</b>：令 \(A = 0\)，立即退化为 \(V = \Gamma/(2R)\)，与 Prob. 5.1 完全一致；当 \(A \gg R\) 时，\(V_z \approx \frac{\Gamma (\pi R^2)}{2\pi A^3}\)，与三维偶极子 / 磁偶极子远场 \(1/A^3\) 衰减规律一致。</li>
+  <li>由对称性，圆涡环轴线上任意位置的诱导速度都严格沿轴线方向，不存在径向分量。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-5-3" data-level="core">
+<h3><span class="tno">Prob. 5.3</span>NACA 23012 梯形机翼的升力与诱导阻力系数</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch13-2">笔记 §13.2 展弦比对升力线斜率的影响 →</a>
+</div>
+<div class="q">
+  <p>The measured lift slope for the NACA 23012 airfoil is \(0.1080\text{ degree}^{-1}\), and \(\alpha_{L=0} = -1.3^\circ\). Consider a finite wing using this airfoil, with \(\text{AR} = 8\) and \(\text{taper ratio} = 0.8\). Assume that \(\delta = \tau\). Calculate the lift and induced drag coefficients for this wing at a geometric angle of attack \(= 7^\circ\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<figure class="fig"><img src="exercises/fig-5-20-delta.png" alt="Anderson Fig. 5.20 诱导阻力因子 delta 随梢根比和展弦比的变化曲线"><figcaption>Anderson Fig. 5.20 (PDF p. 479)：一般梯形翼的诱导阻力因子 \(\delta\) 随梢根比 \(c_t/c_r\) 与展弦比 \(AR\) 的变化。</figcaption></figure>
+<p><b>第一步：查图确定诱导阻力因子 \(\delta\) 与 \(\tau\)</b></p>
+<p>由 Anderson Fig. 5.20 (PDF p. 479)，横坐标梢根比 \(c_t/c_r = 0.8\)，对应 \(AR = 8\) 曲线读得 \(\delta \approx 0.055\)。按题意取 \(\tau = \delta = 0.055\)。</p>
+<p><b>第二步：单位换算并计算有限翼展升力线斜率 \(a\)</b></p>
+<p>在 Prandtl 升力线斜率公式 (Anderson Eq. 5.70) 中，分母的 \(a_0/(\pi AR)\) 必须为无量纲量，即分母中的 \(a_0\) 必须采用 \(\text{rad}^{-1}\)：</p>
+\[a_0 = 0.1080\text{ deg}^{-1} \times \frac{180^\circ}{\pi\text{ rad}} = 6.1879\text{ rad}^{-1}\]
+<p>代入 \(AR = 8\) 与 \(\tau = 0.055\)：</p>
+\[a = \frac{a_0}{1 + \dfrac{a_0}{\pi AR}(1 + \tau)} = \frac{6.1879}{1 + \dfrac{6.1879}{\pi \times 8}(1 + 0.055)} = \frac{6.1879}{1 + 0.25976} = 4.9120\text{ rad}^{-1}\]
+<p>换算为每度升力斜率：</p>
+\[a = 4.9120 \times \frac{\pi}{180} = 0.08573\text{ deg}^{-1}\]
+<p><b>第三步：计算升力系数 \(C_L\) 与诱导阻力系数 \(C_{D,i}\)</b></p>
+<p>几何迎角 \(\alpha = 7^\circ\)，零升迎角 \(\alpha_{L=0} = -1.3^\circ\)，故</p>
+\[C_L = a(\alpha - \alpha_{L=0}) = 0.08573 \times [7^\circ - (-1.3^\circ)] = 0.08573 \times 8.3^\circ = 0.7116\]
+<p>由一般分布的诱导阻力公式 (Anderson Eq. 5.61)：</p>
+\[C_{D,i} = \frac{C_L^2}{\pi AR}(1 + \delta) = \frac{0.7116^2}{\pi \times 8}(1 + 0.055) = 0.02125\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li><b>最易犯错误</b>：直接把 \(a_0 = 0.1080\text{ deg}^{-1}\) 代入分母 \(a_0/(\pi AR)\)，那样会把角度制与弧度制混用，导致修正量小了 \(57.3\) 倍。计算无量纲比值 \(a_0/(\pi AR)\) 时，\(a_0\) 必须化为 \(\text{rad}^{-1}\)。</li>
+  <li><b>查图灵敏度</b>：若从 Fig. 5.20 读出 \(\delta \in [0.053, 0.058]\)，则 \(C_L \approx 0.711\text{–}0.712\)，\(C_{D,i} \approx 0.0212\text{–}0.0213\)，差异不足 \(0.5\%\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-5-4" data-level="core">
+<h3><span class="tno">Prob. 5.4</span>Piper Cherokee 平飞时的几何迎角</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch13-2">笔记 §13.2 展弦比对升力线斜率的影响 →</a>
+</div>
+<div class="q">
+  <p>The Piper Cherokee (a light, single-engine general aviation aircraft) has a wing area of \(170\text{ ft}^2\) and a wing span of \(32\text{ ft}\). Its maximum gross weight is \(2450\text{ lb}\). The wing uses an NACA 65-415 airfoil, which has a lift slope of \(0.1033\text{ degree}^{-1}\) and \(\alpha_{L=0} = -3^\circ\). Assume \(\tau = 0.12\). If the airplane is cruising at \(120\text{ mi/h}\) at standard sea level at its maximum gross weight and is in straight-and-level flight, calculate the geometric angle of attack of the wing.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>第一步：整理原始英制参数并计算动压与升力系数 (附国际单位制换算)</b></p>
+<p>已知 \(S = 170\text{ ft}^2\ (15.79\text{ m}^2)\)，\(b = 32\text{ ft}\ (9.754\text{ m})\)，\(W = 2450\text{ lb}\ (10{,}898\text{ N})\)。先求展弦比与巡航速度：</p>
+\[AR = \frac{b^2}{S} = \frac{32^2}{170} = 6.0235\]
+\[V_\infty = 120\text{ mi/h} \times \frac{5280\text{ ft/mi}}{3600\text{ s/h}} = 176.0\text{ ft/s}\quad (53.64\text{ m/s})\]
+<p>查 Appendix E 标准大气表 (PDF p. 1139)，海平面标准密度 \(\rho_\infty = 2.3769 \times 10^{-3}\text{ slug/ft}^3\ (\approx 0.002377\text{ slug/ft}^3 = 1.2250\text{ kg/m}^3)\)。于是来流动压为</p>
+\[q_\infty = \frac{1}{2}\rho_\infty V_\infty^2 = \frac{1}{2}(2.3769 \times 10^{-3})(176.0)^2 = 36.813\text{ lb/ft}^2\quad (1762.6\text{ N/m}^2)\]
+<p>平飞时升力平衡重力 \(L = W = 2450\text{ lb}\)，所需机翼升力系数为</p>
+\[C_L = \frac{W}{q_\infty S} = \frac{2450}{36.813 \times 170} = 0.3915\]
+<p><b>第二步：求有限翼展升力线斜率 \(a\)</b></p>
+<p>翼型升力线斜率换算为弧度制：\(a_0 = 0.1033 \times (180/\pi) = 5.9187\text{ rad}^{-1}\)。代入 Anderson Eq. (5.70) (\(\tau = 0.12\))：</p>
+\[a = \frac{a_0}{1 + \dfrac{a_0}{\pi AR}(1 + \tau)} = \frac{5.9187}{1 + \dfrac{5.9187}{\pi \times 6.0235}(1 + 0.12)} = \frac{5.9187}{1 + 0.35027} = 4.3833\text{ rad}^{-1} = 0.07650\text{ deg}^{-1}\]
+<p><b>第三步：求几何迎角 \(\alpha\)</b></p>
+<p>由 \(C_L = a(\alpha - \alpha_{L=0})\) 及 \(\alpha_{L=0} = -3^\circ\)：</p>
+\[\alpha = \frac{C_L}{a} + \alpha_{L=0} = \frac{0.3915}{0.07650} + (-3^\circ) = 5.117^\circ - 3^\circ = 2.12^\circ\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li><b>工程单位换算要点</b>：英里每小时换算为英尺每秒可牢记 \(60\text{ mi/h} = 88\text{ ft/s}\)，因此 \(120\text{ mi/h} = 176\text{ ft/s}\)；密度 \(\rho_\infty\) 采用 \(0.002377\) 与 Appendix E 的 \(0.0023769\text{ slug/ft}^3\) 所得 \(\alpha\) 均精确为 \(2.12^\circ\)。</li>
+  <li>正弯度翼型 (\(\alpha_{L=0} = -3^\circ\)) 使飞机在仅 \(2.12^\circ\) 的小迎角下即可产生 \(0.3915\) 的巡航升力，有助于保持机身低阻姿态和良好前向视野。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-5-5" data-level="practice">
+<h3><span class="tno">Prob. 5.5</span>Piper Cherokee 巡航时的诱导阻力</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch13-1">笔记 §13.1 一般升力分布的诱导阻力 →</a>
+</div>
+<div class="q">
+  <p>Consider the airplane and flight conditions given in Problem 5.4. The span efficiency factor \(e\) for the complete airplane is generally much less than that for the finite wing alone. Assume \(e = 0.64\). Calculate the induced drag for the airplane in Problem 5.4.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>沿用 Prob. 5.4 的巡航参数：\(AR = 6.0235\)，\(q_\infty = 36.813\text{ lb/ft}^2\ (1762.6\text{ N/m}^2)\)，\(S = 170\text{ ft}^2\ (15.79\text{ m}^2)\)，\(C_L = 0.3915\)，奥斯瓦尔德翼展效率因子 \(e = 0.64\)。</p>
+<p>由全机诱导阻力系数公式 (Anderson Eq. 5.62)：</p>
+\[C_{D,i} = \frac{C_L^2}{\pi e AR} = \frac{0.3915^2}{\pi \times 0.64 \times 6.0235} = 0.01265\]
+<p>对应的诱导阻力 (英制与国际单位制) 为</p>
+\[D_i = q_\infty S C_{D,i} = 36.813 \times 170 \times 0.01265 = 79.19\text{ lb}\quad (352.3\text{ N})\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>注意区分"机翼平面形状效率因子" \(1/(1+\delta)\) 与"全机 Oswald 效率因子" \(e\)：机身干扰、机翼-机身连接处扰流以及平尾配平带来的升力损失，使全机 \(e\) 往往降至 \(0.60\text{–}0.85\) (本题 \(e = 0.64\) 远小于机翼自身的 \(\approx 0.89\))。</li>
+  <li>以全机重力 \(2450\text{ lb}\) 计，巡航诱导阻力仅占重力的 \(79.19/2450 \approx 3.23\%\)，对应单纯由诱导阻力决定的升阻比上限为 \(L/D_i \approx 30.9\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-5-6" data-level="core">
+<h3><span class="tno">Prob. 5.6</span>展弦比 AR = 6 时平直翼与 45° 后掠翼的升力线斜率比较</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch13-2">笔记 §13.2 展弦比对升力线斜率的影响 →</a>
+</div>
+<div class="q">
+  <p>Consider a finite wing with an aspect ratio of \(6\). Assume an elliptical lift distribution. The lift slope for the airfoil section is \(0.1/\text{degree}\). Calculate and compare the lift slopes for (a) a straight wing, and (b) a swept wing, with a half-chord line sweep of \(45\text{ degrees}\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>先将翼型截面升力线斜率化为弧度制：\(a_0 = 0.1\text{ deg}^{-1} \times \frac{180^\circ}{\pi\text{ rad}} = 5.7296\text{ rad}^{-1}\)，且 \(AR = 6\)。</p>
+<p><b>(a) 平直翼 (椭圆升力分布)</b></p>
+<p>由于 \(AR = 6 > 4\)，使用 Prandtl 升力线理论公式 (Anderson Eq. 5.69)：</p>
+\[a_{\text{straight}} = \frac{a_0}{1 + \dfrac{a_0}{\pi AR}} = \frac{5.7296}{1 + \dfrac{5.7296}{\pi \times 6}} = \frac{5.7296}{1 + 0.30396} = 4.3940\text{ rad}^{-1} = 0.07669\text{ deg}^{-1}\]
+<p><b>(b) 半弦线后掠角 \(\Lambda = 45^\circ\) 的后掠翼</b></p>
+<p>使用 Anderson 第 5 章 Design Box 中给出的 Kuchemann 修正式 (Eq. 5.82，PDF p. 501)：</p>
+\[a_{\text{swept}} = \frac{a_0\cos\Lambda}{\sqrt{1 + \left(\dfrac{a_0\cos\Lambda}{\pi AR}\right)^2} + \dfrac{a_0\cos\Lambda}{\pi AR}}\]
+<p>其中 \(\cos 45^\circ = 0.70711\)，\(a_0\cos\Lambda = 5.7296 \times 0.70711 = 4.0514\text{ rad}^{-1}\)，于是</p>
+\[\frac{a_0\cos\Lambda}{\pi AR} = \frac{4.0514}{\pi \times 6} = 0.21493\]
+\[a_{\text{swept}} = \frac{4.0514}{\sqrt{1 + 0.21493^2} + 0.21493} = \frac{4.0514}{1.02284 + 0.21493} = 3.2732\text{ rad}^{-1} = 0.05713\text{ deg}^{-1}\]
+<p><b>比较结果</b>：在 \(AR = 6\) 时，\(45^\circ\) 后掠使三维升力线斜率由 \(0.0767\text{ deg}^{-1}\) 降至 \(0.0571\text{ deg}^{-1}\)，降幅为</p>
+\[\frac{3.2732 - 4.3940}{4.3940} = -25.5\%\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>物理上，只有垂直于后掠角 (半弦线) 的来流分量 \(V_\infty\cos\Lambda\) 决定环量与剖面有效升力，但三维下洗的缩减也在一定程度上缓和了降幅，因此升力线斜率下降 \(25.5\%\)，小于 \(\cos 45^\circ - 1 = -29.3\%\)。</li>
+  <li>工程上这意味着后掠翼要获得与平直翼相同的升力系数，必须飞在更大的迎角下 (这也是后掠翼飞机进近抬头角更大的原因之一)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-5-7" data-level="practice">
+<h3><span class="tno">Prob. 5.7</span>展弦比 AR = 3 时低展弦比与后掠效应对比</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch13-2">笔记 §13.2 展弦比对升力线斜率的影响 →</a>
+</div>
+<div class="q">
+  <p>Repeat Problem 5.6, except for a lower aspect ratio of \(3\). From a comparison of the results from these two problems, draw some conclusions about the effect of wing sweep on the lift slope, and how the magnitude of this effect is affected by aspect ratio.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>仍取 \(a_0 = 0.1\text{ deg}^{-1} = 5.7296\text{ rad}^{-1}\)，现在 \(AR = 3 < 4\)，按 Anderson 第 5 章 Design Box (PDF p. 501) 的适用规则，低展弦比平直翼应采用 Helmbold 修正式 Eq. (5.81) (同时附上 Prandtl Eq. 5.69 作对照)。</p>
+<p><b>(a) \(AR = 3\) 平直翼</b></p>
+<p>由 Helmbold 公式 (Anderson Eq. 5.81)：</p>
+\[a_{\text{straight, Helmbold}} = \frac{a_0}{\sqrt{1 + \left(\dfrac{a_0}{\pi AR}\right)^2} + \dfrac{a_0}{\pi AR}}\]
+<p>其中 \(\dfrac{a_0}{\pi AR} = \dfrac{5.7296}{\pi \times 3} = 0.60793\)，代入得</p>
+\[a_{\text{straight, Helmbold}} = \frac{5.7296}{\sqrt{1 + 0.60793^2} + 0.60793} = \frac{5.7296}{1.17029 + 0.60793} = 3.2221\text{ rad}^{-1} = 0.05624\text{ deg}^{-1}\]
+<p>(若机械套用高展弦比 Prandtl Eq. 5.69，则会高估为 \(5.7296 / (1 + 0.60793) = 3.5633\text{ rad}^{-1} = 0.06219\text{ deg}^{-1}\)。)</p>
+<p><b>(b) \(AR = 3\)、\(\Lambda = 45^\circ\) 后掠翼</b></p>
+<p>由 Kuchemann 公式 (Anderson Eq. 5.82)，此时 \(\dfrac{a_0\cos 45^\circ}{\pi AR} = \dfrac{4.0514}{\pi \times 3} = 0.42987\)：</p>
+\[a_{\text{swept}} = \frac{4.0514}{\sqrt{1 + 0.42987^2} + 0.42987} = \frac{4.0514}{1.08848 + 0.42987} = 2.6683\text{ rad}^{-1} = 0.04657\text{ deg}^{-1}\]
+<p><b>对比总结 (\(AR = 6\) vs \(AR = 3\))</b>：</p>
+<div class="table-wrap"><table class="tbl cols-4">
+<tr><th>展弦比 \(AR\)</th><th>平直翼 \(a\ (\text{deg}^{-1})\)</th><th>\(45^\circ\) 后掠翼 \(a\ (\text{deg}^{-1})\)</th><th>后掠导致的斜率降幅</th></tr>
+<tr><td>\(6\)</td><td>\(0.07669\) (Prandtl Eq. 5.69)</td><td>\(0.05713\) (Kuchemann Eq. 5.82)</td><td>\(-25.5\%\)</td></tr>
+<tr><td>\(3\)</td><td>\(0.05624\) (Helmbold Eq. 5.81)</td><td>\(0.04657\) (Kuchemann Eq. 5.82)</td><td>\(-17.2\%\)</td></tr>
+</table></div>
+<p><b>结论</b>：(1) 机翼后掠总会降低三维升力线斜率；(2) 展弦比越低，三维端效应与诱导下洗越占主导，后掠对升力斜率的相对削弱幅度越小 (从 \(AR=6\) 时的 \(25.5\%\) 降到 \(AR=3\) 时的 \(17.2\%\))。若 \(AR\) 进一步趋向很小的三角翼，决定升力特性的主要是展弦比和前缘脱体涡，而不是经典二维剖面升力线斜率。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>注意 Eq. (5.82) 当 \(\Lambda = 0^\circ\) 时正好退化为 Helmbold 公式 Eq. (5.81)，因此在 \(AR = 3\) 时把 Eq. (5.82) 与 Eq. (5.81) 比较才保持了同一理论口径。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-5-8" data-level="practice">
+<h3><span class="tno">Prob. 5.8</span>Wright 1900 滑翔机对 Lilienthal 表升力系数的展弦比修正</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch12-6">笔记 §12.6 展弦比与椭圆分布的结果 →</a>
+</div>
+<div class="q">
+  <p>In Problem 1.19, we noted that the Wright brothers, in the design of their 1900 and 1901 gliders, used aerodynamic data from the Lilienthal table given in Figure 1.65. They chose a design angle of attack of \(3\text{ degrees}\), corresponding to a design lift coefficient of \(0.546\). When they tested their gliders at Kill Devil Hills near Kitty Hawk, North Carolina, in 1900 and 1901, however, they measured only one-third the amount of lift they had originally calculated on the basis of the Lilienthal table. This led the Wrights to question the validity of Lilienthal's data, and this cast a pall on the Lilienthal table that has persisted to the present time. However, in Reference 58, this author shows that the Lilienthal data are reasonably valid, and that the Wrights misinterpreted the data in the Lilienthal table in three respects (see pages 209–216 of Reference 58). One of these respects was the difference in aspect ratio. The Wrights' 1900 glider had rectangular wings with an aspect ratio of \(3.5\), whereas the data in the Lilienthal table were taken with a wing with an ogival planform tapering to a point at the tip and with an aspect ratio of \(6.48\). The Wrights seemed not to appreciate the aerodynamic importance of aspect ratio at the time, and even if they had, there was no existing theory that would have allowed them to correct the Lilienthal data for their design. (Prandtl's lifting line theory appeared 18 years later.) Given just the difference in aspect ratio between the Wrights' glider and the test model used by Lilienthal, what value of lift coefficient should the Wrights have used instead of the value of \(0.546\) they took straight from the table? (<em>Note</em>: There are two other misinterpretations by the Wrights that resulted in their calculation of lift being too high; see Reference 58 for details.)</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<figure class="fig"><img src="exercises/fig-1-65-lilienthal.png" alt="Anderson Fig. 1.65 Lilienthal 法向与切向力系数表"><figcaption>Anderson Fig. 1.65 (PDF p. 118)：Lilienthal 表格显示在 \(\alpha = -9^\circ\) 处 \(\eta = 0.000\) (零升迎角)，在 \(\alpha = +3^\circ\) 处 \(\eta = 0.546\)、\(\vartheta = 0.000\)。</figcaption></figure>
+<p><b>第一步：从 Lilienthal 表 (Fig. 1.65) 提取试验机翼的升力线斜率</b></p>
+<p>由 Fig. 1.65 (PDF p. 118) 可读出：在 \(\alpha = -9^\circ\) 时法向力系数 \(\eta = 0.000\) (且小迎角下 \(\alpha_{L=0} \approx -9^\circ\))；在设计迎角 \(\alpha = +3^\circ\) 时 \(\eta = 0.546\)、\(\vartheta = 0.000\)，莱特兄弟直接取 \(C_{L,1} = 0.546\)。由此算出 Lilienthal 模型 (\(AR_1 = 6.48\)) 的有效三维升力线斜率为</p>
+\[a_1 = \frac{C_{L,1}}{\alpha - \alpha_{L=0}} = \frac{0.546}{3^\circ - (-9^\circ)} = \frac{0.546}{12^\circ} = 0.0455\text{ deg}^{-1} = 2.6070\text{ rad}^{-1}\]
+<p><b>第二步：反推剖面有效升力斜率 \(a_0\) 并按展弦比 \(AR_2 = 3.5\) 修正</b></p>
+<p>利用 Prandtl 升力线斜率公式 \(a = \dfrac{a_0}{1 + a_0/(\pi AR)}\) 对 Lilienthal 数据 (\(AR_1 = 6.48\)) 反解其等效剖面斜率 \(a_0\)：</p>
+\[\frac{1}{a_0} = \frac{1}{a_1} - \frac{1}{\pi AR_1} = \frac{1}{2.6070} - \frac{1}{\pi \times 6.48} = 0.38359 - 0.04912 = 0.33447\ \text{rad}\]
+\[\Rightarrow a_0 = 2.9898\text{ rad}^{-1}\]
+<p>再代入莱特 1900 滑翔机的展弦比 \(AR_2 = 3.5\)，求修正后的机翼升力斜率 \(a_2\)：</p>
+\[a_2 = \frac{a_0}{1 + \dfrac{a_0}{\pi AR_2}} = \frac{2.9898}{1 + \dfrac{2.9898}{\pi \times 3.5}} = \frac{2.9898}{1 + 0.27191} = 2.3507\text{ rad}^{-1}\]
+<p>由于两组机翼在同一设计迎角 \(\alpha = 3^\circ\) (即同一 \(\alpha - \alpha_{L=0} = 12^\circ\)) 下比较，修正后的升力系数为</p>
+\[C_{L,2} = C_{L,1}\cdot \frac{a_2}{a_1} = 0.546 \times \frac{2.3507}{2.6070} = 0.492\]
+<p><b>对照：若直接以薄翼理论斜率 \(a_0 = 2\pi\text{ rad}^{-1}\) 作展弦比缩放</b>：</p>
+\[C_{L,2}^{(2\pi)} = 0.546 \times \frac{1 + \dfrac{2\pi}{\pi \times 6.48}}{1 + \dfrac{2\pi}{\pi \times 3.5}} = 0.546 \times \frac{1 + 2/6.48}{1 + 2/3.5} = 0.546 \times 0.8328 = 0.455\]
+<p>可见仅展弦比从 \(6.48\) 降到 \(3.5\)，就应把设计升力系数从 \(0.546\) 下调至约 \(0.46\text{–}0.49\)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li><b>为何 Lilienthal 反推的 \(a_0 \approx 2.99\text{ rad}^{-1}\) 远小于 \(2\pi\)？</b>因为 Lilienthal 当年使用极薄曲面圆弧机翼在低 Reynolds 数旋转臂 (whirling arm) 中测得数据，加之其尖削卵形平面形状的非椭圆因子 \(\tau > 0\)，降低了表观斜率。若按低展弦比 Helmbold 公式 Eq. (5.81) 配合反推 \(a_0\) 估算，\(C_{L,2} \approx 0.479\)。</li>
+  <li><b>另两处误解</b>：除展弦比外，莱特兄弟还 (1) 用了偏大的 Smeaton 动压系数 (\(0.005\) 而不是准确的 \(\approx 0.0033\text{ lb}\cdot\text{h}^2/\text{ft}^2\cdot\text{mi}^2\))，以及 (2) 在双翼机干涉与机翼挠曲/弯度减小的状态下把单翼参考面积直接叠加，最终导致实际测得升力仅为预估的三分之一。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-5-9" data-level="core">
+<h3><span class="tno">Prob. 5.9</span>Supermarine Spitfire Mk I 最大速度时的诱导阻力及占比</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch13-3">笔记 §13.3 全机升力与阻力 →</a>
+</div>
+<div class="q">
+  <p>Consider the Supermarine Spitfire shown in Figure 5.19. The first version of the Spitfire was the Mk I, which first flew in 1936. Its maximum velocity is \(362\text{ mi/h}\) at an altitude of \(18{,}500\text{ ft}\). Its weight is \(5820\text{ lb}\), wing area is \(242\text{ ft}^2\), and wing span is \(36.1\text{ ft}\). It is powered by a supercharged Merlin engine, which produced \(1050\text{ horsepower}\) at \(18{,}500\text{ ft}\). (a) Calculate the induced drag coefficient of the Spitfire at the flight condition of \(V_{\max}\) at \(18{,}500\text{ ft}\). (b) What percentage of the total drag coefficient is the induced drag coefficient? <em>Note</em>: To calculate the total drag, we note that in steady, level flight of the airplane, \(T = D\), where \(T\) is the thrust from the propeller. In turn, the thrust is related to the power by the basic mechanical relation \(T V_\infty = P\), where \(P\) is the power supplied by the propeller-engine combination. Because of aerodynamic losses experienced by the propeller, \(P\) is less than the shaft power provided by the engine by a ratio, \(\eta\), defined as the propeller efficiency. That is, if \(\text{HP}\) is the shaft horsepower provided by the engine, and since \(550\text{ ft}\cdot\text{lb/s}\) equals \(1\text{ horsepower}\), then the power provided by the engine-propeller combination in foot-pounds per second is \(P = 550\eta\text{HP}\). See Chapter 6 of Reference 2 for more details. For this problem, assume the propeller efficiency for the Spitfire is \(0.9\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<figure class="fig"><img src="exercises/fig-5-19-spitfire.png" alt="Anderson Fig. 5.19 Supermarine Spitfire 战斗机三视图"><figcaption>Anderson Fig. 5.19 (PDF p. 478)：Supermarine Spitfire 三视图，其接近椭圆的平面形状使其诱导阻力几乎达到理论最小 (\(\delta \approx 0\))。</figcaption></figure>
+<p><b>第一步：查表并计算飞行状态基本量 (原始英制 + 国际单位制)</b></p>
+<p>查 Appendix E 标准大气表 (PDF p. 1139)，在 \(h_G = 18{,}500\text{ ft}\ (5639\text{ m})\) 处：</p>
+\[\rho_\infty = 1.3329 \times 10^{-3}\text{ slug/ft}^3\quad (0.6869\text{ kg/m}^3)\]
+<p>换算飞行速度、机翼展弦比与来流动压 (\(S = 242\text{ ft}^2 = 22.48\text{ m}^2\)，\(b = 36.1\text{ ft} = 11.00\text{ m}\)，\(W = 5820\text{ lb} = 25{,}889\text{ N}\))：</p>
+\[V_{\max} = 362\text{ mi/h} \times \frac{5280}{3600} = 530.93\text{ ft/s}\quad (161.83\text{ m/s})\]
+\[AR = \frac{b^2}{S} = \frac{36.1^2}{242} = 5.3852\]
+\[q_\infty = \frac{1}{2}\rho_\infty V_{\max}^2 = \frac{1}{2}(1.3329 \times 10^{-3})(530.93)^2 = 187.87\text{ lb/ft}^2\quad (8995\text{ N/m}^2)\]
+<p><b>(a) 计算诱导阻力系数 \(C_{D,i}\)</b></p>
+<p>定常平飞 \(L = W = 5820\text{ lb}\)，升力系数为</p>
+\[C_L = \frac{W}{q_\infty S} = \frac{5820}{187.87 \times 242} = 0.1280\]
+<p>Spitfire 采用经典的椭圆平面机翼 (\(\delta \approx 0\))，由 Eq. (5.43) 得</p>
+\[C_{D,i} = \frac{C_L^2}{\pi AR} = \frac{0.1280^2}{\pi \times 5.3852} = 9.687 \times 10^{-4} \approx 0.000969\]
+<p><b>(b) 计算全机总阻力系数 \(C_D\) 及诱导阻力占比</b></p>
+<p>发动机轴功率为 \(\text{HP} = 1050\)，螺旋桨效率 \(\eta = 0.9\)，则可用推进功率与推力 (等于总阻力) 为</p>
+\[P = 550\eta\,\text{HP} = 550 \times 0.9 \times 1050 = 519{,}750\text{ ft}\cdot\text{lb/s}\quad (704.7\text{ kW})\]
+\[D = T = \frac{P}{V_{\max}} = \frac{519{,}750}{530.93} = 978.94\text{ lb}\quad (4355\text{ N})\]
+<p>于是总阻力系数与诱导阻力占比为</p>
+\[C_D = \frac{D}{q_\infty S} = \frac{978.94}{187.87 \times 242} = 0.02153\]
+\[\frac{C_{D,i}}{C_D} = \frac{0.0009687}{0.02153} \times 100\% = 4.50\%\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>在 \(362\text{ mi/h}\) 的高速极速巡航点，\(C_L\) 很小 (\(0.128\))，由于 \(C_{D,i} \propto C_L^2\)，诱导阻力仅占总阻力的 \(4.5\%\)，其余约 \(95.5\%\) 均来自零升寄生阻力 (摩擦阻力与压差阻力)。</li>
+  <li>这解释了为什么高速战斗机更关注减小迎风面积、整流减阻和维持层流，而不是盲目追求极端高展弦比。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-5-10" data-level="practice">
+<h3><span class="tno">Prob. 5.10</span>Spitfire 改用梯形翼 (梢根比 0.4) 后的诱导阻力对比</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch13-1">笔记 §13.1 一般升力分布的诱导阻力 →</a>
+</div>
+<div class="q">
+  <p>If the elliptical wing of the Spitfire in Problem 5.9 were replaced by a tapered wing with a taper ratio of \(0.4\), everything else remaining the same, calculate the induced drag coefficient. Compare this value with that obtained in Problem 5.9. What can you conclude about the relative effect of planform shape change on the drag of the airplane at high speeds?</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<figure class="fig"><img src="exercises/fig-5-20-delta.png" alt="Anderson Fig. 5.20 诱导阻力因子 delta 随梢根比与展弦比的变化曲线"><figcaption>Anderson Fig. 5.20 (PDF p. 479)：当梢根比 \(c_t/c_r = 0.4\) 时，各类展弦比机翼的诱导阻力因子 \(\delta\) 均十分接近极小值。</figcaption></figure>
+<p>保持 Prob. 5.9 中的翼面积 \(S = 242\text{ ft}^2\)、翼展 \(b = 36.1\text{ ft}\) (故 \(AR = 5.3852\)) 以及高速平飞 \(C_L = 0.1280\) 不变。改用梢根比 \(c_t/c_r = 0.4\) 的直梯形翼。</p>
+<p>查 Anderson Fig. 5.20 (PDF p. 479)，在 \(c_t/c_r = 0.4\) 且 \(AR \approx 5.39\) (介于 \(AR = 4\) 与 \(AR = 6\) 曲线之间) 处读得 \(\delta \approx 0.005\)。</p>
+<p>由一般分布诱导阻力公式 (Anderson Eq. 5.61)：</p>
+\[C_{D,i,\text{tapered}} = \frac{C_L^2}{\pi AR}(1 + \delta) = 0.0009687 \times (1 + 0.005) = 0.0009735 \approx 0.000974\]
+<p><b>对比与结论</b>：</p>
+<ul>
+  <li>与椭圆翼的 \(C_{D,i} = 0.000969\) 相比，梯形翼仅使 \(C_{D,i}\) 增加 \(0.50\%\)；</li>
+  <li>由于在高速状态下 \(C_{D,i}\) 原本只占全机 \(C_D = 0.02153\) 的 \(4.50\%\)，梯形翼引起的全机总阻力增量仅为 \(\Delta C_D / C_D = 0.005 \times 4.50\% \approx 0.023\%\)，几乎可以完全忽略；</li>
+  <li>因此，在高速飞行条件下，平面形状与理想椭圆分布的微小偏离对全机阻力几乎没有影响，而制造工艺更简单的直梯形翼 (梢根比约 \(0.35\text{–}0.45\)) 在工程上比曲面椭圆翼极具性价比。</li>
+</ul>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>Spitfire 标志性的椭圆翼在历史上更多是为了在有限厚度下给机枪和起落架提供内部空间结构优势以及优良的失速展向分布特性，单论高速诱导阻力收益其实微乎其微。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-5-11" data-level="practice">
+<h3><span class="tno">Prob. 5.11</span>Spitfire 低速着陆进近时的诱导阻力系数</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch13-3">笔记 §13.3 全机升力与阻力 →</a>
+</div>
+<div class="q">
+  <p>Consider the Spitfire in Problem 5.9 on its landing approach at sea level with a landing velocity of \(70\text{ mi/h}\). Calculate the induced drag coefficient for this low-speed case. Compare your result with the high-speed case in Problem 5.9. From this, what can you conclude about the relative importance of the induced drag coefficient at low speeds compared to that at high speeds?</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>沿用 Prob. 5.9 的飞机几何与重量参数：\(W = 5820\text{ lb}\ (25{,}889\text{ N})\)，\(S = 242\text{ ft}^2\ (22.48\text{ m}^2)\)，\(AR = 5.3852\) (椭圆翼)。</p>
+<p>海平面标准大气密度 (Appendix E，PDF p. 1139) \(\rho_\infty = 2.3769 \times 10^{-3}\text{ slug/ft}^3\ (1.2250\text{ kg/m}^3)\)，进近速度为</p>
+\[V_\infty = 70\text{ mi/h} \times \frac{5280}{3600} = 102.67\text{ ft/s}\quad (31.29\text{ m/s})\]
+<p>动压与所需升力系数为</p>
+\[q_\infty = \frac{1}{2}\rho_\infty V_\infty^2 = \frac{1}{2}(2.3769 \times 10^{-3})(102.67)^2 = 12.527\text{ lb/ft}^2\quad (599.8\text{ N/m}^2)\]
+\[C_L = \frac{W}{q_\infty S} = \frac{5820}{12.527 \times 242} = 1.920\]
+<p>由椭圆翼诱导阻力公式：</p>
+\[C_{D,i} = \frac{C_L^2}{\pi AR} = \frac{1.920^2}{\pi \times 5.3852} = 0.2179\]
+<p><b>对比与结论</b>：与 Prob. 5.9 高速极速飞行的 \(C_{D,i} = 0.000969\) 相比，低速着陆进近时的 \(C_{D,i} = 0.2179\) 飙升了约 \(225\) 倍！因为在低速大迎角下需要极大的 \(C_L\) 来维持升力等于重力，而诱导阻力随 \(C_L^2\) 平方增长 (\(C_{D,i} \propto 1/q_\infty^2 \propto 1/V_\infty^4\))，从而在起飞和着陆低速阶段成为全机总阻力的主要组成部分。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>计算得出的 \(C_L = 1.920\) 已超过光洁翼型失速升力系数，实际 Spitfire 在着陆进近时会放下襟翼以提供足够的 \(C_{L,\max}\)。</li>
+  <li>正因低速 \(C_{D,i} \propto V_\infty^{-4}\)，低速失速附近飞行时总阻力随速度降低反而急剧上升，需要更大的推力才能维持平飞，这在飞行力学中称为"反操纵区" (backside of the power curve)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-1-15" data-level="core">
+<h3><span class="tno">Prob. 1.15</span>Cessna Skylane 平飞极曲线与升阻比随速度变化</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch13-3">笔记 §13.3 全机升力与阻力 →</a>
+</div>
+<div class="q">
+  <p>Consider a light, single-engine, propeller-driven airplane similar to a Cessna Skylane. The airplane weight is \(2950\text{ lb}\) and the wing reference area is \(174\text{ ft}^2\). The drag coefficient of the airplane \(C_D\) is a function of the lift coefficient \(C_L\) for reasons that are given in Chapter 5; this function for the given airplane is \(C_D = 0.025 + 0.054C_L^2\).</p>
+  <ol class="parts" type="a">
+    <li>For a steady level flight at sea level, where the ambient atmospheric density is \(0.002377\text{ slug/ft}^3\), plot on a graph the variation of \(C_L\), \(C_D\), and the lift-to-drag ratio \(L/D\) with flight velocity ranging between \(70\text{ ft/s}\) and \(250\text{ ft/s}\).</li>
+    <li>Make some observations about the variation of these quantities with velocity.</li>
+  </ol>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>(a) 关系式推导与数据表 (附国际单位制换算)</b></p>
+<p>已知 \(W = 2950\text{ lb}\ (13{,}122\text{ N})\)，\(S = 174\text{ ft}^2\ (16.165\text{ m}^2)\)，\(\rho_\infty = 0.002377\text{ slug/ft}^3\ (1.2250\text{ kg/m}^3)\)。定常平飞时 \(L = W\)，各速度 \(V\in [70, 250]\text{ ft/s}\ ([21.34, 76.20]\text{ m/s})\) 下的气动系数计算式为</p>
+\[C_L = \frac{W}{\frac{1}{2}\rho_\infty V^2 S} = \frac{2950}{\frac{1}{2}(0.002377)(174)V^2} = \frac{14{,}265.1}{V^2}, \qquad C_D = 0.025 + 0.054C_L^2, \qquad \frac{L}{D} = \frac{C_L}{C_D}\]
+<p>在 \(70\text{–}250\text{ ft/s}\) 区间取样列表如下：</p>
+<div class="table-wrap"><table class="tbl cols-5">
+<tr><th>\(V\ (\text{ft/s})\)</th><th>\(V\ (\text{m/s})\)</th><th>\(C_L\)</th><th>\(C_D\)</th><th>\(L/D\)</th></tr>
+<tr><td>\(70\)</td><td>\(21.34\)</td><td>\(2.9112\)</td><td>\(0.48267\)</td><td>\(6.03\)</td></tr>
+<tr><td>\(90\)</td><td>\(27.43\)</td><td>\(1.7611\)</td><td>\(0.19248\)</td><td>\(9.15\)</td></tr>
+<tr><td>\(110\)</td><td>\(33.53\)</td><td>\(1.1789\)</td><td>\(0.10005\)</td><td>\(11.78\)</td></tr>
+<tr><td>\(130\)</td><td>\(39.62\)</td><td>\(0.8441\)</td><td>\(0.06347\)</td><td>\(13.30\)</td></tr>
+<tr><td>\(144.8\ (V^*)\)</td><td>\(44.13\)</td><td>\(0.6804\)</td><td>\(0.05000\)</td><td>\(13.61\ (\text{max})\)</td></tr>
+<tr><td>\(150\)</td><td>\(45.72\)</td><td>\(0.6340\)</td><td>\(0.04671\)</td><td>\(13.57\)</td></tr>
+<tr><td>\(170\)</td><td>\(51.82\)</td><td>\(0.4936\)</td><td>\(0.03816\)</td><td>\(12.94\)</td></tr>
+<tr><td>\(190\)</td><td>\(57.91\)</td><td>\(0.3952\)</td><td>\(0.03343\)</td><td>\(11.82\)</td></tr>
+<tr><td>\(210\)</td><td>\(64.01\)</td><td>\(0.3235\)</td><td>\(0.03065\)</td><td>\(10.55\)</td></tr>
+<tr><td>\(230\)</td><td>\(70.10\)</td><td>\(0.2697\)</td><td>\(0.02893\)</td><td>\(9.32\)</td></tr>
+<tr><td>\(250\)</td><td>\(76.20\)</td><td>\(0.2282\)</td><td>\(0.02781\)</td><td>\(8.21\)</td></tr>
+</table></div>
+<p><b>(b) 随速度变化规律的物理观察</b></p>
+<ul>
+  <li><b>\(C_L\) 单调递减</b>：\(C_L \propto V^{-2}\)。速度从 \(70\text{ ft/s}\) 增至 \(250\text{ ft/s}\)，\(C_L\) 从极高值 \(2.91\) (实际飞机在此速度之前已失速，约需襟翼或最低速度 \(> 85\text{ ft/s}\)) 单调降至 \(0.228\)。</li>
+  <li><b>\(C_D\) 单调递减并趋近于零升阻力系数 \(C_{D,0}\)</b>：低速段诱导阻力项 \(0.054C_L^2 \propto V^{-4}\) 占绝对主导，使 \(C_D\) 高达 \(0.483\)；高速段 \(C_L\) 减小，\(C_D\) 逐渐逼近下限 \(C_{D,0} = 0.025\)。</li>
+  <li><b>\(L/D\) 先升后降，存在唯一峰值</b>：当零升阻力等于诱导阻力 (\(C_{D,0} = K C_L^2\)) 时，升阻比达到极大值：</li>
+</ul>
+\[C_L^* = \sqrt{\frac{C_{D,0}}{K}} = \sqrt{\frac{0.025}{0.054}} = 0.6804, \qquad \left(\frac{L}{D}\right)_{\max} = \frac{1}{2\sqrt{C_{D,0}K}} = \frac{1}{2\sqrt{0.025 \times 0.054}} = 13.61\]
+<p>对应的最佳升阻比速度为 \(V^* = \sqrt{\dfrac{14{,}265.1}{0.6804}} = 144.8\text{ ft/s}\ (44.13\text{ m/s} \approx 98.7\text{ mi/h})\)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>\(C_D = 0.025 + 0.054C_L^2\) 是典型的全机抛物极曲线 (drag polar)，其中 \(C_{D,0} = 0.025\) 为零升阻力系数，诱导阻力因子 \(K = 1/(\pi e AR) = 0.054\)。</li>
+  <li>对于喷气式飞机，最大航程巡航通常接近 \((L/D)_{\max}\)；而对于题中的活塞螺旋桨飞机，最大航程巡航速度也恰好就在 \((L/D)_{\max}\) 对应的 \(144.8\text{ ft/s}\) 附近，也是无动力滑翔时滑翔比最远的最佳速度。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-1-28" data-level="core">
+<h3><span class="tno">Prob. 1.28</span>高空高速平飞矩形翼飞机的重量估算</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch13-4">笔记 §13.4 全机最大升阻比 →</a>
+</div>
+<div class="q">
+  <p>Consider an airplane in level flight at \(578\text{ MPH}\) at an altitude of \(38{,}000\text{ ft}\). It has a rectangular wing \(25\text{ ft}\) long and \(4\text{ ft}\) wide with a drag coefficient of \(0.012\). Find the weight of the airplane if its lift to drag ratio is \(15\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>第一步：查表并换算单位 (原始英制 + 国际单位制)</b></p>
+<p>查 Appendix E 标准大气表 (PDF p. 1140)，在 \(h_G = 38{,}000\text{ ft}\ (11{,}582\text{ m})\) 处：</p>
+\[\rho_\infty = 6.4629 \times 10^{-4}\text{ slug/ft}^3\quad (0.3331\text{ kg/m}^3)\]
+<p>机翼几何面积、飞行速度与动压为</p>
+\[S = 25\text{ ft} \times 4\text{ ft} = 100\text{ ft}^2\quad (9.290\text{ m}^2)\]
+\[V_\infty = 578\text{ mi/h} \times \frac{5280}{3600} = 847.73\text{ ft/s}\quad (258.39\text{ m/s})\]
+\[q_\infty = \frac{1}{2}\rho_\infty V_\infty^2 = \frac{1}{2}(6.4629 \times 10^{-4})(847.73)^2 = 232.23\text{ lb/ft}^2\quad (11{,}119\text{ N/m}^2)\]
+<p><b>第二步：由升阻比求 \(C_L\) 并计算飞机重量 \(W\)</b></p>
+<p>已知 \(L/D = C_L/C_D = 15\) 且 \(C_D = 0.012\)，因此</p>
+\[C_L = 15 \times 0.012 = 0.180\]
+<p>定常平飞中升力等于重力，故</p>
+\[W = L = q_\infty S C_L = 232.23 \times 100 \times 0.180 = 4180\text{ lb}\quad (18{,}594\text{ N})\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>若在计算中使用近似换算 \(1\text{ mi/h} \approx 1.466\text{ ft/s}\) (\(V_\infty \approx 847.3\text{ ft/s}\)) 或将大气密度略取为 \(6.45 \times 10^{-4}\text{ slug/ft}^3\)，结果约为 \(4172\text{–}4176\text{ lb}\)，与精确 Appendix E 数据仅差约 \(0.2\%\)。</li>
+  <li>在 \(38{,}000\text{ ft}\) 高空，标准声速 \(a_\infty = \sqrt{\gamma R T_\infty} = \sqrt{1.4 \times 1716 \times 389.99} = 968.0\text{ ft/s}\)，对应的飞行 Mach 数为 \(M_\infty = 847.73 / 968.0 = 0.876\) (处于跨声速巡航区)。</li>
+</ul></div>
+</details>
+</article>
+</section>

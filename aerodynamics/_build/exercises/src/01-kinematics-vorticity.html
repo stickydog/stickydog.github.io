@@ -1,0 +1,405 @@
+<section class="set" id="p1-1" data-short="Ch. 1–2 运动学与涡量">
+<h2 class="set-title"><span class="set-num">第一部分 · Ch. 1–2</span>流动运动学、控制方程与涡量环量<span class="set-src">Anderson Ch. 2 · 15 题</span></h2>
+<p class="lead">围绕 Anderson 第 2 章 (对应课程笔记第 1–2 章) 展开：积分控制体与表面压力合力的 Gauss 散度定理、流线微分方程、流体微元膨胀率 \(\nabla\cdot\vec{V}\) 与涡量 \(\nabla\times\vec{V}\)、物质导数 \(D/Dt\) 与守恒/非守恒型动量方程，以及极坐标下的流函数与速度势。</p>
+
+<article class="task" id="prob-2-1" data-level="core">
+<h3><span class="tno">Prob. 2.1</span>任意形状物体表面均压时压力合力为零</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch1-4">笔记 §1.4 控制方程 →</a>
+</div>
+<div class="q"><p>Consider a body of arbitrary shape. If the pressure distribution over the surface of the body is constant, prove that the resultant pressure force on the body is zero. [Recall that this fact was used in Equation (2.77).]</p></div>
+<details class="sol"><summary>解答</summary>
+<p>设封闭物面 \(S\) 包围空间体积 \(\mathcal{V}\)，表面微元面积矢量为 \(d\vec{S} = \hat{n}\,dS\) (其中 \(\hat{n}\) 为指向流体外侧或物面外法向的单位矢量，方向一致即可)。流体作用在物体上的压力合力为：</p>
+\[\vec{F}_p = -\oiint_S p\,d\vec{S}\]
+<p>若物面压力分布为常数 \(p = p_0 = \text{const}\)，则可将其提到积分号外：</p>
+\[\vec{F}_p = -p_0 \oiint_S d\vec{S}\]
+<p><b>证法一 (Gauss 散度定理)：</b>任取常矢量 \(\vec{c}\) (例如依次取为直角坐标基矢量 \(\hat{i},\hat{j},\hat{k}\))，对向量场 \(\vec{c}\) 应用散度定理：</p>
+\[\vec{c}\cdot\oiint_S d\vec{S} = \oiint_S \vec{c}\cdot d\vec{S} = \iiint_\mathcal{V} (\nabla\cdot\vec{c})\,d\mathcal{V} = 0\]
+<p>由于 \(\vec{c}\) 任意，必有 \(\oiint_S d\vec{S} = \vec{0}\)，故：</p>
+\[\vec{F}_p = -p_0\,\vec{0} = \vec{0}\]
+<p><b>证法二 (投影面积抵消，对应 Anderson Eq. 2.77 的几何直观)：</b>沿任意坐标轴 (如 \(x\) 轴) 作细微棱柱穿过封闭物体，棱柱在物体表面每进入一次、穿出一次，分别截得面积微元在 \(x\) 方向上的投影 \(dS_{x,\text{左}} < 0\) 与 \(dS_{x,\text{右}} > 0\)，且大小相等、符号相反。对所有棱柱积分，\(\oiint_S dS_x = 0\)；同理 \(y\)、\(z\) 分量亦为零，从而均压条件下压力合力恒为零。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>这正是静水/静气浮力悖论中的极限情形：只有存在压力梯度 (如重力场引起的静压差 \(\nabla p = \rho\vec{g}\)，或绕流引起的非均匀表面压差) 时，封闭物面才可能产生净压力。</li>
+<li>在气动力计算中，常常先把参考环境压力 \(p_\infty\) 从积分中减去，即 \(\vec{F}_p = -\oiint_S (p - p_\infty)\,d\vec{S}\)，理论依据正是 \(\oiint_S p_\infty\,d\vec{S} = \vec{0}\)；这也是将压差直接无量纲化为压力系数 \(C_p\) 后积分求升阻力的基础。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-2-2" data-level="practice">
+<h3><span class="tno">Prob. 2.2</span>由风洞上下壁面压力分布求机翼单位展长升力</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch1-4">笔记 §1.4 控制方程 →</a>
+</div>
+<div class="q"><p>Consider an airfoil in a wind tunnel (i.e., a wing that spans the entire test section). Prove that the lift per unit span can be obtained from the pressure distributions on the top and bottom walls of the wind tunnel (i.e., from the pressure distributions on the walls above and below the airfoil).</p></div>
+<details class="sol"><summary>解答</summary>
+<p>取单位展长 (\(b = 1\)) 的二维定常风洞试验段流场为研究对象，忽略流体重力与壁面切应力在竖直 (\(y\)) 方向的分量。构造一个包围实验段流体的封闭控制体 \(\mathcal{V}\)，其边界由五部分组成：</p>
+<ul>
+<li>风洞上壁面 \(W_t\) 与下壁面 \(W_b\)，沿流向延伸至远上游 \(x\to -\infty\) 与远下游 \(x\to +\infty\)；</li>
+<li>远上游横截面 \(I\) (\(x\to -\infty\)) 与远下游横截面 \(E\) (\(x\to +\infty\))；</li>
+<li>内边界——机翼表面 \(S_b\) (取物面微元面积矢量 \(d\vec{S}\) 指向控制体外侧，即指向翼型内部)。</li>
+</ul>
+<p>流体对翼型施加的向上升力 (单位展长) 为 \(L'\)，由牛顿第三定律，翼型对控制体内流体施加的竖直向下的反作用力为 \(-L'\)。对控制体列出定常 \(y\) 方向动量积分方程：</p>
+\[\oiint_{\partial\mathcal{V}} (\rho\vec{V}\cdot d\vec{S})v = -\oiint_{\partial\mathcal{V}\setminus S_b} p\,dS_y - L'\]
+<p>逐项分析各边界的贡献：</p>
+<ol>
+<li><b>上下固体壁面 \(W_t, W_b\)：</b>无穿透边界条件给出 \(\vec{V}\cdot d\vec{S} = 0\)，动量通量项为零；上壁面外法向朝上 (\(dS_y = +dx\))，下壁面外法向朝下 (\(dS_y = -dx\))。</li>
+<li><b>远上游截面 \(I\) 与远下游截面 \(E\)：</b>两截面外法向均为水平方向 (\(\mp\hat{i}\))，故 \(dS_y = 0\)，截面上的压力不产生任何 \(y\) 向合力。在远上游均匀来流中 \(v = 0\)；在上下平行固体壁面约束的远下游，流体无法无限向下偏转，受壁面引导恢复水平平行流动，\(v \to 0\)，因此 \(I\) 与 \(E\) 上的竖直动量通量积分均为零。</li>
+</ol>
+<p>整理动量方程即得：</p>
+\[0 = -\int_{-\infty}^{+\infty} p_{\text{top}}(x)\,dx + \int_{-\infty}^{+\infty} p_{\text{bot}}(x)\,dx - L'\]
+<p>从而单位展长升力完全由上下壁面压力分布差给出：</p>
+\[L' = \int_{-\infty}^{+\infty} \big(p_{\text{bot}}(x) - p_{\text{top}}(x)\big)\,dx\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li><b>有界风洞与无界自由飞行的本质区别：</b>在无界空间中，升力在远场由压力积分与竖直动量通量各分担一部分 (如点涡远场模型各占 \(50\%\))；而在闭合壁面风洞中，上下壁面阻止了流场在竖直方向的无限穿透，将竖直动量通量转化为壁面上的静压升高 (下壁) 与降低 (上壁)，从而上下壁面压力差承担了全部升力反力。</li>
+<li>实际风洞实验中可通过沿上下壁面布置静压测孔直接测量机翼升力，但若在有限长度的试验段截面 \(I, E\) 处仍有不可忽略的 \(v\)，则需要加回截面竖直动量通量修正项 \(\int \rho u v\,dy\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-2-3" data-level="core">
+<h3><span class="tno">Prob. 2.3</span>由速度分量求流线方程 (一)：二维点源</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch1-7">笔记 §1.7 迹线、流线与脉线 →</a>
+</div>
+<div class="q"><p>Consider a velocity field where the \(x\) and \(y\) components of velocity are given by \(u = cx/(x^2 + y^2)\) and \(v = cy/(x^2 + y^2)\), where \(c\) is a constant. Obtain the equations of the streamlines.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>二维流场中流线的微分方程为：</p>
+\[\frac{dy}{dx} = \frac{v}{u}\]
+<p>在 \((x,y) \ne (0,0)\) 处代入速度分量 \(u = \dfrac{cx}{x^2+y^2}\) 和 \(v = \dfrac{cy}{x^2+y^2}\) (设 \(c \ne 0\))：</p>
+\[\frac{dy}{dx} = \frac{cy/(x^2 + y^2)}{cx/(x^2 + y^2)} = \frac{y}{x} \quad (x \ne 0)\]
+<p>分离变量并积分：</p>
+\[\frac{dy}{y} = \frac{dx}{x} \implies \ln|y| = \ln|x| + C_1 \implies y = kx\]
+<p>其中 \(k\) 为任意积分常数；当 \(x = 0\) 且 \(y \ne 0\) 时，\(u = 0\)、\(v = c/y \ne 0\)，对应竖直射线 \(x = 0\)。综上，流线方程在直角坐标下为过原点的直线族 \(y = kx\) (及 \(x = 0\))，在极坐标下等价于 \(\theta = \text{const}\)，即从原点沿径向呈放射状发出 (当 \(c > 0\)) 或汇入 (当 \(c < 0\)) 的射线。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>将速度换算到极坐标即可看出其物理身份：\(V_r = c/r\)，\(V_\theta = 0\)。这正是第 3 章讨论的二维点源 (\(c > 0\)) 或点汇 (\(c < 0\)) 流场，原点 \((0,0)\) 为流场奇点。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-2-4" data-level="core">
+<h3><span class="tno">Prob. 2.4</span>由速度分量求流线方程 (二)：二维点涡</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch1-7">笔记 §1.7 迹线、流线与脉线 →</a>
+</div>
+<div class="q"><p>Consider a velocity field where the \(x\) and \(y\) components of velocity are given by \(u = cy/(x^2 + y^2)\) and \(v = -cx/(x^2 + y^2)\), where \(c\) is a constant. Obtain the equations of the streamlines.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>由二维流线微分方程 \(\dfrac{dy}{dx} = \dfrac{v}{u}\)，在 \((x,y) \ne (0,0)\) 处代入速度分量：</p>
+\[\frac{dy}{dx} = \frac{-cx/(x^2 + y^2)}{cy/(x^2 + y^2)} = -\frac{x}{y} \quad (y \ne 0)\]
+<p>分离变量整理为全微分形式：</p>
+\[x\,dx + y\,dy = 0\]
+<p>两边积分得：</p>
+\[\frac{1}{2}x^2 + \frac{1}{2}y^2 = C_1 \implies x^2 + y^2 = R^2\]
+<p>其中 \(R > 0\) 为圆半径常数 (极坐标下即 \(r = R = \text{const}\))。因此，该流场的流线是以坐标原点为圆心的一族同心圆。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>注意到在 \((x,0)\) (\(x > 0\)) 处 \(u = 0, v = -c/x\)，当 \(c > 0\) 时流体沿顺时针方向绕原点做圆周运动；在正的环量约定 \(\Gamma \equiv -\oint_C \vec{V}\cdot d\vec{s}\) 下，该流场正好对应环量 \(\Gamma = 2\pi c > 0\) 的二维自由点涡。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-2-5" data-level="practice">
+<h3><span class="tno">Prob. 2.5</span>极坐标下的流线方程：刚体旋转流</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch1-7">笔记 §1.7 迹线、流线与脉线 →</a>
+</div>
+<div class="q"><p>Consider a velocity field where the radial and tangential components of velocity are \(V_r = 0\) and \(V_\theta = cr\), respectively, where \(c\) is a constant. Obtain the equations of the streamlines.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>在平面极坐标 \((r,\theta)\) 中，微元弧长矢量为 \(d\vec{s} = dr\,\hat{e}_r + r\,d\theta\,\hat{e}_\theta\)。流线处处与速度矢量 \(\vec{V} = V_r\,\hat{e}_r + V_\theta\,\hat{e}_\theta\) 相切，故极坐标下的流线微分方程为：</p>
+\[\frac{dr}{V_r} = \frac{r\,d\theta}{V_\theta} \quad \text{或} \quad \frac{dr}{r\,d\theta} = \frac{V_r}{V_\theta}\]
+<p>代入 \(V_r = 0\) 和 \(V_\theta = cr\) (在 \(r > 0, c \ne 0\) 处)：</p>
+\[\frac{dr}{r\,d\theta} = \frac{0}{cr} = 0 \implies dr = 0\]
+<p>积分得：</p>
+\[r = \text{const} = R \quad (\text{或直角坐标下 } x^2 + y^2 = R^2)\]
+<p>即流线是以原点为圆心的同心圆族。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>虽然 Prob. 2.4 与 Prob. 2.5 的流线形状完全相同 (都是同心圆)，但速度分布截然相反：Prob. 2.4 是 \(V_\theta \propto 1/r\) (自由涡，越靠近圆心越快，属除原点外无旋流)；Prob. 2.5 是 \(V_\theta = cr\) (刚体旋转/强迫涡，速度随半径线性增大，属全局有旋流，见 Prob. 2.9)。单凭流线几何形状无法区分有旋与无旋。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-2-6" data-level="practice">
+<h3><span class="tno">Prob. 2.6</span>驻点角流的速度场与流线方程</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch1-7">笔记 §1.7 迹线、流线与脉线 →</a>
+</div>
+<div class="q"><p>Consider a velocity field where the \(x\) and \(y\) components of velocity are given by \(u = cx\) and \(v = -cy\), where \(c\) is a constant. Obtain the equations of the streamlines.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>由流线微分方程 \(\dfrac{dy}{dx} = \dfrac{v}{u}\)，在 \(x \ne 0, y \ne 0\) 处代入 \(u = cx\) 与 \(v = -cy\)：</p>
+\[\frac{dy}{dx} = \frac{-cy}{cx} = -\frac{y}{x}\]
+<p>分离变量并积分：</p>
+\[\frac{dy}{y} = -\frac{dx}{x} \implies \ln|y| = -\ln|x| + C_1 \implies xy = k\]
+<p>其中 \(k\) 为任意常数。当 \(k = 0\) 时，对应坐标轴 \(x = 0\) (沿 \(y\) 轴流向原点) 与 \(y = 0\) (沿 \(x\) 轴远离原点) 两条在原点 \((0,0)\) 正交相交的驻点流线；当 \(k \ne 0\) 时，流线为第一至第四象限内的等轴双曲线族。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>在第一象限 (\(x > 0, y > 0\)) 中取 \(c > 0\)，流体沿 \(y\) 轴向下撞击水平壁面 \(y = 0\) 并向 \(+x\) 方向铺展，这是工程中经典的二维平面驻点流动 (stagnation corner flow / Hiemenz 势流外流)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-2-7" data-level="core">
+<h3><span class="tno">Prob. 2.7</span>二维源流的体积膨胀率与涡量</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch1-2">笔记 §1.2 速度散度 →</a>
+</div>
+<div class="q">
+<p>The velocity field given in Problem 2.3 is called <em>source flow</em>, which will be discussed in Chapter 3. For source flow, calculate:</p>
+<ol class="parts" type="a">
+<li>The time rate of change of the volume of a fluid element per unit volume.</li>
+<li>The vorticity.</li>
+</ol>
+<p><em>Hint:</em> It is simpler to convert the velocity components to polar coordinates and deal with a polar coordinate system.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>先将 Prob. 2.3 的直角坐标速度分量转换为平面极坐标 \((r,\theta)\) 分量。由 \(x = r\cos\theta\)、\(y = r\sin\theta\)、\(r^2 = x^2 + y^2\)，得：</p>
+\[u = \frac{c\cos\theta}{r}, \qquad v = \frac{c\sin\theta}{r}\]
+<p>利用极坐标速度投影公式：</p>
+\[V_r = u\cos\theta + v\sin\theta = \frac{c}{r}(\cos^2\theta + \sin^2\theta) = \frac{c}{r}\]
+\[V_\theta = -u\sin\theta + v\cos\theta = \frac{c}{r}(-\cos\theta\sin\theta + \sin\theta\cos\theta) = 0\]
+<p><b>a)</b> 流体微元单位体积的体积时间变化率即速度散度 \(\nabla\cdot\vec{V}\) (在 \(r \ne 0\) 处)：</p>
+\[\frac{1}{\mathcal{V}}\frac{D\mathcal{V}}{Dt} = \nabla\cdot\vec{V} = \frac{1}{r}\frac{\partial(rV_r)}{\partial r} + \frac{1}{r}\frac{\partial V_\theta}{\partial\theta} = \frac{1}{r}\frac{\partial(c)}{\partial r} + 0 = 0\]
+<p>说明在除原点外的所有位置，流体微元体积保持不变，满足不可压缩流动条件。</p>
+<p><b>b)</b> 二维流动的涡量仅有垂直于流面的 \(z\) 分量 (在 \(r \ne 0\) 处)：</p>
+\[\vec{\zeta} = \nabla\times\vec{V} = \left[\frac{1}{r}\frac{\partial(rV_\theta)}{\partial r} - \frac{1}{r}\frac{\partial V_r}{\partial\theta}\right]\hat{k} = \left[0 - \frac{1}{r}\frac{\partial}{\partial\theta}\left(\frac{c}{r}\right)\right]\hat{k} = \vec{0}\]
+<p>因此，二维源流在除原点外处处无旋 (即角速度 \(\vec{\omega} = \frac{1}{2}\vec{\zeta} = \vec{0}\))。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li><b>物理直观：</b>流体微元沿径向向外运动时，径向长度缩短 (因 \(V_r = c/r\) 随 \(r\) 减小)，而切向宽度按扇形弧长 \(r\,\Delta\theta\) 成比例拉伸；两者变形率刚好抵消，面积/体积守恒 (\(\nabla\cdot\vec{V} = 0\))，且微元只有纯拉伸变形而无任何刚性旋转 (\(\nabla\times\vec{V} = \vec{0}\))。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-2-8" data-level="core">
+<h3><span class="tno">Prob. 2.8</span>二维点涡的体积膨胀率与涡量</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch2-1">笔记 §2.1 涡量与旋转 →</a>
+</div>
+<div class="q">
+<p>The velocity field given in Problem 2.4 is called <em>vortex flow</em>, which will be discussed in Chapter 3. For vortex flow, calculate:</p>
+<ol class="parts" type="a">
+<li>The time rate of change of the volume of a fluid element per unit volume.</li>
+<li>The vorticity.</li>
+</ol>
+<p><em>Hint:</em> Again, for convenience use polar coordinates.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>将 Prob. 2.4 的速度场 \(u = \dfrac{cy}{x^2+y^2} = \dfrac{c\sin\theta}{r}\)、\(v = -\dfrac{cx}{x^2+y^2} = -\dfrac{c\cos\theta}{r}\) 转换为极坐标分量：</p>
+\[V_r = u\cos\theta + v\sin\theta = \frac{c}{r}(\sin\theta\cos\theta - \cos\theta\sin\theta) = 0\]
+\[V_\theta = -u\sin\theta + v\cos\theta = -\frac{c}{r}(\sin^2\theta + \cos^2\theta) = -\frac{c}{r}\]
+<p><b>a)</b> 在 \(r \ne 0\) 处，单位体积的体积时间变化率为：</p>
+\[\frac{1}{\mathcal{V}}\frac{D\mathcal{V}}{Dt} = \nabla\cdot\vec{V} = \frac{1}{r}\frac{\partial(rV_r)}{\partial r} + \frac{1}{r}\frac{\partial V_\theta}{\partial\theta} = 0 + \frac{1}{r}\frac{\partial(-c/r)}{\partial\theta} = 0\]
+<p><b>b)</b> 在 \(r \ne 0\) 处，涡量为：</p>
+\[\vec{\zeta} = \nabla\times\vec{V} = \left[\frac{1}{r}\frac{\partial(rV_\theta)}{\partial r} - \frac{1}{r}\frac{\partial V_r}{\partial\theta}\right]\hat{k} = \left[\frac{1}{r}\frac{\partial(-c)}{\partial r} - 0\right]\hat{k} = \vec{0}\]
+<p>即在除原点外的所有点 (\(r \ne 0\))，点涡流场既不可压缩又无旋。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li><b>原点奇性与 Stokes 定理的精妙之处：</b>虽然 \(r \ne 0\) 处处处 \(\nabla\times\vec{V} = \vec{0}\)，但若绕原点作任意半径为 \(R\) 的封闭圆周 \(C\)，按 <a href="course-notes.html#ch2-2">笔记 §2.2</a> 的环量定义计算：
+\[\Gamma = -\oint_C \vec{V}\cdot d\vec{s} = -\int_0^{2\pi} \left(-\frac{c}{R}\right)(R\,d\theta) = 2\pi c \ne 0\]
+这并不违反 Stokes 定理——因为点涡流场在 \(r = 0\) 处速度趋于无穷大 (非单连通域奇点)，全部涡量都集中在原点处的无限细涡丝上 (Dirac \(\delta\) 分布)。对不包围原点的任何封闭曲线，环量恒为零；只要包围原点，环量恒为 \(2\pi c\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-2-9" data-level="practice">
+<h3><span class="tno">Prob. 2.9</span>刚体旋转流是有旋流还是无旋流</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch2-1">笔记 §2.1 涡量与旋转 →</a>
+</div>
+<div class="q"><p>Is the flow field given in Problem 2.5 irrotational? Prove your answer.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>该流场<strong>不是无旋流</strong> (它是典型的有旋流，rotational flow)。</p>
+<p><b>证明：</b>在平面极坐标下代入 Prob. 2.5 的速度分量 \(V_r = 0\)、\(V_\theta = cr\)，计算涡量 \(\vec{\zeta} = \nabla\times\vec{V}\)：</p>
+\[\vec{\zeta} = \left[\frac{1}{r}\frac{\partial(rV_\theta)}{\partial r} - \frac{1}{r}\frac{\partial V_r}{\partial\theta}\right]\hat{k} = \left[\frac{1}{r}\frac{\partial(cr^2)}{\partial r} - 0\right]\hat{k} = \frac{2cr}{r}\hat{k} = 2c\,\hat{k}\]
+<p>当 \(c \ne 0\) 时，流场处处 \(\vec{\zeta} = 2c\,\hat{k} \ne \vec{0}\)，流体微元的自转角速度为 \(\vec{\omega} = \frac{1}{2}\vec{\zeta} = c\,\hat{k}\)。因此该流场处处有旋，不是无旋流。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>直观理解：把一艘小十字浮标放在流场中，它会像固结在转盘上一样以恒定角速度 \(c\) 绕自身轴旋转 (故称刚体旋转或强迫涡)；而在 Prob. 2.8 的点涡流场中，外侧切向速度小、内侧切向速度大所带来的剪切恰好抵消了公转引起的转动，浮标只做平动而不自转。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-2-10" data-level="practice">
+<h3><span class="tno">Prob. 2.10</span>极坐标下可压缩流函数速度公式的推导</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch2-4">笔记 §2.4 流函数 →</a>
+</div>
+<div class="q"><p>Consider a flow field in polar coordinates, where the stream function is given as \(\psi = \psi(r, \theta)\). Starting with the concept of mass flow between two streamlines, derive Equation (2.148<em>a</em> and <em>b</em>).</p></div>
+<details class="sol"><summary>解答</summary>
+<p>在 Anderson 教材中，二维可压缩定常流的质量流函数记为 \(\bar\psi(r,\theta)\) (题干记作 \(\psi\))，其定义为：任意两条相邻流线 \(\bar\psi\) 与 \(\bar\psi + d\bar\psi\) 之间单位展长上的质量流量等于 \(d\bar\psi\)。取与直角坐标 \(d\bar\psi = \rho u\,dy - \rho v\,dx\) 一致的正方向约定 (即沿着流体从左向右穿过线元 \(d\vec{s}\) 的右侧法向 \(d\vec{s}\times\hat{k}\) 计入正流量)：</p>
+\[d\bar\psi = \rho\vec{V}\cdot(d\vec{s}\times\hat{k})\]
+<p>在平面极坐标 \((r,\theta)\) 中，取两条流线间任意微元位移 \(d\vec{s} = dr\,\hat{e}_r + r\,d\theta\,\hat{e}_\theta\)。由于 \(\hat{e}_r\times\hat{k} = -\hat{e}_\theta\)、\(\hat{e}_\theta\times\hat{k} = \hat{e}_r\)，有：</p>
+\[d\vec{s}\times\hat{k} = r\,d\theta\,\hat{e}_r - dr\,\hat{e}_\theta\]
+<p>将 \(\vec{V} = V_r\,\hat{e}_r + V_\theta\,\hat{e}_\theta\) 代入质量通量表达式：</p>
+\[d\bar\psi = \rho(V_r\,\hat{e}_r + V_\theta\,\hat{e}_\theta)\cdot(r\,d\theta\,\hat{e}_r - dr\,\hat{e}_\theta) = \rho V_r r\,d\theta - \rho V_\theta\,dr\]
+<p>(几何直观：沿周向圆弧 \(r\,d\theta\) 流出的径向质量流量为 \(\rho V_r r\,d\theta\)，使流函数沿 \(+\theta\) 方向增加；沿径向线段 \(dr\) 沿 \(+\theta\) 方向穿过的切向质量流量为 \(\rho V_\theta\,dr\)，使流函数沿 \(+r\) 方向减小，故带负号。)</p>
+<p>另一方面，由全微分公式：</p>
+\[d\bar\psi = \frac{\partial\bar\psi}{\partial r}\,dr + \frac{\partial\bar\psi}{\partial\theta}\,d\theta\]
+<p>由于 \(dr\) 与 \(d\theta\) 相互独立，比较两式系数即得 Anderson Eq. (2.148a) 与 Eq. (2.148b)：</p>
+\[\rho V_r = \frac{1}{r}\frac{\partial\bar\psi}{\partial\theta}, \qquad \rho V_\theta = -\frac{\partial\bar\psi}{\partial r}\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>验证：将上式代入二维极坐标定常连续方程 \(\nabla\cdot(\rho\vec{V}) = \frac{1}{r}\frac{\partial}{\partial r}(r\rho V_r) + \frac{1}{r}\frac{\partial(\rho V_\theta)}{\partial\theta} = \frac{1}{r}\left(\frac{\partial^2\bar\psi}{\partial r\partial\theta} - \frac{\partial^2\bar\psi}{\partial\theta\partial r}\right) = 0\)，自动恒等满足质量守恒。</li>
+<li>若流动不可压缩 (\(\rho = \text{const}\))，则定义体积流函数 \(\psi \equiv \bar\psi/\rho\)，立即退化为常用的 \(V_r = \frac{1}{r}\frac{\partial\psi}{\partial\theta}\)、\(V_\theta = -\frac{\partial\psi}{\partial r}\) (Eq. 2.151a, b)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-2-11" data-level="core">
+<h3><span class="tno">Prob. 2.11</span>驻点角流的流函数、速度势与正交性验证</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch2-4">笔记 §2.4 流函数 →</a>
+</div>
+<div class="q"><p>Assuming the velocity field given in Problem 2.6 pertains to an incompressible flow, calculate the stream function and velocity potential. Using your results, show that lines of constant \(\phi\) are perpendicular to lines of constant \(\psi\).</p></div>
+<details class="sol"><summary>解答</summary>
+<p>给定速度场 \(u = cx\)、\(v = -cy\)。首先检验存在条件：</p>
+\[\nabla\cdot\vec{V} = \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = c - c = 0, \qquad \zeta_z = \frac{\partial v}{\partial x} - \frac{\partial u}{\partial y} = 0 - 0 = 0\]
+<p>流动既不可压缩又无旋，故流函数 \(\psi\) 与速度势 \(\phi\) 均存在。</p>
+<p><b>1. 求流函数 \(\psi(x,y)\)：</b>由不可压缩流函数定义 (Eq. 2.150a, b)：</p>
+\[\frac{\partial\psi}{\partial y} = u = cx \implies \psi(x,y) = cxy + f(x)\]
+\[-\frac{\partial\psi}{\partial x} = v = -cy \implies -\big(cy + f'(x)\big) = -cy \implies f'(x) = 0 \implies f(x) = C_1\]
+<p>略去任意积分常数，得流函数：</p>
+\[\psi = cxy\]
+<p><b>2. 求速度势 \(\phi(x,y)\)：</b>由速度势定义 \(\vec{V} = \nabla\phi\) (Eq. 2.156)：</p>
+\[\frac{\partial\phi}{\partial x} = u = cx \implies \phi(x,y) = \frac{c}{2}x^2 + g(y)\]
+\[\frac{\partial\phi}{\partial y} = v = -cy \implies g'(y) = -cy \implies g(y) = -\frac{c}{2}y^2 + C_2\]
+<p>略去常数项，得速度势：</p>
+\[\phi = \frac{c}{2}(x^2 - y^2)\]
+<p><b>3. 验证等势线与流线正交：</b></p>
+<p>梯度矢量分别垂直于等势线 \(\phi = \text{const}\) 和流线 \(\psi = \text{const}\)：</p>
+\[\nabla\phi = (cx)\hat{i} + (-cy)\hat{j}, \qquad \nabla\psi = (cy)\hat{i} + (cx)\hat{j}\]
+<p>计算两者的点积：</p>
+\[\nabla\phi\cdot\nabla\psi = (cx)(cy) + (-cy)(cx) = c^2 xy - c^2 xy = 0\]
+<p>也可直接比较曲线斜率 (在 \(x,y \ne 0\) 处)：等势线 \(\frac{c}{2}(x^2-y^2) = \text{const}\) 满足 \(\left(\frac{dy}{dx}\right)_\phi = \frac{x}{y}\)，流线 \(cxy = \text{const}\) 满足 \(\left(\frac{dy}{dx}\right)_\psi = -\frac{y}{x}\)，两者斜率之积为 \(\left(\frac{x}{y}\right)\left(-\frac{y}{x}\right) = -1\)。因此，等势线处处与流线正交。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>注意到复势函数 \(W(z) = \phi + i\psi = \frac{c}{2}(x^2 - y^2 + 2ixy) = \frac{c}{2}z^2\) 正是解析函数，由 Cauchy–Riemann 条件自动保证等势线族与流线族构成正交网格。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-2-16" data-level="practice">
+<h3><span class="tno">Prob. 2.16</span>固定探头与随流气球测量对应的导数类型</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch1-5">笔记 §1.5 物质导数 →</a>
+</div>
+<div class="q"><p>A jet engine undergoing ground testing vents its exhaust through a smokestack. Investigators set up two probes to measure the dispersion of the exhaust into the atmosphere. Probe A is set up at a fixed location near the exit of the smokestack. Probe B is attached to a balloon that is carried along by the local air current which, for the purposes of this analysis, will assumed to be steady. Define what type of derivatives these probes represent and identify which probe corresponds to which type of derivative.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>对任意物理量 \(Q(x,y,z,t)\) (如排气浓度或温度)，其物质导数分解为局部导数与对流导数之和：</p>
+\[\frac{DQ}{Dt} = \underbrace{\frac{\partial Q}{\partial t}}_{\text{局部导数}} + \underbrace{(\vec{V}\cdot\nabla)Q}_{\text{对流导数}}\]
+<ul>
+<li><b>探头 A (固定在烟囱出口附近某空间点，Euler 观点)：</b>探头不随流体运动，记录同一空间位置处物理量随时间的变化率，因此对应<strong>局部导数 (local derivative)</strong> \(\dfrac{\partial}{\partial t}\)。由于题目假设气流流场为定常流，探头 A 测得的局部时间变化率为零 (\(\partial Q/\partial t = 0\))；若存在发动机推力变化导致的非定常脉动，探头 A 测得的依然是 \(\partial Q/\partial t\)。</li>
+<li><b>探头 B (随气球一起被当地气流携带运动，Lagrange 观点)：</b>探头以当地流体速度 \(\vec{V}\) 随流体微团共同移动，记录同一团气体物理量随时间的总变化率，因此总体上对应<strong>物质导数 (substantial derivative)</strong> \(\dfrac{D}{Dt}\)。在题目给定的<strong>定常流动</strong>条件下，\(\dfrac{\partial}{\partial t} = 0\)，此时 \(\dfrac{DQ}{Dt} = (\vec{V}\cdot\nabla)Q\)，故探头 B 测得的变化率恰好就是<strong>对流导数 (convective derivative)</strong> \((\vec{V}\cdot\nabla)\)。</li>
+</ul>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>探头 A 和 B 是流体力学中 Euler 描述 (场点观测) 与 Lagrange 描述 (质点跟踪) 最直观的物理对照：即便环境是定常的 (固定点的浓度不随时间变)，随风飘走的气球依然会感到排气浓度越来越低——这正是对流导数 \(\vec{V}\cdot\nabla Q < 0\) 的直接体现。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-2-17" data-level="core">
+<h3><span class="tno">Prob. 2.17</span>三维流场的旋度与散度及其物理意义</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch2-1">笔记 §2.1 涡量与旋转 →</a>
+</div>
+<div class="q">
+<p>If \(\vec{V} = (3x + 2y)\mathbf{i} + 4(x + y + 2z)\mathbf{j} + (x - 3z)\mathbf{k}\) please:</p>
+<ol class="parts" type="a">
+<li>Compute the curl of \(\mathbf{V}\) and explain what the curl signifies physically.</li>
+<li>Compute the divergence of \(\mathbf{V}\) and explain what the divergence signifies physically.</li>
+</ol>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>写出速度矢量在直角坐标系中的三个分量：</p>
+\[u = 3x + 2y, \qquad v = 4x + 4y + 8z, \qquad w = x - 3z\]
+<p><b>a) 计算旋度 \(\nabla\times\vec{V}\)：</b></p>
+\[\nabla\times\vec{V} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\ 3x+2y & 4x+4y+8z & x-3z \end{vmatrix}\]
+\[= \left(\frac{\partial w}{\partial y} - \frac{\partial v}{\partial z}\right)\mathbf{i} + \left(\frac{\partial u}{\partial z} - \frac{\partial w}{\partial x}\right)\mathbf{j} + \left(\frac{\partial v}{\partial x} - \frac{\partial u}{\partial y}\right)\mathbf{k}\]
+\[= (0 - 8)\mathbf{i} + (0 - 1)\mathbf{j} + (4 - 2)\mathbf{k} = -8\mathbf{i} - \mathbf{j} + 2\mathbf{k}\]
+<p><b>物理意义：</b>速度的旋度等于流场的涡量矢量 \(\vec{\zeta} = \nabla\times\vec{V}\)，它等于流体微元自转角速度矢量的两倍，即 \(\vec{\zeta} = 2\vec{\omega}\)。此处 \(\nabla\times\vec{V} \ne \vec{0}\)，说明该三维流场处处为<strong>有旋流动</strong>，流体微元以恒定角速度 \(\vec{\omega} = -4\mathbf{i} - \frac{1}{2}\mathbf{j} + \mathbf{k}\) 旋转。</p>
+<p><b>b) 计算散度 \(\nabla\cdot\vec{V}\)：</b></p>
+\[\nabla\cdot\vec{V} = \frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} + \frac{\partial w}{\partial z} = 3 + 4 + (-3) = 4\]
+<p><b>物理意义：</b>速度的散度等于运动流体微元<strong>单位体积的体积时间变化率</strong>，即 \(\dfrac{1}{\mathcal{V}}\dfrac{D\mathcal{V}}{Dt} = \nabla\cdot\vec{V} = 4 > 0\)。说明流体微元在运动过程中体积不断膨胀 (每秒每单位体积膨胀 4 个单位)，该流场代表<strong>可压缩流动</strong> (若为无源流体且满足质量守恒 \(\frac{D\rho}{Dt} + \rho\nabla\cdot\vec{V} = 0\)，则流体密度正在随微元运动以 \(\frac{1}{\rho}\frac{D\rho}{Dt} = -4\) 的速率减小)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>本例的速度分量全为坐标的线性函数，因此整个流场具有均匀的涡量与均匀的膨胀率 (属于均匀速度梯度张量流场)，适合直接把线变形率、剪切变形率与刚体旋转角速度拆开理解。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-2-18" data-level="practice">
+<h3><span class="tno">Prob. 2.18</span>物质导数的表达式及其物理意义</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch1-5">笔记 §1.5 物质导数 →</a>
+</div>
+<div class="q"><p>Write the expression for the substantial derivative and explain its physical significance.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>对流场中任意标量或矢量属性 (以某标量 \(f(x,y,z,t)\) 为例)，物质导数算符 (substantial derivative) 的表达式为：</p>
+\[\frac{D}{Dt} \equiv \frac{\partial}{\partial t} + (\vec{V}\cdot\nabla) = \frac{\partial}{\partial t} + u\frac{\partial}{\partial x} + v\frac{\partial}{\partial y} + w\frac{\partial}{\partial z}\]
+<p>对属性 \(f\) 作用后有：</p>
+\[\frac{Df}{Dt} = \underbrace{\frac{\partial f}{\partial t}}_{\text{局部导数}} + \underbrace{u\frac{\partial f}{\partial x} + v\frac{\partial f}{\partial y} + w\frac{\partial f}{\partial z}}_{\text{对流导数}}\]
+<p><b>物理意义：</b>\(\dfrac{Df}{Dt}\) 表示<strong>追踪一个特定流体微元运动时，该微元自身所携带的属性 \(f\) 随时间的总变化率</strong> (Lagrange 时间导数)，它由两部分贡献叠加而成：</p>
+<ol>
+<li><b>局部导数 \(\dfrac{\partial f}{\partial t}\)：</b>由于整个流场本身的非定常性，在空间固定点上 \(f\) 随时间的直接变化率；在定常流中该项为零。</li>
+<li><b>对流导数 \((\vec{V}\cdot\nabla)f\)：</b>由于流体微元以速度 \(\vec{V}\) 从流场的一个位置对流迁移到另一个具有不同 \(f\) 值的空间位置而引起的变化率 (例如定常绕流中微元穿过加速区时速度和压力的变化)。</li>
+</ol>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>牛顿第二定律 \(\vec{F} = m\vec{a}\) 与能量守恒定律天然针对"同一团物质"成立，而流体方程通常写在固定空间的 Euler 坐标 \((x,y,z,t)\) 中；物质导数 \(\frac{D}{Dt}\) 正是连接 Lagrange 质点定律与 Euler 场描述的数学桥梁。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-2-19" data-level="practice">
+<h3><span class="tno">Prob. 2.19</span>守恒型动量方程向物质导数非守恒型的转化</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch1-4">笔记 §1.4 控制方程 →</a>
+</div>
+<div class="q">
+<p>Show how the differential form of the \(x\)-component momentum equation [Equation (2.70<em>a</em>)] can be expressed using the substantial derivative:</p>
+\[\frac{\partial(\rho u)}{\partial t} + \nabla\cdot(\rho u\mathbf{V}) = -\frac{\partial p}{\partial x} + \rho f_x + (F_x)_{\text{viscous}}\]
+<p>Next, show how your result above can be generalized for the full momentum conservation equation (in differential form):</p>
+\[\frac{\partial(\rho\mathbf{V})}{\partial t} + \nabla\cdot(\rho\mathbf{V}\mathbf{V}) = -\nabla p + \rho\mathbf{f} + \mathbf{F}_{\text{viscous}}\]
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>第一步：\(x\) 分量方程的展开与化简。</b>从守恒型 \(x\) 动量方程 Eq. (2.70a) 的左端出发，按乘积求导法则分别展开时间导数与矢量散度 (利用恒等式 \(\nabla\cdot(u\vec{A}) = u\nabla\cdot\vec{A} + \vec{A}\cdot\nabla u\)，取 \(\vec{A} = \rho\mathbf{V}\))：</p>
+\[\frac{\partial(\rho u)}{\partial t} = \rho\frac{\partial u}{\partial t} + u\frac{\partial\rho}{\partial t}\]
+\[\nabla\cdot(\rho u\mathbf{V}) = u\,\nabla\cdot(\rho\mathbf{V}) + (\rho\mathbf{V})\cdot\nabla u\]
+<p>将两式相加并按 \(\rho\) 与 \(u\) 重新合并同类项：</p>
+\[\frac{\partial(\rho u)}{\partial t} + \nabla\cdot(\rho u\mathbf{V}) = \rho\left(\frac{\partial u}{\partial t} + \mathbf{V}\cdot\nabla u\right) + u\left[\frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\mathbf{V})\right]\]
+<p>由微分形式的连续性方程 (Eq. 2.52)，方括号内恰好恒等于零：</p>
+\[\frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\mathbf{V}) = 0\]
+<p>而圆括号内正是速度分量 \(u\) 的物质导数 \(\dfrac{Du}{Dt} = \dfrac{\partial u}{\partial t} + \mathbf{V}\cdot\nabla u\)。因此 Eq. (2.70a) 化为非守恒物质导数形式 (Eq. 2.113a)：</p>
+\[\rho\frac{Du}{Dt} = -\frac{\partial p}{\partial x} + \rho f_x + (F_x)_{\text{viscous}}\]
+<p><b>第二步：推广至三维矢量动量方程。</b>对 \(y\) 与 \(z\) 方向动量方程 Eq. (2.70b, c) 重复完全相同的步骤，分别得到：</p>
+\[\rho\frac{Dv}{Dt} = -\frac{\partial p}{\partial y} + \rho f_y + (F_y)_{\text{viscous}}, \qquad \rho\frac{Dw}{Dt} = -\frac{\partial p}{\partial z} + \rho f_z + (F_z)_{\text{viscous}}\]
+<p>将三个分量方程依次乘以常基矢量 \(\mathbf{i},\mathbf{j},\mathbf{k}\) 并相加，注意 \(\frac{Du}{Dt}\mathbf{i} + \frac{Dv}{Dt}\mathbf{j} + \frac{Dw}{Dt}\mathbf{k} = \frac{D\mathbf{V}}{Dt}\)，即得完整的矢量形式 Navier–Stokes 动量方程：</p>
+\[\rho\frac{D\mathbf{V}}{Dt} = -\nabla p + \rho\mathbf{f} + \mathbf{F}_{\text{viscous}}\]
+<p>(亦可用并矢张量恒等式 \(\nabla\cdot(\rho\mathbf{V}\mathbf{V}) = \mathbf{V}[\nabla\cdot(\rho\mathbf{V})] + (\rho\mathbf{V}\cdot\nabla)\mathbf{V}\) 一步直接推出。)</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>守恒型 (散度型) 与非守恒型 (物质导数型) 在光滑连续流场中数学完全等价，但在包含激波间断的跨/超声速 CFD 数值离散中必须使用守恒型方程，才能保证跨激波通量守恒与正确的激波跳跃关系。</li>
+<li>Anderson 第 7 版原书 p. 204 题干将散度点积号印作空心圆 \(\nabla\circ(\rho u\mathbf{V})\) 与 \(\nabla\circ(\rho\mathbf{V}\mathbf{V})\)，实为 Eq. (2.70a) 中散度点积 \(\nabla\cdot\) 的排版字体误差，解答中已按规范写为 \(\nabla\cdot\)。</li>
+</ul></div>
+</details>
+</article>
+
+</section>

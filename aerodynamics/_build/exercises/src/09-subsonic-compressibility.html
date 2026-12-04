@@ -1,0 +1,347 @@
+<section class="set" id="p5-2" data-short="Ch. 15 亚声速修正与临界 Mach 数">
+<h2 class="set-title"><span class="set-num">第五部分 · Ch. 15</span>Prandtl–Glauert 修正、临界 Mach 数与跨声速特性<span class="set-src">Anderson Ch. 11 · 11 题</span></h2>
+<p class="lead">覆盖亚声速线化理论与跨声速临界特征：包括亚声速线化速度势流场求解 (Prob. 11.1)、Prandtl–Glauert、Kármán–Tsien 与 Laitone 压缩性修正公式 (Prob. 11.2–11.3, 11.11)、等熵关系求可压缩压力系数 (Prob. 11.5–11.6) 以及临界 Mach 数 \(M_{cr}\) 的迭代估算与三维减阻机理 (Prob. 11.4, 11.7–11.10)。对应课程笔记第 15 章。</p>
+
+<article class="task" id="prob-11-1" data-level="practice">
+<h3><span class="tno">Prob. 11.1</span>给定亚声速线化速度势求局部 Mach 数、静压与静温</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch15-1">笔记 §15.1 Prandtl–Glauert 压缩性修正 →</a>
+</div>
+<div class="q">
+  <p>Consider a subsonic compressible flow in cartesian coordinates where the velocity potential is given by</p>
+  \[\phi(x, y) = V_\infty x + \frac{70\sin(2\pi x)}{\sqrt{1 - M_\infty^2}}\,e^{-2\pi y\sqrt{1 - M_\infty^2}}\]
+  <p>If the freestream properties are given by \(V_\infty = 700\text{ ft/s}\), \(p_\infty = 1\text{ atm}\), and \(T_\infty = 519\,^\circ\text{R}\), calculate the following properties at the location \((x, y) = (0.2\text{ ft}, 0.2\text{ ft})\): \(M\), \(p\), and \(T\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>第一步：求来流声速、Mach 数与 Prandtl–Glauert 因子 \(\beta\) (原始英制 + 国际单位制)</b></p>
+<p>对于标准空气，\(\gamma = 1.4\)，\(R = 1716\text{ ft}\cdot\text{lb}/(\text{slug}\cdot\,^\circ\text{R})\)，\(c_p = \dfrac{\gamma R}{\gamma - 1} = 6006\text{ ft}\cdot\text{lb}/(\text{slug}\cdot\,^\circ\text{R})\)，\(p_\infty = 1\text{ atm} = 2116\text{ lb/ft}^2\ (1.013 \times 10^5\text{ N/m}^2)\)，\(T_\infty = 519\,^\circ\text{R}\ (288.3\text{ K})\)，\(V_\infty = 700\text{ ft/s}\ (213.4\text{ m/s})\)。</p>
+\[a_\infty = \sqrt{\gamma R T_\infty} = \sqrt{1.4 \times 1716 \times 519} = 1116.6\text{ ft/s}\quad (340.3\text{ m/s})\]
+\[M_\infty = \frac{V_\infty}{a_\infty} = \frac{700}{1116.6} = 0.6269, \qquad \beta = \sqrt{1 - M_\infty^2} = \sqrt{1 - 0.6269^2} = 0.7791\]
+<p><b>第二步：对速度势求偏导得 \((0.2\text{ ft}, 0.2\text{ ft})\) 处的速度分量</b></p>
+\[u = \frac{\partial\phi}{\partial x} = V_\infty + \frac{70(2\pi)\cos(2\pi x)}{\beta}\,e^{-2\pi y \beta}\]
+\[v = \frac{\partial\phi}{\partial y} = -70(2\pi)\sin(2\pi x)\,e^{-2\pi y \beta}\]
+<p>注意三角函数弧度：\(2\pi(0.2) = 0.4\pi = 72^\circ\)，\(\cos(0.4\pi) = 0.30902\)，\(\sin(0.4\pi) = 0.95106\)；指数项 \(e^{-2\pi(0.2)(0.7791)} = e^{-0.97904} = 0.37567\)。代入得</p>
+\[u = 700 + \frac{140\pi(0.30902)}{0.7791}(0.37567) = 700 + 65.53 = 765.53\text{ ft/s}\quad (233.33\text{ m/s})\]
+\[v = -140\pi(0.95106)(0.37567) = -157.14\text{ ft/s}\quad (-47.90\text{ m/s})\]
+<p>当地合速度大小：</p>
+\[V = \sqrt{u^2 + v^2} = \sqrt{765.53^2 + (-157.14)^2} = 781.50\text{ ft/s}\quad (238.20\text{ m/s})\]
+<p><b>第三步：由等熵能量与状态关系求当地 \(T\)、\(M\)、\(p\)</b></p>
+<p>总焓 (总温) 守恒 \(T + \dfrac{V^2}{2c_p} = T_\infty + \dfrac{V_\infty^2}{2c_p}\)：</p>
+\[T = 519 + \frac{700^2 - 781.50^2}{2 \times 6006} = 519 - 10.05 = 508.95\,^\circ\text{R}\quad (282.75\text{ K})\]
+\[a = \sqrt{\gamma R T} = \sqrt{1.4 \times 1716 \times 508.95} = 1105.8\text{ ft/s}\quad (337.0\text{ m/s})\]
+\[M = \frac{V}{a} = \frac{781.50}{1105.8} = 0.7068\]
+<p>由等熵压强-温度关系：</p>
+\[p = p_\infty \left(\frac{T}{T_\infty}\right)^{\gamma/(\gamma - 1)} = 2116 \left(\frac{508.95}{519}\right)^{3.5} = 1976.0\text{ lb/ft}^2 = 0.9338\text{ atm}\quad (9.461 \times 10^4\text{ N/m}^2)\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>所给速度势 \(\phi(x, y) = V_\infty x + \hat{\phi}(x, y)\) 中的扰动势 \(\hat{\phi}\) 恰好满足线化 Prandtl–Glauert 方程 \(\beta^2\hat{\phi}_{xx} + \hat{\phi}_{yy} = 0\)，描述的是波浪形壁面 (wavy wall) 上的亚声速可压缩绕流。</li>
+  <li>工程中既可以先求精确速度再用可压缩能量与等熵公式求 \(T, p\) (如上)，也可用线化压力系数 \(C_p \approx -2\hat{u}/V_\infty = -2(65.53)/700 = -0.1872\) 估算 \(p \approx p_\infty + q_\infty C_p = 1979.4\text{ lb/ft}^2\) (二者仅差 \(0.17\%\))。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-11-2" data-level="core">
+<h3><span class="tno">Prob. 11.2</span>NACA 2412 翼型在 Ma 0.6 下的 Prandtl–Glauert 升力系数</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch15-1">笔记 §15.1 Prandtl–Glauert 压缩性修正 →</a>
+</div>
+<div class="q">
+  <p>Using the Prandtl-Glauert rule, calculate the lift coefficient for an NACA 2412 airfoil at \(5^\circ\) angle of attack in a Mach \(0.6\) freestream. (Refer to Figure 4.10 for the original airfoil data.)</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<figure class="fig"><img src="exercises/fig-4-10-naca2412.png" alt="Anderson Fig. 4.10 NACA 2412 翼型升力系数与力矩系数实验曲线"><figcaption>Anderson Fig. 4.10 (PDF p. 357)：NACA 2412 翼型的低速不可压缩实验数据。</figcaption></figure>
+<p><b>第一步：从 Fig. 4.10 读取低速不可压缩升力系数 \(c_{l,0}\)</b></p>
+<p>查 Anderson Fig. 4.10 (PDF p. 357)，在 \(\alpha = 4^\circ\) 处实验点为 \(c_{l,0} \approx 0.65\)，在 \(\alpha = 6^\circ\) 处为 \(c_{l,0} \approx 0.85\) (或按线化直线 \(\alpha_{L=0} = -2.1^\circ\)、斜率约 \(0.105\text{–}0.108\text{ deg}^{-1}\))，由此在 \(\alpha = 5^\circ\) 处读取不可压缩升力系数为</p>
+\[c_{l,0} \approx 0.76\quad (\text{读图合理区间 } 0.75\text{–}0.78)\]
+<p><b>第二步：应用 Prandtl–Glauert 修正公式 (Anderson Eq. 11.52)</b></p>
+<p>在 \(M_\infty = 0.6\) 下，压缩性修正因子 \(\beta = \sqrt{1 - M_\infty^2} = \sqrt{1 - 0.6^2} = 0.80\)，故</p>
+\[c_l = \frac{c_{l,0}}{\sqrt{1 - M_\infty^2}} = \frac{0.76}{0.80} = 0.950\]
+<p>(若按读图范围 \(c_{l,0} = 0.75\text{–}0.78\)，对应 \(c_l = 0.94\text{–}0.98\)。)</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>在 \(M_\infty = 0.6\) 下，\(1/\sqrt{1-0.6^2} = 1.25\)，即压缩性使升力系数与升力线斜率均比低速不可压缩状态提高了 \(25\%\)。</li>
+  <li>由于此时 \(M_\infty = 0.6\) 仍低于 NACA 2412 在 \(\alpha = 5^\circ\) 时的临界 Mach 数附近 (尚未形成大范围激波分离)，Prandtl–Glauert 线化修正具有较好的工程精度。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-11-3" data-level="core">
+<h3><span class="tno">Prob. 11.3</span>三种亚声速压缩性修正公式 (P–G、K–T、Laitone) 对比</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch15-1">笔记 §15.1 Prandtl–Glauert 压缩性修正 →</a>
+</div>
+<div class="q">
+  <p>Under low-speed incompressible flow conditions, the pressure coefficient at a given point on an airfoil is \(-0.54\). Calculate \(C_p\) at this point when the freestream Mach number is \(0.58\), using</p>
+  <ol class="parts" type="a">
+    <li>The Prandtl-Glauert rule</li>
+    <li>The Karman-Tsien rule</li>
+    <li>Laitone's rule</li>
+  </ol>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>已知 \(C_{p,0} = -0.54\)，\(M_\infty = 0.58\)，\(\gamma = 1.4\)。先算因子 \(\beta = \sqrt{1 - M_\infty^2} = \sqrt{1 - 0.58^2} = 0.81462\)。</p>
+<p><b>(a) Prandtl–Glauert 法则 (Anderson Eq. 11.51)</b></p>
+\[C_p = \frac{C_{p,0}}{\sqrt{1 - M_\infty^2}} = \frac{-0.54}{0.81462} = -0.6629\]
+<p><b>(b) Kármán–Tsien 法则 (Anderson Eq. 11.54)</b></p>
+\[C_p = \frac{C_{p,0}}{\sqrt{1 - M_\infty^2} + \left[\dfrac{M_\infty^2}{1 + \sqrt{1 - M_\infty^2}}\right]\dfrac{C_{p,0}}{2}}\]
+<p>计算分母修正项：\(\dfrac{0.58^2}{1 + 0.81462} \cdot \dfrac{-0.54}{2} = 0.18538 \times (-0.27) = -0.05005\)，故</p>
+\[C_p = \frac{-0.54}{0.81462 - 0.05005} = \frac{-0.54}{0.76457} = -0.7063\]
+<p><b>(c) Laitone 法则 (Anderson Eq. 11.55)</b></p>
+\[C_p = \frac{C_{p,0}}{\sqrt{1 - M_\infty^2} + \left[\dfrac{M_\infty^2\left(1 + \frac{\gamma - 1}{2}M_\infty^2\right)}{2\sqrt{1 - M_\infty^2}}\right]C_{p,0}}\]
+<p>计算分母修正项：\(\dfrac{0.58^2(1 + 0.2 \times 0.58^2)}{2 \times 0.81462} \times (-0.54) = \dfrac{0.3364 \times 1.06728}{1.62923} \times (-0.54) = -0.11900\)，故</p>
+\[C_p = \frac{-0.54}{0.81462 - 0.11900} = \frac{-0.54}{0.69562} = -0.7763\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>对于负压区 (\(C_{p,0} < 0\)，吸力峰)，三种修正得到的吸力峰值绝对值排序恒为：<b>Prandtl–Glauert (\(0.663\)) &lt; Kármán–Tsien (\(0.706\)) &lt; Laitone (\(0.776\))</b>，与 Anderson Fig. 11.4 (PDF p. 791) 的对比趋势完全一致。</li>
+  <li>物理原因：Prandtl–Glauert 基于一阶线化小扰动理论，在当地加速区仍用均匀来流 Mach 数 \(M_\infty\) 估计压缩效应，而实际上吸力峰处当地 Mach 数已大于 \(M_\infty\)，因此 Prandtl–Glauert 会低估负压幅值，非线性改进的 Kármán–Tsien 与 Laitone 公式则更贴近风洞实验。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-11-4" data-level="core">
+<h3><span class="tno">Prob. 11.4</span>用 Prandtl–Glauert 法则求给定低速吸力峰翼型的临界 Mach 数</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch15-4">笔记 §15.4 求特定翼型的临界 Mach 数 →</a>
+</div>
+<div class="q">
+  <p>In low-speed incompressible flow, the peak pressure coefficient (at the minimum pressure point) on an airfoil is \(-0.41\). Estimate the critical Mach number for this airfoil, using the Prandtl-Glauert rule.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>当来流达到临界 Mach 数 \(M_\infty = M_{cr}\) 时，最低压强点恰好达到声速 (\(M_A = 1\))，因此必须同时满足两条关系：</p>
+<ol>
+  <li>Prandtl–Glauert 压缩性修正曲线 (Anderson Eq. 11.51，\(C_{p,0} = -0.41\))：
+  \[C_{p,\text{PG}}(M_{cr}) = \frac{-0.41}{\sqrt{1 - M_{cr}^2}}\]</li>
+  <li>等熵临界压力系数通用关系 (Anderson Eq. 11.60，\(\gamma = 1.4\))：
+  \[C_{p,cr}(M_{cr}) = \frac{2}{\gamma M_{cr}^2}\left[\left(\frac{1 + \frac{\gamma - 1}{2}M_{cr}^2}{1 + \frac{\gamma - 1}{2}}\right)^{\gamma/(\gamma - 1)} - 1\right] = \frac{2}{1.4 M_{cr}^2}\left[\left(\frac{1 + 0.2 M_{cr}^2}{1.2}\right)^{3.5} - 1\right]\]</li>
+</ol>
+<p>令 \(C_{p,\text{PG}}(M_{cr}) = C_{p,cr}(M_{cr})\) 列表试算求解 (也可作图交点，见笔记 §15.4)：</p>
+<div class="table-wrap"><table class="tbl cols-3">
+<tr><th>试算 \(M_{cr}\)</th><th>\(C_{p,\text{PG}} = \dfrac{-0.41}{\sqrt{1-M_{cr}^2}}\)</th><th>\(C_{p,cr}\) (Eq. 11.60)</th></tr>
+<tr><td>\(0.70\)</td><td>\(-0.5741\)</td><td>\(-0.7787\)</td></tr>
+<tr><td>\(0.74\)</td><td>\(-0.6095\)</td><td>\(-0.6263\)</td></tr>
+<tr><td>\(0.7436\)</td><td>\(-0.6132\)</td><td>\(-0.6132\)</td></tr>
+<tr><td>\(0.75\)</td><td>\(-0.6200\)</td><td>\(-0.5906\)</td></tr>
+</table></div>
+<p>当 \(M_{cr} = 0.7436\) 时两边精确相等，\(C_{p,cr} = -0.6132\)。故该翼型的临界 Mach 数约为</p>
+\[M_{cr} \approx 0.744\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li><b>数值收敛特性</b>：随 \(M_\infty\) 增大，\(C_{p,\text{PG}}\) 单调下降 (更负)，而 \(C_{p,cr}\) 单调上升 (向 \(0\) 趋近)，因此两曲线在 \((0, 1)\) 区间内必存在唯一交点，二分法或牛顿迭代极易收敛。</li>
+  <li>可对照教材 Example 11.3 (PDF p. 796–797) 中的 NACA 0012 零迎角算例：\(C_{p,0} = -0.43 \Rightarrow M_{cr} \approx 0.74\)；本题 \(|C_{p,0}| = 0.41\) 略小，故 \(M_{cr} = 0.7436\) 略高于 NACA 0012。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-11-5" data-level="practice">
+<h3><span class="tno">Prob. 11.5</span>已知临界 Mach 数 M<sub>cr</sub> = 0.8 求最低压强点的压力比</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch15-3">笔记 §15.3 临界压力系数 →</a>
+</div>
+<div class="q">
+  <p>For a given airfoil, the critical Mach number is \(0.8\). Calculate the value of \(p/p_\infty\) at the minimum pressure point when \(M_\infty = 0.8\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>按临界 Mach 数的定义，当 \(M_\infty = M_{cr} = 0.8\) 时，翼型表面的最低压强点 (设为点 \(A\)) 恰好首次达到当地声速，即 \(M_A = 1\)。</p>
+<p>在激波尚未出现的临界状态，翼面绕流仍为等熵流动，总压守恒 (\(p_{0,A} = p_{0,\infty}\))。由 Anderson Eq. (11.56) (取 \(\gamma = 1.4\))：</p>
+\[\frac{p}{p_\infty} = \frac{p/p_0}{p_\infty/p_0} = \left(\frac{1 + \dfrac{\gamma - 1}{2}M_\infty^2}{1 + \dfrac{\gamma - 1}{2}M_A^2}\right)^{\gamma/(\gamma - 1)} = \left(\frac{1 + 0.2 M_\infty^2}{1 + 0.2(1)^2}\right)^{3.5}\]
+<p>代入 \(M_\infty = 0.8\)：</p>
+\[\frac{p}{p_\infty} = \left(\frac{1 + 0.2 \times 0.8^2}{1.2}\right)^{3.5} = \left(\frac{1.128}{1.2}\right)^{3.5} = (0.94)^{3.5} = 0.8053\]
+<p><b>Appendix A 查表核对</b>：查 Appendix A (PDF p. 1115)，在 \(M = 0.80\) 行读得 \(p_0/p_\infty = 1.524\)，在 \(M = 1.00\) 行读得 \(p_0/p = 1.893\)，故 \(p/p_\infty = 1.524/1.893 = 0.8051\)，与解析解完全吻合。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>顺便可得此时的临界压力系数 \(C_{p,cr} = \dfrac{2}{\gamma M_{cr}^2}\left(\dfrac{p}{p_\infty} - 1\right) = \dfrac{2}{1.4 \times 0.8^2}(0.8053 - 1) = -0.4346\)，仅需非常平缓的减压吸力峰就能使超声速区出现。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-11-6" data-level="core">
+<h3><span class="tno">Prob. 11.6</span>用等熵表与解析式求高亚声速翼型表面压力系数</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch15-3">笔记 §15.3 临界压力系数 →</a>
+</div>
+<div class="q">
+  <p>Consider an airfoil in a Mach \(0.5\) freestream. At a given point on the airfoil, the local Mach number is \(0.86\). Using the compressible flow tables at the back of this book, calculate the pressure coefficient at that point. Check your answer using the appropriate analytical equation from this chapter. [<em>Note</em>: This problem is analogous to an incompressible problem where the freestream velocity and the velocity at a point are given, and the pressure coefficient is calculated from Equation (3.38). In an incompressible flow, the pressure coefficient at any point in the flow is a unique function of the local velocity at that point and the freestream velocity. In the present problem, we see that Mach number is the relevant property for a compressible flow—not velocity. The pressure coefficient for an inviscid compressible flow is a unique function of the local Mach number and the freestream Mach number.]</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>已知 \(M_\infty = 0.5\)，当地 Mach 数 \(M_A = 0.86\)，\(\gamma = 1.4\)。</p>
+<p><b>方法一：查书末 Appendix A 等熵流动表 (PDF p. 1114–1115)</b></p>
+<ul>
+  <li>PDF p. 1114 (\(M_\infty = 0.50\))：\(\dfrac{p_0}{p_\infty} = 1.186\)；</li>
+  <li>PDF p. 1115 (\(M_A = 0.86\))：\(\dfrac{p_0}{p_A} = 1.621\)。</li>
+</ul>
+<p>等熵流动中 \(p_0\) 为常数，因此静压比为</p>
+\[\frac{p_A}{p_\infty} = \frac{p_0/p_\infty}{p_0/p_A} = \frac{1.186}{1.621} = 0.73165\]
+<p>代入可压缩压力系数公式 (Anderson Eq. 11.57)：</p>
+\[C_{p,A} = \frac{2}{\gamma M_\infty^2}\left(\frac{p_A}{p_\infty} - 1\right) = \frac{2}{1.4 \times 0.5^2}(0.73165 - 1) = \frac{-0.26835}{0.175} = -1.533\]
+<p><b>方法二：用解析公式 Anderson Eq. (11.58) 校核</b></p>
+\[C_{p,A} = \frac{2}{\gamma M_\infty^2}\left[\left(\frac{1 + \frac{\gamma - 1}{2}M_\infty^2}{1 + \frac{\gamma - 1}{2}M_A^2}\right)^{\gamma/(\gamma - 1)} - 1\right] = \frac{2}{1.4 \times 0.5^2}\left[\left(\frac{1 + 0.2 \times 0.5^2}{1 + 0.2 \times 0.86^2}\right)^{3.5} - 1\right]\]
+\[= \frac{1}{0.175}\left[\left(\frac{1.0500}{1.14792}\right)^{3.5} - 1\right] = \frac{0.73193 - 1}{0.175} = -1.532\]
+<p>查表值 \(-1.533\) 与解析值 \(-1.532\) 相差仅 \(0.1\%\) (来自表格四位有效数字舍入)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>正如原题附注所强调：在无黏不可压缩流中 \(C_p = 1 - (V/V_\infty)^2\) 仅取决于速度比；而在无黏等熵可压缩流中，\(C_p\) 完全由两个 Mach 数 \((M_\infty, M_A)\) 唯一决定。</li>
+  <li>从 Eq. (11.58) 对小扰动速度取 \(M_\infty \to 0\) 极限，可以严格退化回不可压缩的 Bernoulli 压力系数公式 \(C_p = 1 - (V_A/V_\infty)^2\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-11-7" data-level="core">
+<h3><span class="tno">Prob. 11.7</span>验证 Fig. 11.5 中翼型的临界 Mach 数 M<sub>cr</sub> = 0.61</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch15-2">笔记 §15.2 临界 Mach 数 →</a>
+</div>
+<div class="q">
+  <p>Figure 11.5 shows four cases for the flow over the same airfoil wherein \(M_\infty\) is progressively increased from \(0.3\) to \(M_{cr} = 0.61\). Have you wondered where the numbers on Figure 11.5 came from? Here is your chance to find out. Point \(A\) on the airfoil is the point of minimum pressure (hence maximum \(M\)) on the airfoil. Assume that the minimum pressure (maximum Mach number) continues to occur at this same point as \(M_\infty\) is increased. In part (a) of Figure 11.5, for \(M_\infty = 0.3\), the local Mach number at point \(A\) was arbitrarily chosen as \(M_A = 0.435\), this arbitrariness is legitimate because we have not specified the airfoil shape, but rather are stating that, whatever the shape is, a maximum Mach number of \(0.435\) occurs at point \(A\) on the airfoil surface. However, once the numbers are given for part (a), then the numbers for parts (b), (c), and (d) are not arbitrary. Rather, \(M_A\) is a unique function of \(M_\infty\) for the remaining pictures. With all this as background information, starting with the data shown in Figure 11.5a, calculate \(M_A\) when \(M_\infty = 0.61\). Obviously, from Figure 11.5d, your result should turn out to be \(M_A = 1.0\) because \(M_\infty = 0.61\) is said to be the critical Mach number. Said in another way, you are being asked to prove that the critical Mach number for this airfoil is \(0.61\). <em>Hint</em>: For simplicity, assume that the Prandtl-Glauert rule holds for the conditions of this problem.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<figure class="fig"><img src="exercises/fig-11-5-mcr.png" alt="Anderson Fig. 11.5 临界 Mach 数随来流 Mach 数增加的演化示意图"><figcaption>Anderson Fig. 11.5 (PDF p. 792)：随着来流 Mach 数从 \(0.3\) 增至 \(0.61\)，最低压强点 \(A\) 的当地 Mach 数逐步上升到 \(M_A = 1.0\)。</figcaption></figure>
+<p><b>第一步：由 Fig. 11.5a (\(M_\infty = 0.3, M_A = 0.435\)) 求当地压力系数 \(C_{p,A}\)</b></p>
+<p>由等熵可压缩压力系数公式 (Anderson Eq. 11.58，\(\gamma = 1.4\))：</p>
+\[C_{p,A} = \frac{2}{1.4(0.3)^2}\left[\left(\frac{1 + 0.2(0.3)^2}{1 + 0.2(0.435)^2}\right)^{3.5} - 1\right] = \frac{1}{0.063}\left[\left(\frac{1.01800}{1.03785}\right)^{3.5} - 1\right] = -1.0371\]
+<p><b>第二步：利用 Prandtl–Glauert 法则反推不可压缩基准压力系数 \(C_{p,0}\)</b></p>
+\[C_{p,0} = C_{p,A}\sqrt{1 - M_\infty^2} = -1.0371 \times \sqrt{1 - 0.3^2} = -1.0371 \times 0.95394 = -0.9894\]
+<p><b>第三步：外推到 \(M_\infty = 0.61\) 并反解当地 Mach 数 \(M_A\)</b></p>
+<p>当 \(M_\infty = 0.61\) 时，由 Prandtl–Glauert 修正得点 \(A\) 的压力系数：</p>
+\[C_{p,A}\big|_{M_\infty=0.61} = \frac{C_{p,0}}{\sqrt{1 - 0.61^2}} = \frac{-0.9894}{0.79240} = -1.2486\]
+<p>将其代回 Eq. (11.58) 先求静压比 \(p_A / p_\infty\)：</p>
+\[\frac{p_A}{p_\infty} = 1 + \frac{\gamma}{2}M_\infty^2 C_{p,A} = 1 + 0.7(0.61)^2(-1.2486) = 1 - 0.3252 = 0.6748\]
+<p>再由等熵压力比反解 \(M_A\)：</p>
+\[1 + 0.2 M_A^2 = \frac{1 + 0.2 M_\infty^2}{(p_A/p_\infty)^{1/3.5}} = \frac{1 + 0.2(0.61)^2}{(0.6748)^{0.28571}} = \frac{1.07442}{0.89378} = 1.2021\]
+\[M_A = \sqrt{5(1.2021 - 1)} = 1.005 \approx 1.00\]
+<p>结果精确趋近于 \(1.00\)，从而证明图中的 \(M_{cr} = 0.61\)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li><b>图注编号与 Fig. 11.5b 检验</b>：原题文字中写 "from Figure 11.5d, your result should turn out to be \(M_A = 1.0\)"，对照 Fig. 11.5 实际插图可知 \(M_\infty = M_{cr} = 0.61\) 对应的是 <b>(c)</b> 图，(d) 图则是 \(M_\infty = 0.65 > M_{cr}\)。</li>
+  <li>用同一个 \(C_{p,0} = -0.9894\) 检验 Fig. 11.5b (\(M_\infty = 0.5\))：可得 \(C_{p,A} = -1.1425\)，反解得 \(M_A = 0.7717 \approx 0.772\)，与图中标注 \(M_A = 0.772\) 分毫不差；精确解方程 \(M_A(M_{cr}) = 1\) 给出 \(M_{cr} = 0.6088\)，四舍五入即为 \(0.61\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-11-8" data-level="practice">
+<h3><span class="tno">Prob. 11.8</span>圆球与圆柱临界 Mach 数差异的物理解释</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch15-5">笔记 §15.5 厚度对临界 Mach 数的影响 →</a>
+</div>
+<div class="q">
+  <p>Consider the flow over a circular cylinder; the incompressible flow over such a cylinder is discussed in Section 3.13. Consider also the flow over a sphere; the incompressible flow over a sphere is described in Section 6.4. The subsonic compressible flow over both the cylinder and the sphere is qualitatively similar but quantitatively different from their incompressible counterparts. Indeed, because of the "bluntness" of these bodies, their critical Mach numbers are relatively low. In particular: For a cylinder: \(M_{cr} = 0.404\); For a sphere: \(M_{cr} = 0.57\). Explain on a physical basis why the sphere has a higher \(M_{cr}\) than the cylinder.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>球体的临界 Mach 数 (\(M_{cr} = 0.57\)) 明显高于同半径圆柱 (\(M_{cr} = 0.404\))，根本物理原因在于<b>三维绕流的"空间卸荷效应" (three-dimensional relief effect)</b>：</p>
+<ol>
+  <li><b>绕流通道维度不同</b>：无限长圆柱是二维平面流动，迎面而来的流体微团只能在上下两个平面方向绕流，流管在肩部受到强烈挤压收缩；而球体是三维轴对称体，来流不仅能向上下绕过，还能向左、右以及整个 \(360^\circ\) 周向自由让路散开。</li>
+  <li><b>肩部加速幅度和吸力峰强度不同</b>：在不可压缩无黏势流中，圆柱赤道肩部最大流速为 \(V_{\max} = 2V_\infty\)，对应最低压力系数
+  \[C_{p,\min,0,\text{cyl}} = 1 - 2^2 = -3.0\]
+  而球体赤道上的最大流速仅为 \(V_{\max} = \frac{3}{2}V_\infty = 1.5V_\infty\)，对应最低压力系数只有
+  \[C_{p,\min,0,\text{sphere}} = 1 - 1.5^2 = -1.25\]
+  (绝对值不到圆柱的一半)。</li>
+  <li><b>对临界 Mach 数的影响</b>：因为球体表面流速加速更温和、吸力峰负值绝对值更小，需要把来流 Mach 数 \(M_\infty\) 提升到更高值时，球体肩部的当地速度才会率先达到声速 \(M = 1\)。因此 \(M_{cr,\text{sphere}} > M_{cr,\text{cyl}}\)。</li>
+</ol>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>"三维卸荷效应"在航空航天工程中十分常见：细长体/轴对称弹体与机头整流罩的临界 Mach 数高于相同相对厚度的二维翼型；机翼翼根或翼尖处因存在展向流动卸荷，其当地波阻也往往异于二维无限翼展截面。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-11-9" data-level="practice">
+<h3><span class="tno">Prob. 11.9</span>用 Prandtl–Glauert 法则估算圆柱的临界 Mach 数</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch15-4">笔记 §15.4 求特定翼型的临界 Mach 数 →</a>
+</div>
+<div class="q">
+  <p>In Problem 11.8, the critical Mach number for a circular cylinder is given as \(M_{cr} = 0.404\). This value is based on experimental measurements, and therefore is considered reasonably accurate. Calculate \(M_{cr}\) for a circular cylinder using the incompressible result for \(C_p\) and the Prandtl-Glauert compressibility correction, and compare your result with the experimental value. <em>Note</em>: The Prandtl-Glauert rule is based on linear theory assuming small perturbations, and therefore we would not expect that it would be valid for the case of flow over a circular cylinder. Nevertheless, when you use it to make this calculation of \(M_{cr}\), you will find your calculated result to be within \(3.5\text{ percent}\) of the experimental value. Interesting.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>第一步：确定圆柱的不可压缩最小压力系数 \(C_{p,\min,0}\)</b></p>
+<p>由无升力圆柱不可压缩势流表面压力分布 \(C_{p,0}(\theta) = 1 - 4\sin^2\theta\) (笔记 §4.5)，在圆柱上下肩部 (\(\theta = \pi/2, 3\pi/2\)) 取得最低压力系数：</p>
+\[C_{p,\min,0} = 1 - 4(1) = -3.0\]
+<p><b>第二步：联立 Prandtl–Glauert 法则与临界压力系数 Eq. (11.60) 迭代求解</b></p>
+<p>令 Prandtl–Glauert 预测值等于临界压力系数 (\(\gamma = 1.4\))：</p>
+\[\frac{-3.0}{\sqrt{1 - M_{cr}^2}} = \frac{2}{1.4 M_{cr}^2}\left[\left(\frac{1 + 0.2 M_{cr}^2}{1.2}\right)^{3.5} - 1\right]\]
+<p>试算迭代过程如下：</p>
+<div class="table-wrap"><table class="tbl cols-3">
+<tr><th>试算 \(M_{cr}\)</th><th>\(C_{p,\text{PG}} = \dfrac{-3.0}{\sqrt{1-M_{cr}^2}}\)</th><th>\(C_{p,cr}\) (Eq. 11.60)</th></tr>
+<tr><td>\(0.400\)</td><td>\(-3.2733\)</td><td>\(-3.6619\)</td></tr>
+<tr><td>\(0.415\)</td><td>\(-3.2974\)</td><td>\(-3.3612\)</td></tr>
+<tr><td>\(0.4181\)</td><td>\(-3.3026\)</td><td>\(-3.3026\)</td></tr>
+<tr><td>\(0.420\)</td><td>\(-3.3058\)</td><td>\(-3.2673\)</td></tr>
+</table></div>
+<p>解得 \(M_{cr} = 0.4181 \approx 0.418\)，此时 \(C_{p,cr} = -3.303\)。</p>
+<p><b>第三步：与实验值 \(0.404\) 比较</b></p>
+\[\text{相对误差} = \frac{0.4181 - 0.404}{0.404} \times 100\% = +3.49\% \approx +3.5\%\]
+<p>正如原题所述，虽然钝体圆柱完全不满足小扰动假设，但因在较低 Mach 数 (\(M \approx 0.4\)) 附近压缩性放大因子 \(1/\beta \approx 1.10\) 本身不大、而主导计算的是曲线 \(C_{p,cr}(M_{cr})\) 自身在低 Mach 数区的陡峭变化，所以结果仍惊人地落在实验值的 \(3.5\%\) 以内。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>这一"意外高精度"恰好解释了为什么 \(C_{p,cr}(M_{cr})\) 曲线斜率越陡，\(M_{cr}\) 对 \(C_p\) 修正模型的误差越不敏感；然而在实际 Reynolds 数下，圆柱后半部存在黏性边界层分离，改变势流表面压力分布后才会略微偏移实际声速点位置。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-11-10" data-level="core">
+<h3><span class="tno">Prob. 11.10</span>给定低速最小压力系数求临界 Mach 数 (含教材印刷勘误)</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch15-4">笔记 §15.4 求特定翼型的临界 Mach 数 →</a>
+</div>
+<div class="q">
+  <p>Consider an airfoil flying at zero angle of attack. At low speeds (\(M_\infty < 0.2\)), the minimum pressure coefficient at a particular location on the airfoil is \(\sim 0.8\). Please find the airfoil's critical Mach number.</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p class="erratum"><b>教材印刷勘误 (PDF p. 845)</b>：Anderson 第 7 版原书 PDF 第 845 页此处印作 <code>~0.8</code> (波浪号代替了负号)，物理上必然应为 <b>\(C_{p,\min,0} = -0.8\)</b>。理由：(1) 翼型上表面最大流速处的最小压力系数 (\(p_{\min} < p_\infty\)) 为吸力峰，必为负值；(2) 若取正值 \(C_{p,0} = +0.8\)，则该处为减速增压区 (\(M < M_\infty\))，在任何亚声速来流下都永远不可能达到 \(M = 1\)，不存在亚声速临界 Mach 数。下文按 \(C_{p,0} = -0.8\) 求解。</p>
+<p>已知低速不可压缩峰值吸力压力系数 \(C_{p,0} = -0.8\) (\(M_\infty < 0.2\) 时压缩效应极小，可视作不可压缩值)。应用 Prandtl–Glauert 法则与等熵临界压力系数公式 (Anderson Eqs. 11.51 &amp; 11.60，\(\gamma = 1.4\))：</p>
+\[\frac{-0.8}{\sqrt{1 - M_{cr}^2}} = \frac{2}{1.4 M_{cr}^2}\left[\left(\frac{1 + 0.2 M_{cr}^2}{1.2}\right)^{3.5} - 1\right]\]
+<p>迭代试算如下：</p>
+<div class="table-wrap"><table class="tbl cols-3">
+<tr><th>试算 \(M_{cr}\)</th><th>\(C_{p,\text{PG}} = \dfrac{-0.8}{\sqrt{1-M_{cr}^2}}\)</th><th>\(C_{p,cr}\) (Eq. 11.60)</th></tr>
+<tr><td>\(0.60\)</td><td>\(-1.0000\)</td><td>\(-1.2944\)</td></tr>
+<tr><td>\(0.64\)</td><td>\(-1.0412\)</td><td>\(-1.0597\)</td></tr>
+<tr><td>\(0.6430\)</td><td>\(-1.0446\)</td><td>\(-1.0446\)</td></tr>
+<tr><td>\(0.65\)</td><td>\(-1.0527\)</td><td>\(-1.0102\)</td></tr>
+</table></div>
+<p>交点解得该翼型的临界 Mach 数为</p>
+\[M_{cr} = 0.6430 \approx 0.643\]
+<p>对应的临界压力系数为 \(C_{p,cr} = -1.045\)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li><b>物理检验</b>：与 Prob. 11.4 (\(C_{p,0} = -0.41 \Rightarrow M_{cr} = 0.744\)) 及 Prob. 11.9 (\(C_{p,0} = -3.0 \Rightarrow M_{cr} = 0.418\)) 横向对比，\(|C_{p,0}| = 0.8\) 介于两者之间，算出的 \(M_{cr} = 0.643\) 也正好介于 \(0.418\) 与 \(0.744\) 之间，符合"吸力峰越深 (或翼型越厚)，\(M_{cr}\) 越低"的规律 (笔记 §15.5)。</li>
+  <li>若改用 Kármán–Tsien 法则估算 \(C_{p,0} = -0.8\) 的翼型，预测的 \(M_{cr}\) 会更低一些 (约 \(0.625\))，更接近真实试验。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-11-11" data-level="practice">
+<h3><span class="tno">Prob. 11.11</span>考虑压缩性修正估算平飞飞机的重量</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch15-1">笔记 §15.1 Prandtl–Glauert 压缩性修正 →</a>
+</div>
+<div class="q">
+  <p>An aircraft is in steady level flight at \(M_\infty = 0.55\) with \(T_\infty = 273\text{ K}\) and \(p_\infty = 10{,}000\text{ N/m}^2\). Performance data for the aircraft's airfoil measured under incompressible conditions indicate that the lift coefficient is \(0.2\) at the angle of attack associated with level flight. Estimate the aircraft's weight if the aerodynamic reference area is \(15\text{ m}^2\).</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p><b>第一步：计算来流动压 \(q_\infty\)</b></p>
+<p>利用 Prob. 1.29 导出的可压缩动压公式 (\(\gamma = 1.4\)，\(p_\infty = 10{,}000\text{ N/m}^2\)，\(M_\infty = 0.55\))：</p>
+\[q_\infty = \frac{1}{2}\gamma p_\infty M_\infty^2 = \frac{1}{2}(1.4)(10{,}000)(0.55)^2 = 2117.5\text{ N/m}^2\]
+<p>(也可以先算 \(\rho_\infty = p_\infty / (R T_\infty) = 10{,}000/(287 \times 273) = 0.12763\text{ kg/m}^3\)，\(a_\infty = \sqrt{1.4 \times 287 \times 273} = 331.2\text{ m/s}\)，\(V_\infty = 0.55 \times 331.2 = 182.16\text{ m/s}\)，再算 \(\frac{1}{2}\rho_\infty V_\infty^2 = 2117.5\text{ N/m}^2\)，结果完全相同。)</p>
+<p><b>第二步：应用 Prandtl–Glauert 修正求可压缩升力系数</b></p>
+<p>已知不可压缩状态下升力系数 \(c_{l,0} = 0.2\)，在 \(M_\infty = 0.55\) 时：</p>
+\[C_L \approx \frac{c_{l,0}}{\sqrt{1 - M_\infty^2}} = \frac{0.2}{\sqrt{1 - 0.55^2}} = \frac{0.2}{0.83516} = 0.2395\]
+<p><b>第三步：由定常平飞升重平衡估算飞机重量 \(W\)</b></p>
+\[W = L = q_\infty S C_L = 2117.5 \times 15 \times 0.23947 = 7606\text{ N}\quad (\text{若代入四位舍入值 } 0.2395\text{，得 } 7607\text{ N})\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+  <li>\(T_\infty = 273\text{ K}\) 在本题直接用 \(q_\infty = \frac{1}{2}\gamma p_\infty M_\infty^2\) 时并不直接进入最终表达式，但它给出了大气密度和真空速 \(V_\infty = 182.2\text{ m/s}\)。</li>
+  <li>若忽略可压缩修正直接用 \(C_L = 0.2\) 计算，会得到 \(W \approx 6353\text{ N}\)，低估升力约 \(16.5\%\)。同时需注意，此处假设机翼大展弦比、不计三维展弦比折减而近似以剖面 \(c_l\) 作为全机 \(C_L\)。</li>
+</ul></div>
+</details>
+</article>
+</section>

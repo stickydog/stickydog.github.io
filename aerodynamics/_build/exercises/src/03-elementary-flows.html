@@ -1,0 +1,286 @@
+<section class="set" id="p1-3" data-short="Ch. 4 基本势流叠加">
+<h2 class="set-title"><span class="set-num">第一部分 · Ch. 4</span>基本势流叠加与绕圆柱流动<span class="set-src">Anderson Ch. 3 · 9 题</span></h2>
+<p class="lead">围绕 Anderson 第 3 章后半部分 (对应课程笔记第 4 章及 §5.4) 展开：基本势流的线性叠加构造半无限体、Rankine 卵形体、偶极子、无升力与有升力圆柱绕流，以及 Kutta–Joukowski 升力公式。凡涉及英制单位的题目 (Prob. 3.12、3.16、3.17、3.22) 均按原英制单位求解并同步给出 SI 单位换算结果。</p>
+
+<article class="task" id="prob-3-12" data-level="core">
+<h3><span class="tno">Prob. 3.12</span>均匀流加点源构成的半无限体轮廓与压力分布</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch4-2">笔记 §4.2 均匀流 + 源 →</a>
+</div>
+<div class="q">
+<p>Consider the flow over a semi-infinite body as discussed in Section 3.11. If \(V_\infty\) is the velocity of the uniform stream, and the stagnation point is 1 ft upstream of the source:</p>
+<ol class="parts" type="a">
+<li>Draw the resulting semi-infinite body to scale on graph paper.</li>
+<li>Plot the pressure coefficient distribution over the body; that is, plot \(C_p\) versus distance along the centerline of the body.</li>
+</ol>
+</div>
+<details class="sol"><summary>解答</summary>
+<figure class="fig"><img src="exercises/fig-3-22-halfbody.png" alt="均匀流与点源叠加形成半无限体绕流流线示意图"><figcaption>Anderson 图 3.22：均匀流与点源叠加形成的半无限体 (驻点 \(B\) 位于源 \(D\) 上游 \(b = \Lambda/(2\pi V_\infty)\) 处)</figcaption></figure>
+<p>以点源 \(D\) 为极坐标原点，来流 \(V_\infty\) 沿 \(+x\) 方向。已知驻点 \(B\) 位于点源上游距离 \(b = 1\text{ ft} = 0.3048\text{ m}\) 处，由驻点坐标条件 \(b = \dfrac{\Lambda}{2\pi V_\infty} = 1\text{ ft}\) (即 \(\dfrac{\Lambda}{2\pi} = bV_\infty\))，叠加后的流函数 (Eq. 3.74) 写为：</p>
+\[\psi = V_\infty r\sin\theta + \frac{\Lambda}{2\pi}\theta = V_\infty(r\sin\theta + b\theta)\]
+<p><b>a) 半无限体轮廓方程与关键尺度：</b></p>
+<p>过驻点 \(B(r=b, \theta=\pi)\) 的分界流线满足 \(\psi = \dfrac{\Lambda}{2} = \pi b V_\infty\)，从而物体轮廓极坐标方程为：</p>
+\[r(\theta) = \frac{b(\pi - \theta)}{\sin\theta} \quad (0 < \theta < \pi\text{，下表面关于 }x\text{ 轴对称})\]
+<p>化为直角坐标参数方程 (取 \(b = 1\text{ ft} = 0.3048\text{ m}\))：</p>
+\[y(\theta) = r\sin\theta = b(\pi - \theta), \qquad x(\theta) = r\cos\theta = b(\pi - \theta)\cot\theta\]
+<ul>
+<li><b>驻点头部 (\(\theta = \pi\))：</b>\(x = -1\text{ ft}\ (-0.3048\text{ m})\)，\(y = 0\)。</li>
+<li><b>点源正上方 (\(\theta = \pi/2\))：</b>\(x = 0\)，\(y = \frac{\pi}{2}b = 1.571\text{ ft}\ (0.4788\text{ m})\)。</li>
+<li><b>远下游渐近线 (\(\theta \to 0^+\))：</b>\(x \to +\infty\)，半厚度 \(y \to \pi b = 3.142\text{ ft}\ (0.9576\text{ m})\)，体宽渐近于 \(2\pi b = 6.283\text{ ft}\ (1.915\text{ m})\)。</li>
+</ul>
+<p><b>b) 物面压力系数 \(C_p\) 分布公式与定量特征：</b></p>
+<p>由 Eq. (3.76)–(3.77)，结合 \(\frac{\Lambda}{2\pi V_\infty} = b\)，物面速度分量为：</p>
+\[V_r = V_\infty\left(\cos\theta + \frac{b}{r}\right), \qquad V_\theta = -V_\infty\sin\theta\]
+<p>合成速度平方与压力系数 \(C_p = 1 - (V/V_\infty)^2\) 为：</p>
+\[\left(\frac{V}{V_\infty}\right)^2 = 1 + 2\frac{b}{r}\cos\theta + \left(\frac{b}{r}\right)^2 \implies C_p(\theta) = -2\frac{b}{r}\cos\theta - \left(\frac{b}{r}\right)^2, \quad \text{其中 }\frac{b}{r} = \frac{\sin\theta}{\pi - \theta}\]
+<p>下表给出沿中心线坐标 \(x\) 绘制半无限体轮廓 (a) 与压力系数分布 (b) 所需的精确控制点 (按 \(b = 1\text{ ft} = 0.3048\text{ m}\) 计)：</p>
+<div class="table-wrap"><table class="tbl cols-6">
+<tr><th>\(\theta\ (^\circ)\)</th><th>\(x\ (\text{ft})\)</th><th>\(x\ (\text{m})\)</th><th>\(y\ (\text{ft})\)</th><th>\(y\ (\text{m})\)</th><th>\(C_p\)</th></tr>
+<tr><td>\(180^\circ\) (驻点)</td><td>\(-1.000\)</td><td>\(-0.305\)</td><td>\(0.000\)</td><td>\(0.000\)</td><td>\(+1.000\)</td></tr>
+<tr><td>\(150^\circ\)</td><td>\(-0.907\)</td><td>\(-0.276\)</td><td>\(0.524\)</td><td>\(0.160\)</td><td>\(+0.742\)</td></tr>
+<tr><td>\(135^\circ\)</td><td>\(-0.785\)</td><td>\(-0.239\)</td><td>\(0.785\)</td><td>\(0.239\)</td><td>\(+0.463\)</td></tr>
+<tr><td>\(120^\circ\)</td><td>\(-0.605\)</td><td>\(-0.184\)</td><td>\(1.047\)</td><td>\(0.319\)</td><td>\(+0.143\)</td></tr>
+<tr><td>\(90^\circ\) (源上方)</td><td>\(0.000\)</td><td>\(0.000\)</td><td>\(1.571\)</td><td>\(0.479\)</td><td>\(-0.405\)</td></tr>
+<tr><td>\(63.0^\circ\) (吸力峰)</td><td>\(+1.043\)</td><td>\(+0.318\)</td><td>\(2.043\)</td><td>\(0.623\)</td><td>\(-0.587\)</td></tr>
+<tr><td>\(45^\circ\)</td><td>\(+2.356\)</td><td>\(+0.718\)</td><td>\(2.356\)</td><td>\(0.718\)</td><td>\(-0.515\)</td></tr>
+<tr><td>\(30^\circ\)</td><td>\(+4.535\)</td><td>\(+1.382\)</td><td>\(2.618\)</td><td>\(0.798\)</td><td>\(-0.367\)</td></tr>
+<tr><td>\(15^\circ\)</td><td>\(+10.748\)</td><td>\(+3.276\)</td><td>\(2.880\)</td><td>\(0.878\)</td><td>\(-0.182\)</td></tr>
+</table></div>
+<p>绘图特征：\(C_p\) 从头部驻点 \(x = -1\text{ ft}\) 处的 \(+1.0\) 迅速下降，在约 \(x = -0.44\text{ ft}\ (-0.134\text{ m})\) 附近穿过 \(C_p = 0\)，在源下游肩部 \(\theta \approx 63.0^\circ\) (\(x = 1.043\text{ ft} = 0.318\text{ m}\)) 处达到最低压力 (最大局部速度) \(C_{p,\min} = -0.587\)，随后沿无限延伸的平缓物面单调恢复并渐近趋于 \(C_p \to 0\)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>注意吸力峰值并不出现在 \(x = 0\) (点源正上方)，而是略偏下游的 \(x \approx 1.04b\) 处——此时流线曲率与源的排挤加速共同使速度达到极大值 \(V_{\max} \approx 1.260\,V_\infty\)。</li>
+<li>半无限体后端向 \(x \to +\infty\) 开口，远场近似等效于机头整流罩或皮托管前体 (忽略其后柱体干扰) 的绕流模型。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-13" data-level="practice">
+<h3><span class="tno">Prob. 3.13</span>Rankine 卵形体驻点距离公式 Eq. (3.81) 的推导</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch4-3">笔记 §4.3 均匀流 + 源 + 汇：Rankine 卵形体 →</a>
+</div>
+<div class="q"><p>Derive Equation (3.81). <em>Hint:</em> Make use of the symmetry of the flow field shown in Figure 3.23; that is, start with the knowledge that the stagnation points must lie on the axis aligned with the direction of \(V_\infty\).</p></div>
+<details class="sol"><summary>解答</summary>
+<figure class="fig"><img src="exercises/fig-3-23-rankine-oval.png" alt="均匀流与源汇对叠加形成 Rankine 卵形体几何示意图"><figcaption>Anderson 图 3.23：均匀流与源–汇对叠加构成 Rankine 卵形体 (源在 \((-b,0)\)，汇在 \((+b,0)\))</figcaption></figure>
+<p>如图 3.23 所示，在沿 \(+x\) 方向的均匀来流 \(V_\infty\) 中，在 \((-b, 0)\) 处放置强度为 \(+\Lambda\) 的点源，在 \((+b, 0)\) 处放置等强点汇 \(-\Lambda\)。由于流场关于 \(x\) 轴上下对称，驻点必落在对称轴 \(y = 0\) 上，且该轴上竖直速度分量为 \(v(x,0) = 0\)。</p>
+<p>考虑 \(x\) 轴上源–汇区间外侧的点 (\(|x| > b\))，直接叠加三项基本流沿 \(x\) 轴诱导的水平速度：</p>
+<ul>
+<li>均匀来流贡献：\(+V_\infty\)；</li>
+<li>位于 \((-b, 0)\) 的点源诱导速度：在 \(x > b\) 处指向 \(+x\)，大小为 \(\dfrac{\Lambda}{2\pi(x+b)}\)；在 \(x < -b\) 处指向 \(-x\)，写为代数形式均为 \(\dfrac{\Lambda}{2\pi(x+b)}\) (因 \(x+b < 0\))；</li>
+<li>位于 \((+b, 0)\) 的点汇诱导速度：无论在 \(x > b\) 还是 \(x < -b\)，均指向点汇本身，代数形式均为 \(-\dfrac{\Lambda}{2\pi(x-b)}\)。</li>
+</ul>
+<p>(注：在区间 \(-b < x < b\) 内，点源向右推、点汇亦向右吸，总速度 \(u(x,0) > V_\infty > 0\)，不可能出现驻点。)</p>
+<p>因此，对 \(|x| > b\) 的 \(x\) 轴上任意点，总水平速度为：</p>
+\[u(x,0) = V_\infty + \frac{\Lambda}{2\pi(x+b)} - \frac{\Lambda}{2\pi(x-b)} = V_\infty + \frac{\Lambda}{2\pi}\cdot\frac{(x-b)-(x+b)}{x^2 - b^2} = V_\infty - \frac{\Lambda b}{\pi(x^2 - b^2)}\]
+<p>令 \(u(x_s, 0) = 0\) 求驻点 \(A, B\) 的横坐标 \(x_s\)：</p>
+\[V_\infty = \frac{\Lambda b}{\pi(x_s^2 - b^2)} \implies x_s^2 - b^2 = \frac{\Lambda b}{\pi V_\infty}\]
+<p>解出两驻点到坐标原点 \(O\) 的距离，即 Anderson Eq. (3.81)：</p>
+\[OA = OB = |x_s| = \sqrt{b^2 + \frac{\Lambda b}{\pi V_\infty}}\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>从 Eq. (3.81) 可清晰看出几何极限：当源–汇间距 \(b \to 0\) 且保持偶极矩 \(\kappa = 2b\Lambda\) 为有限常数 (使 \(\Lambda b = \kappa/2\)) 时，\(OA = OB \to \sqrt{\dfrac{\kappa}{2\pi V_\infty}} = R\)，Rankine 卵形体退化为半径为 \(R\) 的圆 (即 §4.5 均匀流 + 偶极子)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-14" data-level="practice">
+<h3><span class="tno">Prob. 3.14</span>由偶极子流函数推导偶极子速度势</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch4-4">笔记 §4.4 偶极子 →</a>
+</div>
+<div class="q"><p>Derive the velocity potential for a doublet; that is, derive Equation (3.88). <em>Hint:</em> The easiest method is to start with Equation (3.87) for the stream function and extract the velocity potential.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>Anderson Eq. (3.87) 给出强度为 \(\kappa\)、方向指向 \(-x\) (迎向均匀来流) 的二维偶极子流函数：</p>
+\[\psi = -\frac{\kappa}{2\pi}\frac{\sin\theta}{r}\]
+<p><b>第一步：由流函数求极坐标速度分量 (Eq. 2.151a, b)。</b></p>
+\[V_r = \frac{1}{r}\frac{\partial\psi}{\partial\theta} = -\frac{\kappa}{2\pi}\frac{\cos\theta}{r^2}\]
+\[V_\theta = -\frac{\partial\psi}{\partial r} = -\frac{\partial}{\partial r}\left(-\frac{\kappa}{2\pi}\sin\theta\cdot r^{-1}\right) = -\frac{\kappa}{2\pi}\frac{\sin\theta}{r^2}\]
+<p><b>第二步：由速度势定义 (Eq. 2.157) 积分求 \(\phi(r,\theta)\)。</b></p>
+\[\frac{\partial\phi}{\partial r} = V_r = -\frac{\kappa}{2\pi}\frac{\cos\theta}{r^2}, \qquad \frac{1}{r}\frac{\partial\phi}{\partial\theta} = V_\theta = -\frac{\kappa}{2\pi}\frac{\sin\theta}{r^2}\]
+<p>将第一式对 \(r\) 积分：</p>
+\[\phi(r,\theta) = \frac{\kappa}{2\pi}\frac{\cos\theta}{r} + f(\theta)\]
+<p>代入第二式确定仅依赖于 \(\theta\) 的函数 \(f(\theta)\)：</p>
+\[\frac{1}{r}\frac{\partial\phi}{\partial\theta} = -\frac{\kappa}{2\pi}\frac{\sin\theta}{r^2} + \frac{1}{r}f'(\theta) = -\frac{\kappa}{2\pi}\frac{\sin\theta}{r^2} \implies f'(\theta) = 0 \implies f(\theta) = \text{const}\]
+<p>略去任意常数项，即得偶极子速度势 Eq. (3.88)：</p>
+\[\phi = \frac{\kappa}{2\pi}\frac{\cos\theta}{r}\]
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>复核：等势线 \(\phi = \text{const} = c_1\) 给出 \(r = \frac{\kappa}{2\pi c_1}\cos\theta\) (圆心在 \(x\) 轴上、与 \(y\) 轴相切于原点的圆族)，而流线 \(\psi = c_2\) 给出 \(r = -\frac{\kappa}{2\pi c_2}\sin\theta\) (圆心在 \(y\) 轴上、与 \(x\) 轴相切于原点的圆族)，两族圆在原点以外处处正交。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-15" data-level="core">
+<h3><span class="tno">Prob. 3.15</span>无升力圆柱绕流流场任意点压力系数公式</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch4-5">笔记 §4.5 均匀流 + 偶极子：绕圆柱的无升力流动 →</a>
+</div>
+<div class="q"><p>Consider the nonlifting flow over a circular cylinder. Derive an expression for the pressure coefficient at an arbitrary point \((r, \theta)\) in this flow, and show that it reduces to Equation (3.101) on the surface of the cylinder.</p></div>
+<details class="sol"><summary>解答</summary>
+<figure class="fig"><img src="exercises/fig-3-26-cylinder.png" alt="均匀流与偶极子叠加构成无升力绕圆柱流动示意图"><figcaption>Anderson 图 3.26：均匀流与偶极子叠加构成半径为 \(R\) 的无升力圆柱绕流</figcaption></figure>
+<p>无升力绕圆柱流动的流函数 (Eq. 3.92) 为：</p>
+\[\psi = V_\infty r\sin\theta\left(1 - \frac{R^2}{r^2}\right)\]
+<p><b>第一步：求流场任意点 \((r,\theta)\) (\(r \ge R\)) 的极坐标速度分量。</b></p>
+\[V_r = \frac{1}{r}\frac{\partial\psi}{\partial\theta} = V_\infty\cos\theta\left(1 - \frac{R^2}{r^2}\right)\]
+\[V_\theta = -\frac{\partial\psi}{\partial r} = -V_\infty\sin\theta\left(1 + \frac{R^2}{r^2}\right)\]
+<p><b>第二步：计算无量纲速度平方与压力系数 \(C_p(r,\theta)\)。</b></p>
+\[\left(\frac{V}{V_\infty}\right)^2 = \frac{V_r^2 + V_\theta^2}{V_\infty^2} = \cos^2\theta\left(1 - \frac{R^2}{r^2}\right)^2 + \sin^2\theta\left(1 + \frac{R^2}{r^2}\right)^2\]
+<p>展开并利用 \(\cos^2\theta + \sin^2\theta = 1\) 与 \(\cos^2\theta - \sin^2\theta = \cos 2\theta\)：</p>
+\[\left(\frac{V}{V_\infty}\right)^2 = (\cos^2\theta + \sin^2\theta)\left(1 + \frac{R^4}{r^4}\right) - 2\frac{R^2}{r^2}(\cos^2\theta - \sin^2\theta) = 1 - 2\frac{R^2}{r^2}\cos 2\theta + \frac{R^4}{r^4}\]
+<p>代入压力系数定义 \(C_p = 1 - (V/V_\infty)^2\)，得流场任意点 \((r,\theta)\) 的压力系数：</p>
+\[C_p(r,\theta) = 2\frac{R^2}{r^2}\cos 2\theta - \frac{R^4}{r^4} = \frac{R^2}{r^2}\left(2\cos 2\theta - \frac{R^2}{r^2}\right)\]
+<p><b>第三步：验证在圆柱表面 \(r = R\) 处退化为 Eq. (3.101)。</b></p>
+<p>令 \(r = R\)，上式化为：</p>
+\[C_p(R,\theta) = 2\cos 2\theta - 1 = 2(1 - 2\sin^2\theta) - 1 = 1 - 4\sin^2\theta\]
+<p>这正是 Anderson Eq. (3.101)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>从全场公式可以看出压差随距离衰减的规律：在远离圆柱处 (\(r \gg R\))，\(C_p \sim 2\cos 2\theta\,(R/r)^2\)，按偶极子势场特有的 \(1/r^2\) 速率衰减为零。</li>
+<li>在迎风驻点轴线 \(\theta = \pi\) 上，\(\cos 2\pi = 1\)，故 \(C_p(r,\pi) = 2(R/r)^2 - (R/r)^4 > 0\)，压力从远上游 \(C_p = 0\) 单调升高至前驻点 \(r = R\) 处的 \(+1\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-16" data-level="core">
+<h3><span class="tno">Prob. 3.16</span>无升力圆柱绕流中来流速度加倍对流线形状的影响</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch4-5">笔记 §4.5 均匀流 + 偶极子：绕圆柱的无升力流动 →</a>
+</div>
+<div class="q"><p>Consider the nonlifting flow over a circular cylinder of a given radius, where \(V_\infty = 20\text{ ft/s}\). If \(V_\infty\) is doubled, that is, \(V_\infty = 40\text{ ft/s}\), does the shape of the streamlines change? Explain.</p></div>
+<details class="sol"><summary>解答</summary>
+<p><strong>结论：流线形状不改变 (No)。</strong></p>
+<p><b>理由与定量说明：</b></p>
+<p>对于半径为 \(R\) 的无升力圆柱无黏不可压缩绕流，流函数为：</p>
+\[\psi(r,\theta) = V_\infty r\sin\theta\left(1 - \frac{R^2}{r^2}\right)\]
+<p>任意一条流线由 \(\psi = C = \text{const}\) 确定，即：</p>
+\[r\sin\theta\left(1 - \frac{R^2}{r^2}\right) = \frac{C}{V_\infty} \equiv C'\]
+<p>从流线微分的斜率方程来看更为直接：</p>
+\[\frac{dr}{r\,d\theta} = \frac{V_r}{V_\theta} = \frac{V_\infty(1 - R^2/r^2)\cos\theta}{-V_\infty(1 + R^2/r^2)\sin\theta} = -\frac{(1 - R^2/r^2)\cos\theta}{(1 + R^2/r^2)\sin\theta}\]
+<p>方程右端中 \(V_\infty\) 完全消去，流场各点速度方向完全由几何坐标 \((r/R, \theta)\) 决定，与来流速度大小 \(V_\infty\) 无关。</p>
+<p>当来流速度从 \(V_\infty = 20\text{ ft/s}\) (\(6.096\text{ m/s}\)) 加倍至 \(V_\infty = 40\text{ ft/s}\) (\(12.19\text{ m/s}\)) 时：流体微元沿完全相同的几何流线轨迹运动，驻点仍固定在 \((R, 0)\) 与 \((R, \pi)\)，压力系数 \(C_p\) 分布不变；唯一变化的是流场各点速度大小加倍，且任意两条固定几何流线之间的体积流量 \(\Delta\psi = \psi_2 - \psi_1\) 也随之加倍 (换言之，固定常数值 \(\psi = C\) 的流线位置会随 \(V_\infty\) 变化，但整个流场的流线几何图样完全相同)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>本题与课程资料中 <em>Aerodynamics Tutorial 2</em> 直接对应：在无黏、无环量的势流中不存在特征速度尺度，流线几何具有速度标度不变性；而在真实黏性绕流中，速度加倍会使 Reynolds 数加倍，当跨过临界 Reynolds 数 (\(Re \approx 2\times 10^5–4\times 10^5\)) 发生层流向湍流转捩时，分离点后移会导致尾流与流线形状显著改变。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-17" data-level="core">
+<h3><span class="tno">Prob. 3.17</span>有升力圆柱绕流中环量不变时来流速度加倍对流线的影响</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch4-7">笔记 §4.7 有升力的绕圆柱流动 →</a>
+</div>
+<div class="q"><p>Consider the lifting flow over a circular cylinder of a given radius and with a given circulation. If \(V_\infty\) is doubled, keeping the circulation the same, does the shape of the streamlines change? Explain.</p></div>
+<details class="sol"><summary>解答</summary>
+<p><strong>结论：流线形状会改变 (Yes)。</strong></p>
+<p><b>理由与定量分析：</b></p>
+<p>半径为 \(R\)、环量为 \(\Gamma\) 的有升力圆柱绕流流函数 (取物面 \(\psi = 0\)) 为：</p>
+\[\psi(r,\theta) = V_\infty r\sin\theta\left(1 - \frac{R^2}{r^2}\right) + \frac{\Gamma}{2\pi}\ln\frac{r}{R}\]
+<p>由流线微分方程 \(\dfrac{dr}{r\,d\theta} = \dfrac{V_r}{V_\theta}\) 可见：</p>
+\[\frac{dr}{r\,d\theta} = \frac{V_\infty(1 - R^2/r^2)\cos\theta}{-V_\infty(1 + R^2/r^2)\sin\theta - \dfrac{\Gamma}{2\pi r}} = \frac{(1 - R^2/r^2)\cos\theta}{-(1 + R^2/r^2)\sin\theta - \dfrac{\Gamma}{2\pi V_\infty r}}\]
+<p>流线斜率显式依赖于无量纲环量参数 \(\dfrac{\Gamma}{2\pi V_\infty R}\)。</p>
+<p>具体看圆柱表面 (\(r = R\)) 上驻点角度 \(\theta_s\) 的移动：令 \(V_\theta(R,\theta_s) = -2V_\infty\sin\theta_s - \dfrac{\Gamma}{2\pi R} = 0\)，得：</p>
+\[\sin\theta_s = -\frac{\Gamma}{4\pi V_\infty R}\]
+<p>当 \(\Gamma\) 保持不变而 \(V_\infty\) 加倍 (例如同 Prob. 3.16 从 \(20\text{ ft/s} = 6.096\text{ m/s}\) 增至 \(40\text{ ft/s} = 12.19\text{ m/s}\)) 时：</p>
+<ul>
+<li>无量纲参数 \(\dfrac{\Gamma}{4\pi V_\infty R}\) 减半，因此 \(|\sin\theta_s|\) 减半；</li>
+<li>原先下移到圆柱下半部分的两个驻点会<strong>向上移动</strong>，更靠近水平对称轴 (\(\theta = 0\) 与 \(\theta = \pi\))，整个流场的上下不对称程度减弱；</li>
+<li>极端情形下，若原先 \(\Gamma > 4\pi V_\infty R\) (单个驻点脱离圆柱悬浮在下方流场中)，将 \(V_\infty\) 加倍到满足 \(\Gamma < 4\pi (2V_\infty) R\) 后，驻点会重新回到圆柱表面上分裂为两个驻点。</li>
+</ul>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>对比 Prob. 3.16 与 Prob. 3.17：无升力流中只有 \(V_\infty\) 一个速度尺度，有升力流中多了一个与点涡相关的特征速度 \(\Gamma/(2\pi R)\)，两者的比值决定了流动的拓扑结构与驻点位置；只有当 \(\Gamma\) 与 \(V_\infty\) <strong>同比例</strong>加倍 (即固定 \(c_l = \frac{2\Gamma}{V_\infty c}\)) 时，有升力流线形状才保持不变。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-18" data-level="core">
+<h3><span class="tno">Prob. 3.18</span>由旋转圆柱单位展长升力求环量</h3>
+<div class="tmeta">
+  <span class="badge core">核心必做</span>
+  <a class="cn-ref" href="course-notes.html#ch5-4">笔记 §5.4 Kutta–Joukowski 定理 →</a>
+</div>
+<div class="q"><p>The lift on a spinning circular cylinder in a freestream with a velocity of \(30\text{ m/s}\) and at standard sea level conditions is \(6\text{ N/m}\) of span. Calculate the circulation around the cylinder.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>已知自由来流速度 \(V_\infty = 30\text{ m/s}\)，单位展长升力 \(L' = 6\text{ N/m}\)，按 Anderson Ch. 3 题头标准海平面密度取 \(\rho_\infty = 1.23\text{ kg/m}^3\)。</p>
+<p>根据 Kutta–Joukowski 定理 (Eq. 3.140)：</p>
+\[L' = \rho_\infty V_\infty \Gamma\]
+<p>求解环量 \(\Gamma\)：</p>
+\[\Gamma = \frac{L'}{\rho_\infty V_\infty} = \frac{6}{1.23 \times 30} = \frac{6}{36.9} = 0.1626\text{ m}^2/\text{s}\]
+<p>因此，圆柱周围的环量约为 \(\Gamma \approx 0.163\text{ m}^2/\text{s}\)。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>若改用附录 D 精确海平面密度 \(\rho_\infty = 1.225\text{ kg/m}^3\)，得 \(\Gamma = 0.1633\text{ m}^2/\text{s}\)，结果保留三位有效数字均为 \(0.163\text{ m}^2/\text{s}\)。</li>
+<li>物理上旋转圆柱通过表面黏性边界层带动流体绕柱旋转 (Magnus 效应)，在势流模型中等效于产生环量 \(\Gamma\)，从而依据 Kutta–Joukowski 定理产生升力，且该公式不显含圆柱半径 \(R\)。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-21" data-level="practice">
+<h3><span class="tno">Prob. 3.21</span>圆柱顶部流线间距压缩计算</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch4-5">笔记 §4.5 均匀流 + 偶极子：绕圆柱的无升力流动 →</a>
+</div>
+<div class="q"><p>Consider the streamlines over a circular cylinder as sketched at the right of Figure 3.26. Single out the first three streamlines flowing over the top of the cylinder. Designate each streamline by its stream function, \(\psi_1\), \(\psi_2\), and \(\psi_3\). The first streamline wets the surface of the cylinder; designate \(\psi_1 = 0\). The streamline above that is \(\psi_2\), and the next one above that is \(\psi_3\). Assume the streamlines start out in the freestream equally spaced. Hence, the volume flow rates between the streamlines are the same. The streamline \(\psi_2\) passes through the point \((1.2R, \pi/2)\) directly above the top of the cylinder. Calculate the location of the point directly above the top of the cylinder through which the streamline \(\psi_3\) flows. Comment on the spacing between the streamlines directly above the top.</p></div>
+<details class="sol"><summary>解答</summary>
+<figure class="fig"><img src="exercises/fig-3-26-cylinder.png" alt="无升力绕圆柱流动流线间距变化示意图"><figcaption>Anderson 图 3.26：无升力绕圆柱流动流线，可见圆柱顶部区域流线向物面聚拢</figcaption></figure>
+<p>无升力圆柱绕流的流函数 (Eq. 3.92) 为：</p>
+\[\psi(r,\theta) = V_\infty r\sin\theta\left(1 - \frac{R^2}{r^2}\right)\]
+<p><b>第一步：确定 \(\psi_2\) 与 \(\psi_3\) 的数值。</b></p>
+<p>物面流线为 \(\psi_1 = 0\)。已知 \(\psi_2\) 在圆柱正上方经过 \((r_2, \theta) = (1.2R, \pi/2)\)，代入 \(\sin(\pi/2) = 1\)：</p>
+\[\psi_2 = V_\infty(1.2R)\left(1 - \frac{R^2}{(1.2R)^2}\right) = V_\infty R\left(1.2 - \frac{1}{1.2}\right) = \frac{11}{30}V_\infty R \approx 0.3667\,V_\infty R\]
+<p>由于三条流线在远上游等间距分布，相邻流线间单位展长的体积流量相等，即 \(\psi_3 - \psi_2 = \psi_2 - \psi_1\)，故：</p>
+\[\psi_3 = 2\psi_2 = \frac{11}{15}V_\infty R \approx 0.7333\,V_\infty R\]
+<p><b>第二步：求 \(\psi_3\) 在圆柱正上方 (\(\theta = \pi/2\)) 的径向位置 \(r_3\)。</b></p>
+<p>令 \(r_3 = \alpha R\) (\(\alpha > 1\))，代入 \(\theta = \pi/2\) 处的流函数表达式：</p>
+\[V_\infty R\left(\alpha - \frac{1}{\alpha}\right) = \frac{11}{15}V_\infty R \implies \alpha^2 - \frac{11}{15}\alpha - 1 = 0\]
+<p>取正根：</p>
+\[\alpha = \frac{11/15 + \sqrt{(11/15)^2 + 4}}{2} = \frac{11 + \sqrt{1021}}{30} \approx 1.4318\]
+<p>因此，流线 \(\psi_3\) 经过圆柱正上方的极坐标位置为：\((r_3, \theta) = (1.432R,\ \pi/2)\)。</p>
+<p><b>第三步：分析圆柱正上方的流线间距变化规律。</b></p>
+<ul>
+<li>在远上游均匀流区 (\(r \to \infty\)，\(y = r\sin\theta \approx \psi/V_\infty\))，流线间距是均匀的：\(\Delta y_{21,\infty} = \Delta y_{32,\infty} = \frac{11}{30}R \approx 0.367R\)。</li>
+<li>在圆柱顶部正上方 (\(\theta = \pi/2\))，相邻流线径向间距压缩为：
+\[\Delta r_{21} = 1.200R - 1.000R = 0.200R, \qquad \Delta r_{32} = 1.432R - 1.200R = 0.232R\]
+</li>
+<li><b>物理解释：</b>(1) 两者都显著小于远上游的 \(0.367R\)，因为气流绕过圆柱顶部时加速 (最高在壁面处达到 \(2V_\infty\))，由流管连续性 \(\Delta\psi = V_{\text{avg}}\Delta n = \text{const}\)，速度增大必然使流线间距收窄；(2) 更靠近壁面的内层间距 \(\Delta r_{21} = 0.200R\) 比外层间距 \(\Delta r_{32} = 0.232R\) 更窄，因为顶部切向速度 \(V_\theta = -V_\infty(1 + R^2/r^2)\) 随 \(r\) 增大而单调衰减，越贴近圆柱表面流速越大，流管被挤压得越紧。</li>
+</ul>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li>流线疏密与流速大小成反比是势流可视化判读的黄金法则：流线收窄处速度高、压力低；流线发散处 (如前后驻点附近) 速度低、压力高。</li>
+</ul></div>
+</details>
+</article>
+
+<article class="task" id="prob-3-22" data-level="practice">
+<h3><span class="tno">Prob. 3.22</span>风洞圆柱实验忽略可压缩性的来流速度上限</h3>
+<div class="tmeta">
+  <span class="badge practice">巩固练习</span>
+  <a class="cn-ref" href="course-notes.html#ch4-5">笔记 §4.5 均匀流 + 偶极子：绕圆柱的无升力流动 →</a>
+</div>
+<div class="q"><p>Consider the flow field over a circular cylinder mounted perpendicular to the flow in the test section of a low-speed subsonic wind tunnel. At standard sea level conditions, if the flow velocity at some region of the flow field exceeds about \(250\text{ mi/h}\), compressibility begins to have an effect in that region. Calculate the velocity of the flow in the test section of the wind tunnel above which compressibility effects begin to become important, i.e., above which we cannot accurately assume totally incompressible flow over the cylinder for the wind tunnel tests.</p></div>
+<details class="sol"><summary>解答</summary>
+<p>对于横置于风洞实验段中的无升力圆柱绕流，圆柱表面切向速度分布为 \(V_\theta = -2V_\infty\sin\theta\)，流场中任意位置的最大局部速度出现在圆柱上下顶点 (\(\theta = \pi/2\) 与 \(3\pi/2\)) 表面处，大小为：</p>
+\[V_{\max} = 2V_\infty\]
+<p>题目给定海平面条件下当地速度超过 \(V_{\max} = 250\text{ mi/h}\) 时可压缩效应开始显现，由此反求实验段来流速度上限 \(V_\infty\)：</p>
+\[V_{\infty,\max} = \frac{V_{\max}}{2} = \frac{250}{2} = 125\text{ mi/h}\]
+<p>换算为气动常用英制单位 (\(\text{ft/s}\)) 与国际单位制 (\(\text{m/s}\))：</p>
+\[V_{\infty,\max} = 125\text{ mi/h} \times \frac{5280\text{ ft/mi}}{3600\text{ s/h}} = 183.33\text{ ft/s}\]
+\[V_{\infty,\max} = 183.33\text{ ft/s} \times 0.3048\text{ m/ft} = 55.88\text{ m/s} \quad (\text{当地临界上限 }250\text{ mi/h} = 111.76\text{ m/s})\]
+<p>因此，风洞实验段来流速度一旦超过 \(125\text{ mi/h}\) (\(183.3\text{ ft/s}\) 或 \(55.9\text{ m/s}\))，圆柱顶部局部区域的可压缩性效应便开始变得不可忽略。</p>
+<div class="note"><span class="lbl">补充说明</span>
+<ul>
+<li><b>工程启示：</b>海平面声速约为 \(a_\infty \approx 340\text{ m/s}\ (1116\text{ ft/s}\approx 761\text{ mi/h})\)，教材中常说的"不可压缩流判据 \(M < 0.3\)"(\(0.3\times 761 \approx 228\text{ mi/h} \approx 250\text{ mi/h}\)) 针对的是<strong>流场中所有局部点</strong>，而非仅看远方来流 \(V_\infty\)。对于圆柱这类钝体，最高加速比高达 \(V_{\max}/V_\infty = 2\)，因而来流速度刚到 \(M_\infty \approx 0.16\) 时顶部已进入局部可压缩区；同理，大迎角翼型前缘吸力峰也可能在较低 \(M_\infty\) 下提前触发可压缩性。</li>
+</ul></div>
+</details>
+</article>
+
+</section>
