@@ -30,5 +30,9 @@ jobs:
         working-directory: flight-dynamics/_build/exercises
         run: npm ci
 
+      - name: Install build dependencies (aerodynamics)
+        working-directory: aerodynamics/_build/exercises
+        run: npm ci
+
       - name: Run site verification checks
         run: node scripts/check-site.mjs --check-builds

@@ -2,6 +2,11 @@
 
 > 每次 Agent 完成资料入库、课程新增、故障修复或全站巡检后，在此文件顶部追加一条简洁记录。
 
+## 2026-12-04 · 修复 Verify Site CI 缺少 aerodynamics 构建依赖
+
+- **根因定位**：`.github/workflows/verify.yml` 未包含 `aerodynamics/_build/exercises` 的 `npm ci` 步骤，导致 GitHub Actions 在干净的 Ubuntu Runner 上运行 `node scripts/check-site.mjs --check-builds` 时缺少 `katex` 依赖而失败。
+- **修复与验证**：在 `.github/workflows/verify.yml` 补充 `Install build dependencies (aerodynamics)` (`npm ci`) 步骤；在本地 `aerodynamics/_build/exercises` 执行 `npm ci` 并重新运行 `node scripts/check-site.mjs --check-builds` 通过 (`0` 错误)。
+
 ## 2026-12-04 · 新增空气动力学 Anderson 习题与解答网页
 
 - **新建习题集源码与构建**：新增 `aerodynamics/_build/exercises/` (`package.json` 锁定 `katex@0.16.47`、`build.js`、`template.html`、`src/01-*.html` 至 `src/09-*.html`)，预渲染生成单文件 `aerodynamics/exercises.html` (2725 个 KaTeX 公式，0 错误，约 5.26 MB)，并从 Anderson & Cadou 第 7 版教材裁剪 11 张附图至 `aerodynamics/exercises/`。
