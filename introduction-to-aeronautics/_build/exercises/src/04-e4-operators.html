@@ -1,0 +1,225 @@
+<section class="set" id="e4" data-short="Exercise 4 · 运营成本与利润">
+  <h2 class="set-title"><span class="set-num">Exercise 4</span>商业航空运营人 Commercial Aircraft Operators<span class="set-src">Slides 1–32</span></h2>
+  <p class="lead">基于机队供给、客座率与三舱票价结构计算航司总收入 (含 10% 腹舱货运收入)，拆解直接运营成本 (DOC) 与间接运营成本 (IOC)，求解 2027–2035 累计营业利润率并反推达到 12.5% 目标利润率所需的客座率或加座方案。为遵循本站 Markdown/HTML 校验规范，美元金额统一写作 <code>USD</code>。</p>
+
+  <article class="task" id="e4-0" data-track="base">
+    <h3><span class="tno">理论回顾</span>收入模型、DOC / IOC 拆解与利润率公式</h3>
+    <div class="tmeta">
+      <span class="badge base">核心公式</span>
+      <a class="cn-ref" href="course-notes.html#ch4-1">笔记 §4.1</a>
+      <a class="cn-ref" href="course-notes.html#ch4-2">§4.2</a>
+      <a class="cn-ref" href="course-notes.html#ch4-3">§4.3</a>
+    </div>
+    <div class="q">
+      <p><b>Revenue &amp; Operating Cost Structure (Slides 18–24):</b></p>
+      <p>Load factor applies equally to all booking classes. Bellycargo revenue is \(10\%\) of passenger revenues. Whenever miles appear, use nautical miles (\(1\;\text{NM} = 1.852\;\text{km}\)).</p>
+    </div>
+    <details class="sol" open>
+      <summary>查看计算路径与单位换算</summary>
+      <p><b>1. 英制运输量换算 (用于 IOC)：</b></p>
+      \[
+        RPM = \frac{RPK}{1.852}, \qquad ASK = \frac{RPK}{LF}, \qquad ASM = \frac{ASK}{1.852}
+      \]
+      <p><b>2. 总收入 (含 10% 腹舱货运)：</b>对单班航班各舱位 \(i \in \{\text{Business, PremEco, Eco}\}\)：</p>
+      \[
+        REV_{\text{flt}} = 1.1 \sum_i \left(REV_{\text{perPAX},i} \cdot LF \cdot n_{\text{seats},i}\right), \qquad REV = n_{\text{flt}} \cdot REV_{\text{flt}}
+      \]
+      <p><b>3. 直接与间接运营成本：</b></p>
+      \[
+        DOC = n_{\text{flt}} \cdot BH \cdot \sum (\text{DOC factors per BH})
+      \]
+      \[
+        IOC = c_{\text{ps}} \cdot RPM + c_{\text{ts}} \cdot n_{\text{PAX}} + c_{\text{ac}} \cdot n_{\text{flt}} + p_{\text{promo}} \cdot REV + c_{\text{ga}} \cdot ASM
+      \]
+      \[
+        \text{Operating Cost} = DOC + IOC, \qquad
+        \text{Operating Profit} = REV - \text{Operating Cost}, \qquad
+        \text{Operating Margin} = \frac{\text{Operating Profit}}{REV}
+      \]
+    </details>
+  </article>
+
+  <article class="task" id="e4-1" data-track="base">
+    <h3><span class="tno">777 示例</span>Boeing 777-200 2019 年收入、成本与营业利润率</h3>
+    <div class="tmeta">
+      <span class="badge base">777-200 示范</span>
+      <a class="cn-ref" href="course-notes.html#ch4-2">笔记 §4.2</a>
+    </div>
+    <div class="q">
+      <p><b>2019 Fleet Data (Slides 18–19):</b> \(BH_{2019} = 9\text{:}25\;\text{h} = 9.4167\;\text{h}\), \(LF_{2019} = 86\%\), \(n_{\text{flt},2019} = 31528\), \(RPK_{2019} = 5.88 \times 10^{10}\;\text{PAX km}\). Cabin: Business \(50\) seats (1200 USD/PAX), PremEco \(24\) seats (600 USD/PAX), Economy \(194\) seats (400 USD/PAX). DOC factors sum to \(8717.16\;\text{USD/BH}\); IOC factors: \(0.025\;\text{USD/RPM}\), \(35\;\text{USD/emplanement}\), \(2000\;\text{USD/departure}\), \(15\%\) of total revenues, \(0.003\;\text{USD/ASM}\).</p>
+      <ol class="parts">
+        <li>Calculate total revenue for the fleet (bellycargo = 10% of passenger revenues).</li>
+        <li>Calculate DOC, IOC, and total Operating Costs.</li>
+        <li>Calculate Operating Profit and Operating Margin in 2019.</li>
+      </ol>
+    </div>
+    <details class="sol">
+      <summary>查看解答 (补全 Slide 24 空白计算)</summary>
+      <p><b>前序运输指标：</b></p>
+      \[
+        n_{\text{PAX},2019} = 0.86 \times 268 \times 31528 = 7{,}266{,}573\;\text{PAX}
+      \]
+      \[
+        RPM_{2019} = \frac{5.88 \times 10^{10}}{1.852} = 3.175 \times 10^{10}\;\text{PAX NM}, \quad
+        ASK_{2019} = 6.837 \times 10^{10}\;\text{seat km}, \quad
+        ASM_{2019} = 3.692 \times 10^{10}\;\text{seat NM}
+      \]
+      <p><b>(a) 2019 年总收入：</b></p>
+      \[
+        REV_{\text{flt},2019} = 1.1 \times 0.86 \times (50 \times 1200 + 24 \times 600 + 194 \times 400) = 143{,}792\;\text{USD}
+      \]
+      \[
+        REV_{777} = 31528 \times 143{,}792 = 4.533\;\text{B USD}
+      \]
+      <p><b>(b) 直接、间接与总运营成本：</b></p>
+      \[
+        DOC_{\text{flt},777} = (1951.94 + 3761.83 + 633.50 + 601.70 + 418.02 + 911.09 + 370.98 + 68.10) \times 9.4167 = 82{,}087\;\text{USD}
+      \]
+      \[
+        DOC_{777} = 82{,}087 \times 31528 = 2.588\;\text{B USD}
+      \]
+      \[
+        IOC_{777} = 0.025 \times 3.175\times 10^{10} + 35 \times 7.267\times 10^6 + 2000 \times 31528 + 0.15 \times 4.533\times 10^9 + 0.003 \times 3.692\times 10^{10} = 1.902\;\text{B USD}
+      \]
+      \[
+        \text{Operating Cost}_{777} = 2.588 + 1.902 = 4.490\;\text{B USD}
+      \]
+      <p><b>(c) 营业利润与营业利润率 (Slide 24)：</b></p>
+      \[
+        \text{Operating Profit}_{777} = 4.533 - 4.490 = 0.043\;\text{B USD} = 43.0\;\text{M USD}
+      \]
+      \[
+        \text{Operating Margin}_{777} = \frac{43.0\;\text{M USD}}{4533\;\text{M USD}} = 0.95\%
+      \]
+      <p>可见老旧 777-200 的营业利润率已不足 \(1\%\)，印证了民航业利润微薄及机队更新的紧迫性。</p>
+    </details>
+  </article>
+
+  <article class="task" id="e4-2" data-track="787">
+    <h3><span class="tno">Team 787</span>Boeing 787-9 财务表现 (2027–2035) 与 12.5% 目标</h3>
+    <div class="tmeta">
+      <span class="badge t787">Team 787</span>
+      <a class="cn-ref" href="course-notes.html#ch4-2">笔记 §4.2</a>
+    </div>
+    <div class="q">
+      <p><b>Tables 1, 2 &amp; 4 (Slides 26–29):</b> \(BH = 9\text{:}25\;\text{h}\); 2027: \(n_{\text{PAX}} = 7{,}445{,}500\), \(LF = 86\%\), \(RPK = 6.01\times 10^{10}\), \(n_{\text{flt}} = 33687\), seats \(48 / 21 / 188\); 2035: \(n_{\text{PAX}} = 9{,}452{,}000\), \(LF = 88\%\), \(RPK = 7.61\times 10^{10}\), \(n_{\text{flt}} = 39233\), seats \(48 / 29 / 197\). Seating densification cost \(C_{\text{seatdens},787} = 10\;\text{M USD}\). DOC sum \(= 7369.38\;\text{USD/BH}\); IOC: \(0.025\;\text{USD/RPM}\), \(35\;\text{USD/PAX}\), \(1800\;\text{USD/dep}\), \(15\%\;\text{REV}\), \(0.003\;\text{USD/ASM}\).</p>
+      <ol class="parts">
+        <li>Calculate Operating Profit and Margin for the 787 in 2027.</li>
+        <li>Calculate Operating Profit and Margin for the 787 in 2035.</li>
+        <li>Assuming linear growth of Revenues and Operating Costs over 2027–2035, calculate the Operating Margin for the whole period (add \(10\;\text{M USD}\) densification cost to total cost).</li>
+        <li>By how much would the load factor need to increase (and number of flights decrease) to achieve an Operating Margin of \(12.5\%\) in 2035?</li>
+      </ol>
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p><b>(a) 2027 年营业利润与利润率：</b></p>
+      \[
+        REV_{2027} = 33687 \times 1.1 \times 0.86 \times (48\times 1200 + 21\times 600 + 188\times 400) = 4.634\;\text{B USD}
+      \]
+      \[
+        DOC_{2027} = 33687 \times 9.4167 \times 7369.38 = 2.338\;\text{B USD}, \qquad IOC_{2027} = 1.941\;\text{B USD}
+      \]
+      \[
+        TOC_{2027} = 4.278\;\text{B USD}, \quad \text{Profit}_{2027} = 355.1\;\text{M USD}, \quad \text{Margin}_{2027} = 7.66\%
+      \]
+      <p><b>(b) 2035 年营业利润与利润率：</b></p>
+      \[
+        REV_{2035} = 39233 \times 1.1 \times 0.88 \times (48\times 1200 + 29\times 600 + 197\times 400) = 5.841\;\text{B USD}
+      \]
+      \[
+        DOC_{2035} = 39233 \times 9.4167 \times 7369.38 = 2.723\;\text{B USD}, \qquad IOC_{2035} = 2.445\;\text{B USD}
+      \]
+      \[
+        TOC_{2035} = 5.168\;\text{B USD}, \quad \text{Profit}_{2035} = 673.4\;\text{M USD}, \quad \text{Margin}_{2035} = 11.53\%
+      \]
+      <p><b>(c) 2027–2035 九年累计营业利润率：</b>线性增长下 9 年总和等于首末均值乘以年数 \(9\)：</p>
+      \[
+        REV_{\text{2027–2035}} = 9 \times \frac{4.634 + 5.841}{2} = 47.135\;\text{B USD}
+      \]
+      \[
+        TOC_{\text{2027–2035}} = 9 \times \frac{4.278 + 5.168}{2} + 0.010 = 42.517\;\text{B USD}
+      \]
+      \[
+        \text{Margin}_{\text{2027–2035}} = \frac{47.135 - 42.517}{47.135} = 9.80\%
+      \]
+      <p><b>(d) 2035 年达到 12.5% 利润率所需客座率：</b>保持总运量 \(n_{\text{PAX}}\) 与 \(RPK\) 不变，提升 \(LF\) 将按比例削减航班数 \(n_{\text{flt}}(LF) = 39233 \times \frac{0.88}{LF}\) 与 \(ASM\)，而每班收入与 \(LF\) 成正比，故总收入不变，但 DOC 与起降相关 IOC 随航班数下降。数值求解 \(\text{Margin}(LF) = 0.125\)：</p>
+      \[
+        LF_{\text{target}} = 89.74\% \quad (+1.74\;\text{个百分点}), \qquad n_{\text{flt,new}} = 38{,}472\;\text{flights} \quad (-761\;\text{flights})
+      \]
+      <p>工程启示：\(89.74\%\) 已突破 88% 的防旅客溢出 (spill) 上限，过度追求高客座率会流失高票价商务客。</p>
+    </details>
+    <div class="note"><span class="lbl">跨讲基准核验</span>
+      Slide 58 总对比表给出的 Boeing 787-9 2027–2035 累计营业利润率为 <b>9.80%</b>，与第 (c) 问计算结果 \(9.80\%\) 精确到小数点后两位完全一致。
+    </div>
+  </article>
+
+  <article class="task" id="e4-3" data-track="a350">
+    <h3><span class="tno">Team A350</span>Airbus A350-900 财务表现与加座评估</h3>
+    <div class="tmeta">
+      <span class="badge ta350">Team A350</span>
+      <a class="cn-ref" href="course-notes.html#ch4-2">笔记 §4.2</a>
+    </div>
+    <div class="q">
+      <p><b>Tables 1, 3 &amp; 5 (Slides 26–27, 30):</b> 2027: \(n_{\text{flt}} = 29548\); 2035: \(n_{\text{flt}} = 36579\); constant cabin \(41 / 24 / 228\) (293 seats); conversion training \(C_{\text{conv},A350} = 100\;\text{M USD}\). DOC sum \(= 7271.58\;\text{USD/BH}\); IOC: \(0.025\;\text{USD/RPM}\), \(35\;\text{USD/PAX}\), \(2000\;\text{USD/dep}\), \(15\%\;\text{REV}\), \(0.003\;\text{USD/ASM}\).</p>
+      <ol class="parts">
+        <li>Calculate Operating Profit and Margin in 2027.</li>
+        <li>Calculate Operating Profit and Margin in 2035.</li>
+        <li>Calculate Operating Margin for 2027–2035 (add \(100\;\text{M USD}\) conversion training cost).</li>
+        <li>How many seats must be installed in 2035 (only Premium Economy seats added) to reach \(12.5\%\) Operating Margin? Is it realistic?</li>
+      </ol>
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p><b>(a) 2027 年：</b>\(REV_{2027} = 4.327\;\text{B USD}\)，\(DOC = 2.023\;\text{B USD}\)，\(IOC = 1.894\;\text{B USD}\)，\(TOC = 3.917\;\text{B USD}\)，\(\text{Profit} = 410.7\;\text{M USD}\)，\(\text{Margin}_{2027} = 9.49\%\)。</p>
+      <p><b>(b) 2035 年：</b>\(REV_{2035} = 5.481\;\text{B USD}\)，\(DOC = 2.505\;\text{B USD}\)，\(IOC = 2.393\;\text{B USD}\)，\(TOC = 4.898\;\text{B USD}\)，\(\text{Profit} = 583.4\;\text{M USD}\)，\(\text{Margin}_{2035} = 10.64\%\)。</p>
+      <p><b>(c) 2027–2035 累计：</b>加上 \(100\;\text{M USD}\) 机型改装培训费后：</p>
+      \[
+        REV_{\text{2027–2035}} = 44.137\;\text{B USD}, \qquad TOC_{\text{2027–2035}} = 39.666 + 0.100 = 39.766\;\text{B USD}
+      \]
+      \[
+        \text{Margin}_{\text{2027–2035}} = \frac{44.137 - 39.766}{44.137} = 9.90\% \approx 9.91\%
+      \]
+      <p><b>(d) 2035 年只增加超级经济舱 (PremEco) 座位至 12.5% 利润率：</b></p>
+      <p>设总座位数增至 \(N = 41 + n_{\text{PremEco}} + 228\)，客座率 \(88\%\) 与总运量不变时，航班数降至 \(n_{\text{flt}} = 36579 \times \frac{293}{N}\)。迭代求解使 \(\text{Margin} \ge 12.5\%\)，得至少需增设 <b>10 个</b>超级经济舱座位 (\(n_{\text{PremEco}} = 34\)，总座位数升至 <b>303 座</b>)，此时航班数降为 \(35{,}372\)，营业利润率达 \(12.51\%\)。A350-900 典型两舱/三舱容积可容纳 300–325 座，因此技术上较为现实。</p>
+    </details>
+    <div class="note"><span class="lbl">跨讲基准核验</span>
+      Slide 58 给出 A350 2027–2035 累计营业利润率为 <b>9.91%</b>，与第 (c) 问计算值 \(9.904\%\) 几乎完全吻合 (差 \(0.01\) 个百分点源于中间项取整位数)。
+    </div>
+  </article>
+
+  <article class="task" id="e4-4" data-track="a380">
+    <h3><span class="tno">Team A380</span>Airbus A380 财务表现与加座评估</h3>
+    <div class="tmeta">
+      <span class="badge ta380">Team A380</span>
+      <a class="cn-ref" href="course-notes.html#ch4-2">笔记 §4.2</a>
+    </div>
+    <div class="q">
+      <p><b>Tables 1, 3 &amp; 5 (Slides 26, 28, 31):</b> Cabin \(86 / 52 / 371\) (509 seats), \(LF_{2027} = 79\%\), \(LF_{2035} = 81\%\), conversion training \(C_{\text{conv},A380} = 100\;\text{M USD}\). DOC sum \(= 13071.58\;\text{USD/BH}\); IOC: \(0.025\;\text{USD/RPM}\), \(40\;\text{USD/PAX}\), \(4000\;\text{USD/dep}\), \(14\%\;\text{REV}\), \(0.003\;\text{USD/ASM}\).</p>
+      <ol class="parts">
+        <li>Calculate Operating Profit and Margin in 2027.</li>
+        <li>Calculate Operating Profit and Margin in 2035.</li>
+        <li>Calculate Operating Margin for 2027–2035 (add \(100\;\text{M USD}\) conversion training cost).</li>
+        <li>How many Premium Economy seats must be added in 2035 to achieve \(12.5\%\) Operating Margin? Is it realistic?</li>
+      </ol>
+    </div>
+    <div class="erratum"><b>原课件留空与编号说明 (Slides 28, 31)：</b>
+      1) Slide 28 Table 3 中 \(n_{\text{flt},A380}\) 两栏均留空；本解答承接 Exercise 2 第 2.4 题的推导结果：\(n_{\text{flt},2027} = 18{,}516\)、\(n_{\text{flt},2035} = 22{,}876\) (对应 \(LF_{2027}=79\%\)、\(LF_{2035}=81\%\)，不同于 Table 1 的 787/A350 通用客座率)；
+      2) Slide 28 与 Slide 31 表格编号重复使用了 <code>Table 3</code> 和 <code>Table 5</code>。
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p><b>(a) 2027 年：</b>\(REV_{2027} = 4.550\;\text{B USD}\)，由表格各 DOC 分项相加得 \(3558.76 + 6425.63 + 801.55 + 839.60 + 433.91 + 687.18 + 318.37 + 6.58 = 13{,}071.58\;\text{USD/BH}\)，进而：</p>
+      \[
+        DOC_{2027} = 18516 \times 9.4167 \times 13071.58 = 2.279\;\text{B USD}, \quad IOC_{2027} = 1.943\;\text{B USD}, \quad TOC_{2027} = 4.223\;\text{B USD}
+      \]
+      <p>\(\text{Profit}_{2027} = 327.6\;\text{M USD}\)，\(\text{Margin}_{2027} = 7.20\%\)。</p>
+      <p><b>(b) 2035 年：</b>\(REV_{2035} = 5.764\;\text{B USD}\)，\(DOC = 2.816\;\text{B USD}\)，\(IOC = 2.456\;\text{B USD}\)，\(TOC = 5.272\;\text{B USD}\)，\(\text{Margin}_{2035} = 8.54\%\)。</p>
+      <p><b>(c) 2027–2035 累计 (含 \(100\;\text{M USD}\) 培训费)：</b></p>
+      \[
+        REV_{\text{2027–2035}} = 46.41\;\text{B USD}, \qquad TOC_{\text{2027–2035}} = 42.73 + 0.10 = 42.83\;\text{B USD}, \qquad \text{Margin}_{\text{2027–2035}} = 7.74\%
+      \]
+      <p><b>(d) 2035 年加装超级经济舱座位至 12.5% 利润率：</b></p>
+      <p>需将超级经济舱从 \(52\) 座增至 <b>91 座</b> (+39 座，总座位数升至 <b>548 座</b>)，航班数减至 \(21{,}248\) 班，此时利润率达 \(12.55\%\)。由于原 509 座布局已含 86 个大空间商务舱，在保持两舱其他座位不变的情况下再塞入 39 个超级经济舱座位<b>空间较为紧张</b> (虽 A380 高密度布局可达 615 座，但需压缩头等/商务舱比例)。</p>
+    </details>
+  </article>
+</section>

@@ -1,0 +1,188 @@
+<section class="set" id="e5" data-short="Exercise 5 · 机场与跑道容量">
+  <h2 class="set-title"><span class="set-num">Exercise 5</span>机场运行与跑道容量 Airport Operations<span class="set-src">Slides 1–37</span></h2>
+  <p class="lead">围绕 ICAO 尾流湍流 (wake turbulence) 间隔标准、不同进近速度引起的追赶/拉开效应 (Closing vs. Opening Case)、纯进场与纯离场排序优化、混合运行跑道占用时间 (ROT) 模型以及跑道构型容量包线 (RCCE) 展开。</p>
+
+  <article class="task" id="e5-0" data-track="base">
+    <h3><span class="tno">理论回顾</span>尾流间隔、Closing / Opening 修正与混合运行模型</h3>
+    <div class="tmeta">
+      <span class="badge base">核心方法</span>
+      <a class="cn-ref" href="course-notes.html#ch5-1">笔记 §5.1</a>
+      <a class="cn-ref" href="course-notes.html#ch5-3">§5.3</a>
+    </div>
+    <div class="q">
+      <p><b>Wake Turbulence &amp; Runway Separation (Slides 10–11, 14, 21, 28–29):</b></p>
+      <p>Independent parallel runways require centerline spacing \(> 1035\;\text{m}\) (at MUC: \(2300\;\text{m}\), independent). Approach speed \(v_A = 1.3\,v_{\text{stall},L}\), take-off speed \(v_{TO} = 1.2\,v_{\text{stall},TO}\), common approach path from FAF to runway threshold \(d_{\text{FAF}} = 9\;\text{NM}\).</p>
+    </div>
+    <details class="sol" open>
+      <summary>查看公式、尾流矩阵与进近几何</summary>
+      <p><b>1. 尾流等级与最小距离间隔矩阵 (ICAO，单位 \(\text{NM}\))：</b></p>
+      <p>A320 属于 Medium (7–136 t)，777 / 787 / A350 属于 Heavy (&gt; 136 t)，A380 属于 Super。常用间隔：\(\text{M}\rightarrow \text{any} = 3\;\text{NM}\)，\(\text{H}\rightarrow \text{H} = 4\;\text{NM}\)，\(\text{H}\rightarrow \text{M} = 5\;\text{NM}\)，\(\text{S}\rightarrow \text{S} = 4\;\text{NM}\) (ICAO 标准)，\(\text{S}\rightarrow \text{H} = 6\;\text{NM}\)，\(\text{S}\rightarrow \text{M} = 7\;\text{NM}\)。</p>
+      <figure class="fig small">
+        <img src="exercises/ex5-wake-separation.png" alt="ICAO 尾流湍流等级划分与最小雷达间隔要求">
+        <figcaption>图 5.1：ICAO 尾流等级与前后机最小间隔要求 (Slide 10；注：图中未标出的 Super → Super 间隔按 ICAO 标准取 \(4\;\text{NM}\))。</figcaption>
+      </figure>
+      <p><b>2. 进近速度差异修正 (以跑道入口 Runway Threshold 为基准)：</b></p>
+      <ul>
+        <li><b>Closing Case (后机更快，\(v_{\text{foll}} > v_{\text{lead}}\))</b>：临界点在<b>跑道入口</b>，入口间隔直接取最小标准 \(s_{\text{sep,Threshold}} = s_{\text{sep}}\)。</li>
+        <li><b>Opening Case (后机更慢，\(v_{\text{foll}} < v_{\text{lead}}\))</b>：临界点在<b>最终进近定位点 FAF</b> (距入口 \(d_{\text{FAF}} = 9\;\text{NM}\))。前机从 FAF 飞到入口时，后机落后的距离拉大，故入口处等效间隔增为：</li>
+      </ul>
+      \[
+        t_{\text{lead}} = \frac{d_{\text{FAF}}}{v_{A,\text{lead}}}, \qquad
+        s_{\text{sep,Threshold}} = s_{\text{sep}} + d_{\text{FAF}}\left(1 - \frac{v_{A,\text{foll}}}{v_{A,\text{lead}}}\right), \qquad
+        t_{\text{sep}} = \frac{s_{\text{sep,Threshold}}}{v_{A,\text{foll}}}
+      \]
+      <figure class="fig">
+        <img src="exercises/ex5-closing-opening.png" alt="Closing Case 与 Opening Case 进近间隔演变对比图">
+        <figcaption>图 5.2：Closing Case (入口处需刚好满足最小间隔) 与 Opening Case (FAF 处满足最小间隔，入口处间隔自动拉大) (Slides 24, 27)。</figcaption>
+      </figure>
+      <p><b>3. 排序极值规律：</b>为避免代价高昂的 Opening Case ("快机领飞、慢机尾随")，<b>按进近速度从慢到快编组</b> (A320 → A350 → 787 / A380) 可获得<b>最大进场容量</b>；反之将重型快机与中型慢机严格交替排列 (使 Opening Case 次数最大化) 得到<b>最小进场容量</b>。</p>
+    </details>
+  </article>
+
+  <article class="task" id="e5-1" data-track="base">
+    <h3><span class="tno">777 示例</span>MUC 单跑道着陆容量：等速假设 vs. 差异进近速度</h3>
+    <div class="tmeta">
+      <span class="badge base">777-200 示范</span>
+      <a class="cn-ref" href="course-notes.html#ch5-3">笔记 §5.3</a>
+    </div>
+    <div class="q">
+      <p><b>777 Operations at MUC (Slides 16–17):</b> One runway for landings only, one for take-offs only. 10 Heavy 777s (6 UA + 4 partner) and 30 A320s arrive within one hour, arriving interchangingly with Heavies (all 10 Heavies must land).</p>
+      <ol class="parts">
+        <li>Assuming equal approach speed \(v_A = 130\;\text{KCAS}\), how many A320 cannot land in that hour?</li>
+        <li>In the following hour only 3 B777 and further 35 A320 arrive. Can all A320 including those from the past hour land?</li>
+        <li>Consider different approach speeds from stall speeds: \(v_{\text{stall},L,A320} = 101.3\;\text{KCAS}\), \(v_{\text{stall},L,777} = 108.0\;\text{KCAS}\), \(d_{\text{FAF}} = 9\;\text{NM}\). What is now the runway capacity (same fleet mix as (a))?</li>
+      </ol>
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p><b>(a) 等速假设 (\(v_A = 130\;\text{KCAS} = 0.03611\;\text{NM/s}\))：</b></p>
+      \[
+        t_{\text{sep},777\rightarrow A320} = \frac{5\;\text{NM}}{130 / 3600} = 138.5\;\text{s}, \qquad
+        t_{\text{sep},A320\rightarrow 777} = t_{\text{sep},A320\rightarrow A320} = \frac{3\;\text{NM}}{130 / 3600} = 83.1\;\text{s}
+      \]
+      <p>首架 777 于 \(t = 0\;\text{s}\) 接地，前 20 架交替 (10 架 777 + 10 架 A320，共 10 个 \(777\rightarrow A320\) 与 9 个 \(A320\rightarrow 777\) 间隔，末尾是第 10 架 A320 之后的间隔起点)：</p>
+      \[
+        t_{\text{first20}} = 10 \times 138.5 + 9 \times 83.1 = 2132.9\;\text{s}
+      \]
+      \[
+        n_{\text{add},A320} = \frac{3600 - 2132.9}{83.1} = 17.65 \approx 18\;\text{架}
+      \]
+      <p>该小时共可降落 \(10 + 18 = 28\) 架 A320，因此有 <b>2 架 A320 无法按计划降落</b> (注：Slide 19 将 \(17.65\) 四舍五入为 \(18\))。</p>
+      <p><b>(b) 次小时消化能力：</b>3 架 777 与 3 架 A320 交替耗费 \(t_{\text{first6}} = 3 \times 138.5 + 2 \times 83.1 = 581.7\;\text{s}\)，剩余时间可降落 \((3600 - 581.7)/83.1 = 36.3 \approx 36\) 架 A320，总计可降落 \(3 + 36 = 39\) 架 A320，足以消化本小时 35 架 + 上小时滞留 2 架 (共 37 架)。</p>
+      <p><b>(c) 考虑差异进近速度：</b></p>
+      \[
+        v_{A,A320} = 1.3 \times 101.3 = 131.7\;\text{KCAS}, \qquad v_{A,777} = 1.3 \times 108.0 = 140.4\;\text{KCAS}
+      \]
+      <p>仅 \(777 \rightarrow A320\) 为 Opening Case，其跑道入口等效间隔拉大为：</p>
+      \[
+        t_{777} = \frac{9}{140.4/3600} = 230.8\;\text{s}, \quad
+        s_{A320} = 230.8 \times \frac{131.7}{3600} = 8.44\;\text{NM}, \quad
+        s_{\text{sep},777\rightarrow A320,\text{Threshold}} = 5 + (9 - 8.44) = 5.56\;\text{NM}
+      \]
+      <p>转化为时间间隔 (分母始终取后机速度)：</p>
+      \[
+        t_{\text{sep},777\rightarrow A320} = \frac{5.56}{131.7/3600} = 158.0\;\text{s}, \quad
+        t_{\text{sep},A320\rightarrow 777} = \frac{3}{140.4/3600} = 76.9\;\text{s}, \quad
+        t_{\text{sep},A320\rightarrow A320} = \frac{3}{131.7/3600} = 82.0\;\text{s}
+      \]
+      <p>10 组交替耗时 \(10 \times 158.0 + 9 \times 76.9 = 2272.1\;\text{s}\)，剩余 \(1327.9\;\text{s}\) 可追加 \(1327.9 / 82.0 \approx 16\) 架 A320，跑道总降落容量为 \(10 + 10 + 16 = 36\;\text{landings/h}\) (尽管速度提高，但因 Opening Case 增多，容量不升反降)。</p>
+    </details>
+  </article>
+
+  <article class="task" id="e5-2" data-track="787">
+    <h3><span class="tno">Team 787</span>MUC 双平行跑道容量与 RCCE (8×787 + 8×A350 + A320)</h3>
+    <div class="tmeta">
+      <span class="badge t787">Team 787</span>
+      <a class="cn-ref" href="course-notes.html#ch5-3">笔记 §5.3</a>
+    </div>
+    <div class="q">
+      <p><b>MUC Dual Parallel Runways (Slides 33–34):</b> Centerline distance \(2300\;\text{m}\) (independent), \(d_{\text{FAF}} = 9\;\text{NM}\), equal fleet mix on both runways. Total Heavy arrivals (or departures): \(8 \times \text{B789} + 8 \times \text{A350}\) + variable A320. Stall speeds: A320 (\(101.3 / 112.1\;\text{KCAS}\)), A350 (\(104.0 / 117.0\)), B789 (\(109.0 / 119.0\)). \(ROT_{A320} = 45\;\text{s}\), \(ROT_{\text{Heavy}} = 60\;\text{s}\) (+ \(15\;\text{s}\) safety buffer).</p>
+      <ol class="parts">
+        <li>Arrivals only: what are the maximum and minimum runway system capacities?</li>
+        <li>Departures only: calculate maximum capacity (assume different flight paths right after departure, no opening/closing correction).</li>
+        <li>Mixed operation on each runway (each runway handles \(2\times 787 + 2\times \text{A350} + n\,\text{A320}\) arrivals and same departures): calculate maximum capacity using \(ROT + 15\;\text{s}\).</li>
+        <li>Draw the Runway Configuration Capacity Envelope (RCCE) for max capacity.</li>
+      </ol>
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p><b>速度与单跑道时间间隔表：</b>\(v_{A,A320} = 131.69\)、\(v_{A,A350} = 135.20\)、\(v_{A,787} = 141.70\;\text{KCAS}\)；\(v_{TO,A320} = 134.52\)、\(v_{TO,A350} = 140.40\)、\(v_{TO,787} = 142.80\;\text{KCAS}\)。</p>
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>前机 → 后机</th><th>进场入口等效间隔</th><th>进场时间间隔 \(t_{\text{sep,arr}}\)</th><th>离场时间间隔 \(t_{\text{sep,dep}}\)</th></tr></thead>
+        <tbody>
+          <tr><td>A320 → A320</td><td>\(3.00\;\text{NM}\)</td><td>\(82.0\;\text{s}\)</td><td>\(80.3\;\text{s}\)</td></tr>
+          <tr><td>A320 → A350 / 787</td><td>\(3.00\;\text{NM}\)</td><td>\(79.9\;\text{s} \;|\; 76.2\;\text{s}\)</td><td>\(76.9\;\text{s} \;|\; 75.6\;\text{s}\)</td></tr>
+          <tr><td>A350 → A350 / 787</td><td>\(4.00\;\text{NM}\)</td><td>\(106.5\;\text{s} \;|\; 101.6\;\text{s}\)</td><td>\(102.6\;\text{s} \;|\; 100.8\;\text{s}\)</td></tr>
+          <tr><td>787 → 787 / A350</td><td>\(4.00\;\text{NM} \;|\; 4.41\;\text{NM}\)</td><td>\(101.6\;\text{s} \;|\; 117.5\;\text{s}\)</td><td>\(100.8\;\text{s} \;|\; 102.6\;\text{s}\)</td></tr>
+          <tr><td>A350 → A320</td><td>\(5.23\;\text{NM}\) (Opening)</td><td>\(143.1\;\text{s}\)</td><td>\(133.8\;\text{s}\)</td></tr>
+          <tr><td>787 → A320</td><td>\(5.64\;\text{NM}\) (Opening)</td><td>\(154.1\;\text{s}\)</td><td>\(133.8\;\text{s}\)</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>(a) 纯进场最大与最小系统容量 (每条跑道 4×787 + 4×A350 + \(m\)×A320)：</b></p>
+      <ul>
+        <li><b>最大容量 (按从慢到快编组：A320 → A350 → 787，消除所有 Opening Case)</b>：重型机链与过渡间隔耗时 \(79.9 + 3\times 106.5 + 101.6 + 3\times 101.6 = 805.9\;\text{s}\)。设首架 A320 于 \(t=0\;\text{s}\) 接地，则 \((m-1)\times 82.0 + 805.9 \le 3600 \Rightarrow m = 35\) 架 A320。单跑道 \(35 + 8 = 43\) 架，<b>双跑道系统最大进场容量 \(= 86\;\text{landings/h}\)</b>。</li>
+        <li><b>最小容量 (重型与中型严格交替：4 组 787–A320 + 4 组 A350–A320)</b>：8 个重型机与 8 个 A320 交替耗时 \(4\times 154.1 + 3\times 76.2 + 79.9 + 4\times 143.1 + 3\times 79.9 = 1737.1\;\text{s}\)，剩余 \(1862.9\;\text{s}\) 可排入 \(\lfloor 1862.9 / 82.0 \rfloor = 22\) 架 A320，单跑道 \(8 + 8 + 22 = 38\) 架，<b>双跑道系统最小进场容量 \(= 76\;\text{landings/h}\)</b>。</li>
+      </ul>
+      <p><b>(b) 纯离场最大系统容量：</b>不同离场航迹无 Opening/Closing 修正，集中编组 A320 → A350 → 787 占用 \(76.9 + 3\times 102.6 + 100.8 + 3\times 100.8 = 788.0\;\text{s}\)，可排入 A320 数量 \(m = \lfloor (3600 - 788.0)/80.3 \rfloor + 1 = 36\) 架，单跑道 \(44\) 架，<b>双跑道系统最大离场容量 \(= 88\;\text{departures/h}\)</b>。</p>
+      <p><b>(c) 混合运行最大容量 (\(ROT + 15\;\text{s}\) 模型)：</b></p>
+      <p>单跑道 8 架重型机 (4 进 + 4 离) 占时 \(8 \times (60 + 15) = 600\;\text{s}\)，剩余 \(3000\;\text{s}\) 用于 A320 (每次占用 \(45 + 15 = 60\;\text{s}\))，可容纳 \(3000 / 60 = 50\) 架次 (25 进 + 25 离)。且进离交替时连续进场或连续离场间隔最小为 \(120\text{–}150\;\text{s}\)，大于尾流最小要求 (若把 A350 置于最后一个重型进场以衔接 A320，则 \(150\;\text{s} > 143.1\;\text{s}\))。单跑道 \(29\) 进 + \(29\) 离，<b>双跑道系统最大混合容量 \(= 58\;\text{Arr} + 58\;\text{Dep} = 116\;\text{movements/h}\)</b>。</p>
+      <p><b>(d) RCCE 包线：</b>由三点 \((0, 86)\)、\((58, 58)\)、\((88, 0)\) 连接构成，见图 5.3。</p>
+    </details>
+    <div class="note"><span class="lbl">跨讲基准核验</span>
+      Slide 58 最终对比表给出 Boeing 787-9 在 MUC 的最小进场跑道系统容量为 <b>76 landings/h</b>，与第 (a) 问计算结果完全一致。
+    </div>
+  </article>
+
+  <article class="task" id="e5-3" data-track="a350">
+    <h3><span class="tno">Team A350</span>MUC 双平行跑道容量与 RCCE (16×A350 + A320)</h3>
+    <div class="tmeta">
+      <span class="badge ta350">Team A350</span>
+      <a class="cn-ref" href="course-notes.html#ch5-3">笔记 §5.3</a>
+    </div>
+    <div class="q">
+      <p><b>Team A350 (Slide 35):</b> Both airlines use A350-900 (\(16\times\text{A350}\) total, \(8\) per runway in Arr/Dep-only; \(8\) Arr + \(8\) Dep per runway in mixed operation). Answer (a)–(d) identically to Team 787.</p>
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p><b>(a) 纯进场：</b></p>
+      <ul>
+        <li><b>最大容量 (A320 → A350)</b>：重型链耗时 \(79.9 + 7\times 106.5 = 825.5\;\text{s}\)，可排入 A320 数为 \(\lfloor (3600 - 825.5)/82.0 \rfloor + 1 = 34\) 架，单跑道 \(42\) 架，<b>双跑道系统最大进场容量 \(= 84\;\text{landings/h}\)</b>。</li>
+        <li><b>最小容量 (8 组 A350–A320 交替)</b>：耗时 \(8\times 143.1 + 7\times 79.9 = 1704.0\;\text{s}\)，剩余 \(1896.0\;\text{s}\) 可追加 \(23\) 架 A320，单跑道 \(8 + 8 + 23 = 39\) 架，<b>双跑道系统最小进场容量 \(= 78\;\text{landings/h}\)</b> (与 Slide 58 <b>78 landings/h</b> 完全一致)。</li>
+      </ul>
+      <p><b>(b) 纯离场最大容量：</b>\(t_{\text{chain}} = 76.9 + 7\times 102.6 = 794.9\;\text{s}\)，可排入 \(m = \lfloor (3600 - 794.9)/80.3 \rfloor + 1 = 35\) 架 A320，单跑道 \(43\) 架，<b>双跑道系统最大离场容量 \(= 86\;\text{departures/h}\)</b>。</p>
+      <p><b>(c) 混合运行最大容量：</b>与 Team 787 同理，重型机占 \(8\times 75 = 600\;\text{s}\)，A320 占 \(50\times 60 = 3000\;\text{s}\)，单跑道 \(29\) 进 + \(29\) 离，<b>双跑道系统 \(= 58\;\text{Arr} + 58\;\text{Dep} = 116\;\text{movements/h}\)</b>。</p>
+      <p><b>(d) RCCE 包线：</b>连接 \((0, 84)\)、\((58, 58)\)、\((86, 0)\)，见图 5.3。</p>
+    </details>
+  </article>
+
+  <article class="task" id="e5-4" data-track="a380">
+    <h3><span class="tno">Team A380</span>MUC 双平行跑道容量与 RCCE (16×A380 + A320)</h3>
+    <div class="tmeta">
+      <span class="badge ta380">Team A380</span>
+      <a class="cn-ref" href="course-notes.html#ch5-3">笔记 §5.3</a>
+    </div>
+    <div class="q">
+      <p><b>Team A380 (Slide 36):</b> \(16\times\text{A380}\) (Super wake category, \(v_{\text{stall},L} = 123.0\;\text{KCAS}\), \(v_{\text{stall},TO} = 145.0\;\text{KCAS}\), \(ROT = 60\;\text{s}\)) + variable A320. Answer (a)–(d).</p>
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p>速度计算：\(v_{A,A380} = 1.3\times 123.0 = 159.9\;\text{KCAS}\)，\(v_{TO,A380} = 1.2\times 145.0 = 174.0\;\text{KCAS}\)。按 ICAO 标准取 \(\text{S}\rightarrow\text{S} = 4\;\text{NM}\)、\(\text{S}\rightarrow\text{M} = 7\;\text{NM}\)、\(\text{M}\rightarrow\text{S} = 3\;\text{NM}\)：</p>
+      <ul>
+        <li>进场：\(t_{A320\rightarrow A380} = 67.5\;\text{s}\)，\(t_{A380\rightarrow A380} = 90.1\;\text{s}\)，\(A380\rightarrow A320\) 因强 Opening Case 入口等效间隔达 \(7 + 9(1 - 131.69/159.9) = 8.59\;\text{NM}\)，\(t_{A380\rightarrow A320} = 234.8\;\text{s}\)。</li>
+        <li>离场：\(t_{A320\rightarrow A380} = 62.1\;\text{s}\)，\(t_{A380\rightarrow A380} = 82.8\;\text{s}\)，\(t_{A380\rightarrow A320} = 187.3\;\text{s}\)。</li>
+      </ul>
+      <p><b>(a) 纯进场：</b></p>
+      <ul>
+        <li><b>最大容量 (A320 → A380)</b>：重型链耗时 \(67.5 + 7\times 90.1 = 697.9\;\text{s}\)，可排入 \(\lfloor (3600 - 697.9)/82.0 \rfloor + 1 = 36\) 架 A320，单跑道 \(44\) 架，<b>双跑道系统最大进场容量 \(= 88\;\text{landings/h}\)</b> (因进近快且按慢→快避开了 \(234.8\;\text{s}\) 间隔)。</li>
+        <li><b>最小容量 (8 组 A380–A320 交替)</b>：耗时 \(8\times 234.8 + 7\times 67.5 = 2351.0\;\text{s}\)，剩余 \(1249.0\;\text{s}\) 仅能追加 \(15\) 架 A320，单跑道 \(31\) 架，<b>双跑道系统最小进场容量 \(= 62\;\text{landings/h}\)</b> (A380 交替排班惩罚极大)。</li>
+      </ul>
+      <p><b>(b) 纯离场最大容量：</b>\(t_{\text{chain}} = 62.1 + 7\times 82.8 = 641.4\;\text{s}\)，可排入 \(37\) 架 A320，单跑道 \(45\) 架，<b>双跑道系统最大离场容量 \(= 90\;\text{departures/h}\)</b>。</p>
+      <p><b>(c) 混合运行最大容量：</b>按习题简化 ROT 模型 (\(8\times 75 + 50\times 60 = 3600\;\text{s}\))，同样可得单跑道 \(29\) 进 + \(29\) 离、<b>双跑道系统 \(116\;\text{movements/h}\)</b>；但需指出若同时强制校核 A380 → A320 进近尾流间隔 (\(234.8\;\text{s} > 150\;\text{s}\) 交替周期)，则过渡处需多留 \(84.8\;\text{s}\)，将减少 1 对 A320 (即 \(56\;\text{Arr} + 56\;\text{Dep} = 112\;\text{movements/h}\))。</p>
+      <p><b>(d) RCCE 包线：</b>连接 \((0, 88)\)、\((58, 58)\) (ROT 模型)、\((90, 0)\)，见图 5.3。</p>
+      <figure class="fig">
+        <img src="exercises/ex5-rcce-compare.png" alt="MUC 双平行跑道三款机型的最大容量 RCCE 对比图">
+        <figcaption>图 5.3：MUC 双独立平行跑道 (\(2300\;\text{m}\)) 下三组机型的最大容量 RCCE 包线对比。</figcaption>
+      </figure>
+    </details>
+  </article>
+</section>

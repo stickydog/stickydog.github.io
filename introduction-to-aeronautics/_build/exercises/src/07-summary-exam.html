@@ -1,0 +1,60 @@
+<section class="set" id="summary" data-short="终章对比与考试">
+  <h2 class="set-title"><span class="set-num">Summary &amp; Exam</span>终章总对比与考试速查 Overall Comparison &amp; Exam Hints<span class="set-src">Ex 6 Slides 58–61</span></h2>
+  <p class="lead">汇总 Exercise 2–6 三款候选机型的全维度决策对比表，并整理课程期末考试规则、高频换算常数与计算避坑要点。</p>
+
+  <article class="task" id="summary-1" data-track="summary">
+    <h3><span class="tno">终章汇总</span>三款候选机型综合对比 (Slide 58 完整版)</h3>
+    <div class="tmeta">
+      <span class="badge base">全局对比</span>
+      <a class="cn-ref" href="course-notes.html#ch3-5">笔记 §3.5</a>
+      <a class="cn-ref" href="course-notes.html#ch4-2">§4.2</a>
+    </div>
+    <div class="q">
+      <p><b>Which Aircraft to Choose? – Final Comparison (Ex 6 Slide 58):</b></p>
+      <p>List Price (acc. to Lufthansa): 787-9 = \(281.6\;\text{M USD}\), A350-900 = \(317.4\;\text{M USD}\), A380 = \(400\;\text{M USD}\) (with ~50% big-order discount: Fleet Investment \(= 0.5 \times \text{List Price} \times n_{\text{ac}}\)).</p>
+    </div>
+    <details class="sol" open>
+      <summary>查看完整对比表 (含 A380 推算补全列)</summary>
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>评估维度</th><th>Boeing 787-9 (官方)</th><th>Airbus A350-900 (官方)</th><th>Airbus A380 (习题推算补全)</th></tr></thead>
+        <tbody>
+          <tr><td>与现役机队共通性</td><td>高 (high)</td><td>低 (low)</td><td>极低 (very low)</td></tr>
+          <tr><td>需采购架数 (2027)</td><td>\(66\) 架</td><td>\(62\) 架</td><td>\(41\) 架</td></tr>
+          <tr><td>机队投资额 (5 折后)</td><td>\(9.293\;\text{B USD}\)</td><td>\(9.839\;\text{B USD}\)</td><td>\(8.200\;\text{B USD}\) (不含转化培训)</td></tr>
+          <tr><td>EWR–HKG (\(12955\;\text{km}\)) 可行性</td><td>可行</td><td>可行</td><td>不可行 (超包线)</td></tr>
+          <tr><td>2027–2035 累计营业利润率</td><td>\(9.80\%\)</td><td>\(9.91\%\)</td><td>\(7.74\%\)</td></tr>
+          <tr><td>MUC 最小纯进场跑道容量</td><td>\(76\;\text{landings/h}\)</td><td>\(78\;\text{landings/h}\)</td><td>\(62\;\text{landings/h}\)</td></tr>
+          <tr><td>累积噪声裕度 (Ch.3)</td><td>\(+25.5\;\text{EPNdB}\)</td><td>\(+32.5\;\text{EPNdB}\)</td><td>\(+26.0\;\text{EPNdB}\)</td></tr>
+          <tr><td>单位油耗 / \(\text{CO}_2\) 排放</td><td>\(2.702 / 8.539\;\text{kg/(100 PAX km)}\)</td><td>\(2.705 / 8.548\;\text{kg/(100 PAX km)}\)</td><td>\(4.919 / 15.544\;\text{kg/(100 PAX km)}\)</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>综合决策结论：</b>787-9 与 A350-900 在航程、利润率与环保性能上几乎旗鼓相当，但 United Airlines 已运营 787 系列，具备显著的机组交叉资格 (CCQ) 与维修共通性优势，且机队总投资更低、无需 \(100\;\text{M USD}\) 新机型转化培训成本，因此 <b>Boeing 787-9</b> 是最均衡务实的选择；A380 因载客过剩导致客座率偏低、单位碳排高、尾流拖累枢纽跑道容量且无法执飞 EWR–HKG，在经济性与运行灵活性上均处于劣势。</p>
+    </details>
+  </article>
+
+  <article class="task" id="summary-2" data-track="summary">
+    <h3><span class="tno">考前速查</span>期末考试规则、单位换算与高频计算陷阱</h3>
+    <div class="tmeta">
+      <span class="badge base">考试必看</span>
+      <a class="cn-ref" href="course-notes.html#appA">公式速查</a>
+      <a class="cn-ref" href="course-notes.html#appC">缩写与符号</a>
+    </div>
+    <div class="q">
+      <p><b>Exam Hints and Rules (Ex 6 Slide 61):</b> Only non-programmable calculator allowed; reading time before exam starts; surplus points possible; skip stuck questions; always include units; make calculation steps explicit ("we do not interpret answers").</p>
+    </div>
+    <details class="sol" open>
+      <summary>查看高频换算常数与易错点清单</summary>
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>类别</th><th>必须熟记的参数 / 换算</th><th>常见易错点提醒</th></tr></thead>
+        <tbody>
+          <tr><td>标准大气与气体常数</td><td>\(T_0 = 288.15\;\text{K}\)、\(\rho_0 = 1.225\;\text{kg/m}^3\)、\(\kappa = 1.4\)、\(R_s = 287.05\;\text{J/(kg}\cdot\text{K)}\)、\(g = 9.81\;\text{m/s}^2\)</td><td>温度务必换算为开尔文 \(\text{K}\) 再代声速公式</td></tr>
+          <tr><td>航程与速度单位</td><td>\(1\;\text{NM} = 1.852\;\text{km}\)、\(1\;\text{kt} = 1.852\;\text{km/h} = \frac{1.852}{3.6}\;\text{m/s}\)、\(1\;\text{ft} = 0.3048\;\text{m}\)</td><td>Ex 4 IOC 的 RPM/ASM 用海里 \(\text{NM}\)，Ex 2/3/6 的 RPK/ASK 用千米 \(\text{km}\)</td></tr>
+          <tr><td>时间格式陷阱</td><td>\(9\text{:}25\;\text{h} = 9.4167\;\text{h}\)、\(1\text{:}15\;\text{h} = 1.25\;\text{h}\)</td><td>区分冒号 "时:分" 与小数小时，不要直接把 \(9\text{:}25\) 当成 \(9.25\)</td></tr>
+          <tr><td>Breguet 逆推方向</td><td>由 \(LW \rightarrow m_2 = LW/0.98 \rightarrow C_L \rightarrow m_1 \rightarrow m_0 = m_1/0.97\)</td><td>起飞质量未知，必须从着陆端逆向推算；\(R_C\) 用米、\(v_C\) 用 \(\text{m/s}\)</td></tr>
+          <tr><td>尾流间隔速度与临界点</td><td>Closing 看入口，Opening 看 FAF (\(9\;\text{NM}\))；时间间隔永远除以<b>后机</b>速度</td><td>不要把 \(v_{\text{lead}}\) 误当成 \(t_{\text{sep}}\) 的分母；\(n\) 架飞机有 \((n-1)\) 个间隔</td></tr>
+          <tr><td>噪声计算</td><td>\(h_{\text{ref}} = 120\;\text{m} = 393.7\;\text{ft}\)，高度用相对地面高度 (AGL = 航高 - 测点海拔)</td><td>注意测点在下滑道上还是平飞切入前 (\(x_{\text{TOD}} \approx 11\;\text{NM}\))</td></tr>
+        </tbody>
+      </table></div>
+    </details>
+  </article>
+</section>

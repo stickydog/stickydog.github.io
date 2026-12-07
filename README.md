@@ -61,6 +61,9 @@ mechanics/               Engineering Mechanics I (工程力学 / 静力学)
 introduction-to-aeronautics/  Introduction to Aeronautics (航空概论)
   index.html
   course-notes.html
+  exercises.html         习题与解答网页 (Exercise 1–6 全套案例、777 示例与三组解答)
+  exercises/             习题网页用到的示意图与对比曲线
+  _build/exercises/      习题网页的源文件：改 src/*.html 后在该目录运行 npm install && npm run build
   lectures/              课件 Lecture 1–7 (PDF)
 ```
 

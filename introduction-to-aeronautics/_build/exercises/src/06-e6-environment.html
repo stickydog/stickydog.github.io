@@ -1,0 +1,192 @@
+<section class="set" id="e6" data-short="Exercise 6 · 环境影响">
+  <h2 class="set-title"><span class="set-num">Exercise 6</span>航空的环境影响 Environmental Impact of Aviation<span class="set-src">Slides 1–62 (Solved)</span></h2>
+  <p class="lead">本讲官方课件已包含 DC-10、777-200、787-9 与 A350-900 的完整解答：围绕 ICAO Annex 16 噪声合格审定 (Chapter 3 / 4 / 14 累积裕度)、距离衰减定律估算地面 EPNL、能量等效连续声压级 \(L_{\text{Aeq}}\) 日允许起降架次，以及 Jet A 燃烧碳排放指标展开，并补全 Team A380 的完整计算。</p>
+
+  <article class="task" id="e6-0" data-track="base">
+    <h3><span class="tno">理论回顾</span>噪声审定限值、距离衰减、\(L_{\text{Aeq}}\) 与碳排放</h3>
+    <div class="tmeta">
+      <span class="badge base">核心公式</span>
+      <a class="cn-ref" href="course-notes.html#ch7-1">笔记 §7.1</a>
+      <a class="cn-ref" href="course-notes.html#ch7-2">§7.2</a>
+    </div>
+    <div class="q">
+      <p><b>Core Environmental Equations (Slides 6–7, 11, 15, 28–31, 56):</b></p>
+      <p>Jet A combustion (\(C_{11}H_{21}\)): \(1\;\text{kg}\) fuel produces \(3.16\;\text{kg CO}_2\) and \(1.23\;\text{kg H}_2\text{O}\). ICAO Annex 16 Chapter 4 requires Cumulative Margin \(> 10\;\text{EPNdB}\) relative to Chapter 3 (Chapter 14 requires \(> 17\;\text{EPNdB}\) since 2018).</p>
+    </div>
+    <details class="sol" open>
+      <summary>查看噪声计算四步法与公式</summary>
+      <p><b>1. 机场社区噪声计算四步套路 (Slide 56)：</b></p>
+      <ol>
+        <li>计算航迹到测点的最小距离 (直飞正上方时距离 \(r\) 等于飞机相对测点的离地高度 \(h = h_{\text{flight,AMSL}} - \text{Elevation}_{\text{station}}\))；</li>
+        <li>用距离衰减定律估算单架次地面噪声：\(EPNL = EPNL_{\text{ref}} - 20\log_{10}\!\left(\dfrac{h}{h_{\text{ref}}}\right)\)，其中参考点高度 \(h_{\text{ref}} = 120\;\text{m} = 393.7\;\text{ft}\)；</li>
+        <li>在 \(SEL_i \approx EPNL_i\) 的一阶近似下代入日均等效连续声压级 (\(t = 86{,}400\;\text{s}\))：
+          \[
+            L_{\text{Aeq}} = 10\log_{10}\!\left[\frac{1}{t}\sum_k n_k \cdot 10^{0.1\,EPNL_k}\right]
+          \]
+        </li>
+        <li>反解在 \(L_{\text{Aeq}} \le 60\;\text{dB(A)}\) 约束下允许的日过境架次 \(n\)。</li>
+      </ol>
+      <p><b>2. 排放比较指标：</b>为消除不同机型载客量差异，统一采用每百客公里油耗与 \(\text{CO}_2\) 排放量：</p>
+      \[
+        \text{Fuel Burn per 100 PAX km} = \frac{m_{\text{fuel}}}{n_{\text{PAX}} \cdot d_{\text{avg}}} \times 100, \qquad
+        m_{\text{CO}_2} = 3.16 \cdot m_{\text{fuel}}
+      \]
+      <figure class="fig small">
+        <img src="exercises/ex6-icao-ch3-limits.png" alt="ICAO Annex 16 Chapter 3 噪声限值曲线">
+        <figcaption>图 6.1：ICAO Annex 16 Chapter 3 噪声审定限值曲线 (横轴为 MTOM [t]，纵轴为 EPNL) (Slide 19)。</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="exercises/ex6-muc-approach-profile.png" alt="MUC RWY26R 进近剖面与 Berglern、Hohenpolding 测点位置">
+        <figcaption>图 6.2：MUC RWY26R 进近下滑剖面 (\(3^\circ\) 下滑道，\(5000\;\text{ft AMSL}\) 切入)：\(x_{\text{TOD}} = 3500\;\text{ft} / \tan 3^\circ = 11\;\text{NM}\)，因此 Hohenpolding (\(12.5\;\text{NM}\)) 仍平飞于 \(5000\;\text{ft AMSL}\) (\(h = 3399\;\text{ft}\))，而 Berglern (\(4.5\;\text{NM}\)) 位于下滑道上 (\(h = 1489\;\text{ft}\)) (Slide 27)。</figcaption>
+      </figure>
+    </details>
+  </article>
+
+  <article class="task" id="e6-1" data-track="base">
+    <h3><span class="tno">777 示例</span>DC-10 与 Boeing 777-200 噪声裕度、社区影响与排放</h3>
+    <div class="tmeta">
+      <span class="badge base">777-200 官方解答</span>
+      <a class="cn-ref" href="course-notes.html#ch7-1">笔记 §7.1</a>
+      <a class="cn-ref" href="course-notes.html#ch7-2">§7.2</a>
+    </div>
+    <div class="q">
+      <p><b>DC-10 &amp; 777-200 Data (Slides 19–22):</b> DC-10 (\(MTOM=252\;\text{t}\), Lateral \(97.8\), Approach \(106.0\), Flyover \(96.8\;\text{EPNdB}\)); 777-200 (\(MTOM=298\;\text{t}\), Lateral \(96.3\), Approach \(98.8\), Flyover \(91.1\;\text{EPNdB}\), \(n_{\text{PAX}}=231\), \(m_{\text{fuel}}=69.5\;\text{t}\)). Background arrivals at Berglern: \(240\times\text{A320}\) (\(EPNL_{\text{ref}}=95.7\)) + \(25\times\text{A350}\) (\(EPNL_{\text{ref}}=96.4\)), limit \(L_{\text{Aeq}}=60\;\text{dB(A)}\).</p>
+      <ol class="parts">
+        <li>Are DC-10 and 777-200 compliant with Chapter 3/4/14 noise regulations?</li>
+        <li>Estimate EPNL from UA760 (777) approach in Berglern and Hohenpolding.</li>
+        <li>How many daily 777 overflights \(n\) are acceptable for Berglern?</li>
+        <li>Calculate fuel burn and \(\text{CO}_2\)-emissions per \(100\;\text{PAX km}\).</li>
+      </ol>
+    </div>
+    <details class="sol">
+      <summary>查看官方完整解答</summary>
+      <p><b>(a) 噪声合格审定裕度：</b></p>
+      <ul>
+        <li><b>DC-10 (3 发，\(252\;\text{t}\))</b>：三项相对 Chapter 3 裕度为 \(-1.4\) (进近超标!)、\(+3.5\)、\(+4.8\;\text{EPNdB}\)，总和 \(+6.9\;\text{EPNdB}\)。因单项进近超标且累积裕度不足 \(10\;\text{EPNdB}\) (不满足 Chapter 4)，不能在欧洲常规运营。</li>
+        <li><b>777-200 (2 发，\(298\;\text{t}\))</b>：三项裕度为 \(+6.2\) (Approach)、\(+5.6\) (Lateral)、\(+8.4\) (Flyover)，累积裕度 <b>+20.2 EPNdB</b>，满足 Chapter 3、4 (&gt; 10) 与 Chapter 14 (&gt; 17)。</li>
+      </ul>
+      <figure class="fig small">
+        <img src="exercises/ex6-noise-777.png" alt="777-200 在 ICAO Chapter 3 限值图上的噪声裕度读取">
+        <figcaption>图 6.3：Boeing 777-200 噪声裕度读图结果 (Slide 24)。</figcaption>
+      </figure>
+      <p><b>(b) 社区进近 EPNL：</b></p>
+      \[
+        EPNL_{\text{Berglern}} = 98.8 - 20\log_{10}\!\left(\frac{1489}{393.7}\right) = 87.2\;\text{EPNdB}, \qquad
+        EPNL_{\text{Hohenpolding}} = 98.8 - 20\log_{10}\!\left(\frac{3399}{393.7}\right) = 80.1\;\text{EPNdB}
+      \]
+      <p><b>(c) Berglern 日允许过境架次：</b>同理算得 Berglern 处 \(EPNL_{A320} = 84.1\;\text{dB(A)}\)、\(EPNL_{A350} = 84.8\;\text{dB(A)}\)，代入 \(t = 86{,}400\;\text{s}\) 与 \(L_{\text{Aeq}} = 60\;\text{dB(A)}\)：</p>
+      \[
+        n = \frac{1}{10^{0.1 \times 87.2}}\left(86400\cdot 10^{6.0} - 240\cdot 10^{8.41} - 25\cdot 10^{8.48}\right) \approx 33\;\text{架/天}
+      \]
+      <p><b>(d) 单位油耗与碳排放：</b></p>
+      \[
+        \text{Fuel Burn} = \frac{69{,}500\;\text{kg}}{231 \times 8068\;\text{km}} \times 100 = 3.729\;\text{kg/(100 PAX km)}, \qquad
+        m_{\text{CO}_2} = 3.16 \times 3.729 = 11.784\;\text{kg/(100 PAX km)}
+      \]
+    </details>
+  </article>
+
+  <article class="task" id="e6-2" data-track="787">
+    <h3><span class="tno">Team 787</span>Boeing 787-9 噪声裕度、社区影响与排放</h3>
+    <div class="tmeta">
+      <span class="badge t787">Team 787 官方解答</span>
+      <a class="cn-ref" href="course-notes.html#ch7-1">笔记 §7.1</a>
+      <a class="cn-ref" href="course-notes.html#ch7-2">§7.2</a>
+    </div>
+    <div class="q">
+      <p><b>787-9 Data (Slides 38–40):</b> \(MTOM = 254\;\text{t}\), Lateral \(92.7\), Approach \(97.0\), Flyover \(89.4\;\text{EPNdB}\), \(n_{\text{PAX}} = 222\), \(m_{\text{fuel}} = 48.4\;\text{t}\). Background: \(240\times\text{A320} + 25\times\text{A350}\).</p>
+      <ol class="parts">
+        <li>Cumulative noise margin for the 787-9.</li>
+        <li>Expected EPNL in Berglern and Hohenpolding.</li>
+        <li>Acceptable daily overflights \(n\) in Berglern.</li>
+        <li>Fuel burn and \(\text{CO}_2\)-emissions per \(100\;\text{PAX km}\).</li>
+      </ol>
+    </div>
+    <details class="sol">
+      <summary>查看官方完整解答</summary>
+      <p><b>(a) 累积噪声裕度：</b>\(+7.7\) (Approach) \(+ 8.6\) (Lateral) \(+ 9.2\) (Flyover) \(= \mathbf{+25.5\;EPNdB}\)，满足所有现行及下一代噪声标准。</p>
+      <figure class="fig small">
+        <img src="exercises/ex6-noise-787.png" alt="787-9 噪声裕度读图结果">
+        <figcaption>图 6.4：Boeing 787-9 噪声裕度读图结果 (Slide 46)。</figcaption>
+      </figure>
+      <p><b>(b) 社区进近 EPNL：</b>Berglern \(= 97.0 - 20\log_{10}(1489/393.7) = \mathbf{85.4\;EPNdB}\)；Hohenpolding \(= \mathbf{78.3\;EPNdB}\)。</p>
+      <p><b>(c) Berglern 日允许过境架次：</b></p>
+      \[
+        n = \frac{1}{10^{0.1 \times 85.4}}\left(86400\cdot 10^{6.0} - 240\cdot 10^{8.41} - 25\cdot 10^{8.48}\right) \approx \mathbf{49}\;\text{架/天}
+      \]
+      <p><b>(d) 单位油耗与碳排放：</b></p>
+      \[
+        \text{Fuel Burn} = \frac{48{,}400}{222 \times 8068} \times 100 = \mathbf{2.702\;\text{kg/(100 PAX km)}}, \qquad
+        m_{\text{CO}_2} = 3.16 \times 2.702 = \mathbf{8.539\;\text{kg/(100 PAX km)}}
+      \]
+    </details>
+  </article>
+
+  <article class="task" id="e6-3" data-track="a350">
+    <h3><span class="tno">Team A350</span>Airbus A350-900 噪声裕度、社区影响与排放</h3>
+    <div class="tmeta">
+      <span class="badge ta350">Team A350 官方解答</span>
+      <a class="cn-ref" href="course-notes.html#ch7-1">笔记 §7.1</a>
+      <a class="cn-ref" href="course-notes.html#ch7-2">§7.2</a>
+    </div>
+    <div class="q">
+      <p><b>A350-900 Data (Slides 38, 41–42):</b> \(MTOM = 268\;\text{t}\), Lateral \(91.6\), Approach \(96.4\), Flyover \(84.8\;\text{EPNdB}\), \(n_{\text{PAX}} = 252\), \(m_{\text{fuel}} = 55.0\;\text{t}\). Background in (c): \(240\times\text{A320}\) only (United &amp; LH both operate A350).</p>
+    </div>
+    <details class="sol">
+      <summary>查看官方完整解答</summary>
+      <p><b>(a) 累积噪声裕度：</b>\(+8.5\) (Approach) \(+ 9.9\) (Lateral) \(+ 14.1\) (Flyover) \(= \mathbf{+32.5\;EPNdB}\)。</p>
+      <figure class="fig small">
+        <img src="exercises/ex6-noise-a350.png" alt="A350-900 噪声裕度读图结果">
+        <figcaption>图 6.5：Airbus A350-900 噪声裕度读图结果 (Slide 51)。</figcaption>
+      </figure>
+      <p><b>(b) 社区进近 EPNL：</b>Berglern \(= \mathbf{84.8\;EPNdB}\)，Hohenpolding \(= \mathbf{77.7\;EPNdB}\)。</p>
+      <p><b>(c) Berglern 日允许过境架次 (背景仅 240 架 A320)：</b></p>
+      \[
+        n = \frac{1}{10^{0.1 \times 84.8}}\left(86400\cdot 10^{6.0} - 240\cdot 10^{8.41}\right) \approx \mathbf{82}\;\text{架/天}
+      \]
+      <p><b>(d) 单位油耗与碳排放：</b></p>
+      \[
+        \text{Fuel Burn} = \frac{55{,}000}{252 \times 8068} \times 100 = \mathbf{2.705\;\text{kg/(100 PAX km)}}, \qquad
+        m_{\text{CO}_2} = 3.16 \times 2.705 = \mathbf{8.548\;\text{kg/(100 PAX km)}}
+      \]
+    </details>
+  </article>
+
+  <article class="task" id="e6-4" data-track="a380">
+    <h3><span class="tno">Team A380</span>Airbus A380 噪声裕度、社区影响与排放 (补全解答)</h3>
+    <div class="tmeta">
+      <span class="badge ta380">Team A380</span>
+      <a class="cn-ref" href="course-notes.html#ch7-1">笔记 §7.1</a>
+      <a class="cn-ref" href="course-notes.html#ch7-2">§7.2</a>
+    </div>
+    <div class="q">
+      <p><b>A380 Data (Slides 43–44):</b> \(MTOM = 560\;\text{t}\) (4 engines), Lateral \(94.8\), Approach \(98.0\), Flyover \(95.2\;\text{EPNdB}\). Background in (c): \(240\times\text{A320}\) only. For (d), use \(n_{\text{PAX}} = 412\) and \(m_{\text{fuel}} = 163.5\;\text{t}\) from Exercise 3.</p>
+    </div>
+    <div class="erratum"><b>原课件标题笔误说明 (Slide 44)：</b>
+      Slide 43 为 <code>Team A380</code> (MTOM = 560 t)，但下一页 Slide 44 顶部的组名与表格左侧误写成了 <code>Team A350</code> 与 <code>Noise Level A350-900</code>。表中数值 (Lateral 94.8、Approach 98.0、Flyover 95.2 EPNdB) 实为 <b>Airbus A380</b> 的 EASA 审定数据。
+    </div>
+    <details class="sol">
+      <summary>查看补全解答与数值验算</summary>
+      <p><b>(a) 累积噪声裕度：</b>因 \(MTOM = 560\;\text{t}\) 已进入 Chapter 3 曲线的右上角水平段 (400 t 以上恒定)，4 发机型限值为 Approach \(105.0\)、Lateral \(103.0\)、Flyover (4-Engine Cut-back) \(106.0\;\text{EPNdB}\)：</p>
+      \[
+        \text{Margin} = (103.0 - 94.8) + (105.0 - 98.0) + (106.0 - 95.2) = 8.2 + 7.0 + 10.8 = \mathbf{+26.0\;EPNdB}
+      \]
+      <p>满足 Chapter 3、Chapter 4 (&gt; 10) 与 Chapter 14 (&gt; 17)。</p>
+      <p><b>(b) 社区进近 EPNL：</b></p>
+      \[
+        EPNL_{\text{Berglern}} = 98.0 - 20\log_{10}\!\left(\frac{1489}{393.7}\right) = \mathbf{86.4\;EPNdB}, \qquad
+        EPNL_{\text{Hohenpolding}} = \mathbf{79.3\;EPNdB}
+      \]
+      <p><b>(c) Berglern 日允许过境架次 (背景 240 架 A320)：</b></p>
+      \[
+        n = \frac{1}{10^{0.1 \times 86.4}}\left(86400\cdot 10^{6.0} - 240\cdot 10^{8.41}\right) \approx \mathbf{56}\;\text{架/天}
+      \]
+      <p><b>(d) 单位油耗与碳排放 (承接 Ex 3)：</b>取 \(m_{\text{fuel}} = 163.51\;\text{t}\)、\(n_{\text{PAX}} = 412\)：</p>
+      \[
+        \text{Fuel Burn} = \frac{163{,}510}{412 \times 8068} \times 100 = \mathbf{4.919\;\text{kg/(100 PAX km)}}, \qquad
+        m_{\text{CO}_2} = 3.16 \times 4.919 = \mathbf{15.544\;\text{kg/(100 PAX km)}}
+      \]
+      <p>受限于四发构型气动/推进代差与 81% 的偏低客座率，A380 人均碳排明显高于 787-9 与 A350-900。</p>
+    </details>
+  </article>
+</section>

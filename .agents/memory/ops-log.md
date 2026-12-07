@@ -2,6 +2,13 @@
 
 > 每次 Agent 完成资料入库、课程新增、故障修复或全站巡检后，在此文件顶部追加一条简洁记录。
 
+## 2026-12-07 · 新增航空概论 Exercise 1–6 习题与解答网页及原 PDF 归档
+
+- **新建习题集源码与构建**：新增 `introduction-to-aeronautics/_build/exercises/` (`package.json` 锁定 `katex@0.16.47`、`build.js`、`template.html`、`src/01-*.html` 至 `src/07-*.html`)，预渲染生成离线单文件 `introduction-to-aeronautics/exercises.html` (909 个 KaTeX 公式，0 错误，约 1.62 MB)，并裁剪 10 张课件原图及绘制 2 张对比曲线图 (`ex3-payload-range-compare.png`、`ex5-rcce-compare.png`) 至 `introduction-to-aeronautics/exercises/`。
+- **内容编排与跨讲核验**：按 Exercise 1–6 + 终章总对比与考试速查编排，完整覆盖 United 777-200 示例与 Team 787 / A350 / A380 三组任务 (支持顶栏 "仅看 777 + 787" 筛选与全部展开/收起)，全部数值经 Python 复算并与下游基准及 Slide 58 总表对齐；对原课件 6 处笔误与缺省假设以橙色 `.erratum` 框显式标注。
+- **隐私脱敏与 Drive 分流托管**：网页版剔除 Exercise 1 Slide 13 同学名单；对 `exercise-01.pdf` 删除第 13 页 (保留 18 页) 后连同 `exercise-02.pdf`–`exercise-06-solved.pdf` 一并上传至 Google Drive `stickydog-study-notes/courses/introduction-to-aeronautics/exercises/` 并登记于 `.agents/memory/drive-manifest.json`。
+- **站点与 CI 同步**：更新 `introduction-to-aeronautics/index.html`、`index.html`、`.github/workflows/verify.yml`、`AGENTS.md` 与 `README.md`；本地执行 `node scripts/check-site.mjs --check-builds` 通过 (`0` 错误)，并完成本地浏览器视觉与交互验收 (仅本地提交，待用户确认后推送)。
+
 ## 2026-12-04 · 修复 Verify Site CI 缺少 aerodynamics 构建依赖
 
 - **根因定位**：`.github/workflows/verify.yml` 未包含 `aerodynamics/_build/exercises` 的 `npm ci` 步骤，导致 GitHub Actions 在干净的 Ubuntu Runner 上运行 `node scripts/check-site.mjs --check-builds` 时缺少 `katex` 依赖而失败。

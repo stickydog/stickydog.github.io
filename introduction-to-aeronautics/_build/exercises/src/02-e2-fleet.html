@@ -1,0 +1,237 @@
+<section class="set" id="e2" data-short="Exercise 2 · 机队规划">
+  <h2 class="set-title"><span class="set-num">Exercise 2</span>航空需求与机队规划 Aircraft Demand and Fleet Planning<span class="set-src">Slides 1–33</span></h2>
+  <p class="lead">围绕可用座公里 (ASK)、收入客公里 (RPK)、客座率 (PLF)、轮挡时间 (BH) 与飞机日利用率 (UH) 展开，采用宏观自上而下法 (macro approach) 由历史基线外推 2027 与 2035 年机队规模、单机座位数与利用率极限。</p>
+
+  <article class="task" id="e2-0" data-track="base">
+    <h3><span class="tno">理论回顾</span>运输量指标、利用率与宏观机队规划</h3>
+    <div class="tmeta">
+      <span class="badge base">核心公式</span>
+      <a class="cn-ref" href="course-notes.html#ch2-1">笔记 §2.1</a>
+      <a class="cn-ref" href="course-notes.html#ch2-2">§2.2</a>
+    </div>
+    <div class="q">
+      <p><b>Transport Performance &amp; Utilization Metrics (Slides 5–6, 20–22):</b></p>
+      <p>Supply: Available Seats (\(AS\)) and Available Seat Kilometers (\(ASK\)). Demand: Passengers (\(PAX\)), Revenue Passenger Kilometers (\(RPK\)), and Passenger Load Factor (\(PLF\)). Block Hours (\(BH\)) equal flight time plus taxi time (if taxi time is not given, \(BH \approx t_{\text{flt}}\)).</p>
+    </div>
+    <details class="sol" open>
+      <summary>查看公式与图示梳理</summary>
+      <p><b>1. 供给与需求基本指标：</b></p>
+      \[
+        AS = \sum_{i} \left(n_{\text{ac},i} \cdot n_{\text{seats},i} \cdot n_{\text{flt},i}\right), \qquad
+        ASK = \sum_{i} \left(n_{\text{ac},i} \cdot n_{\text{seats},i} \cdot n_{\text{flt},i} \cdot d_i\right) = AS \cdot \overline{d}
+      \]
+      \[
+        RPK = \sum_{i} \left(n_{\text{ac},i} \cdot n_{\text{PAX},i} \cdot n_{\text{flt},i} \cdot d_i\right), \qquad
+        LF = \frac{RPK}{ASK} = \frac{\text{Seats sold}}{\text{Seats available}}
+      \]
+      <p><b>2. 机队日利用率 (Utilization, \(UH\)，单位 \(\text{h/day}\))：</b></p>
+      \[
+        UH = \frac{n_{\text{flt}} \cdot (BH + MH + t_{\text{turn}})}{n_{\text{ac}} \cdot 365\;\text{d}}
+      \]
+      <p>其中 \(BH = t_{\text{flt}} + t_{\text{taxi}}\) 为单班轮挡时间，\(MH\) 为单班维修时间，\(t_{\text{turn}}\) 为过站时间。本题中 "不可用时间" (not available time) 同样计入已利用时间或通过降低日可用上限反映。</p>
+      <figure class="fig">
+        <img src="exercises/ex2-macro-fleet.png" alt="宏观机队规划方法：市场增长缺口与退役缺口构成运力缺口">
+        <figcaption>图 2.1：宏观机队规划法 (Macro Approach)，总运力缺口由市场增长缺口与退役缺口共同决定 (Slide 14)。</figcaption>
+      </figure>
+    </details>
+  </article>
+
+  <article class="task" id="e2-1" data-track="base">
+    <h3><span class="tno">777 示例</span>Boeing 777-200 历史基线表现 (2016 → 2019)</h3>
+    <div class="tmeta">
+      <span class="badge base">777-200 示范</span>
+      <a class="cn-ref" href="course-notes.html#ch2-1">笔记 §2.1</a>
+      <a class="cn-ref" href="course-notes.html#ch2-2">§2.2</a>
+    </div>
+    <div class="q">
+      <p>According to data, the fleet of <b>55 Boeing 777-200</b> achieved the following performance values in 2016 while reaching a load factor of \(LF_{2016} = 83\%\): \(n_{\text{seats},777} = 268\), movements \(n_{\text{flt},2016} = 30000\), average flight distance \(d_{\text{avg}} = 8068\;\text{km}\), average flight time \(t_{\text{avg}} = 9\text{:}10\;\text{h}\), taxi time per flight \(t_{\text{taxi}} = 15\;\text{min}\), maintenance hours per flight \(MH = 1.5\;\text{h}\), turnaround hours per flight \(t_{\text{turn},2016} = 2\;\text{h}\).</p>
+      <p>Until 2019, we experienced annual air traffic (\(RPK\)) growth on the relevant routes of \(3\%\;\text{p.a.}\) while not changing the average flight distance. This growth was achieved by a reduction in turn times by \(30\;\text{min}\) as well as an increase of the load factor.</p>
+      <ol class="parts">
+        <li>What was the transport performance in 2016? How many passengers were transported in total?</li>
+        <li>What is the transport demand in 2019?</li>
+        <li>What is the target load factor in 2019 considering the values given above and a daily utilization of \(UH_{2019} = 19.5\;\text{h}\)?</li>
+      </ol>
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p><b>(a) 2016 年运输周转量与旅客总量：</b></p>
+      \[
+        ASK_{2016} = n_{\text{flt},2016} \cdot n_{\text{seats},777} \cdot d_{\text{avg}} = 30000 \times 268 \times 8068\;\text{km} = 6.4867 \times 10^{10}\;\text{seat km}
+      \]
+      \[
+        RPK_{2016} = LF_{2016} \cdot ASK_{2016} = 0.83 \times 6.4867 \times 10^{10} = 5.3839 \times 10^{10}\;\text{PAX km}
+      \]
+      \[
+        n_{\text{PAX},2016} = LF_{2016} \cdot n_{\text{flt},2016} \cdot n_{\text{seats},777} = 0.83 \times 30000 \times 268 = 6.6732 \times 10^6\;\text{PAX}
+      \]
+      <p><b>(b) 2019 年运输需求：</b>按每年 \(3\%\) 复合增长 3 年 (2016 → 2019)：</p>
+      \[
+        RPK_{2019} = RPK_{2016} \cdot (1 + 0.03)^3 = 5.3839 \times 10^{10} \times 1.092727 = 5.883 \times 10^{10}\;\text{PAX km} \approx 5.88 \times 10^{10}\;\text{PAX km}
+      \]
+      <p><b>(c) 2019 年目标客座率：</b></p>
+      <p>先计算单班轮挡时间与单班占用总时间 (过站时间缩短 \(30\;\text{min} = 0.5\;\text{h}\)，即 \(t_{\text{turn},2019} = 1.5\;\text{h}\))：</p>
+      \[
+        BH_{2019} = t_{\text{avg}} + t_{\text{taxi}} = \left(9 + \frac{10}{60}\right) + \frac{15}{60} = 9\text{:}25\;\text{h} = 9.4167\;\text{h}
+      \]
+      \[
+        t_{\text{total},2019} = BH_{2019} + MH + t_{\text{turn},2019} = 9.4167 + 1.5 + 1.5 = 12.4167\;\text{h}
+      \]
+      <p>由利用率反求 2019 年全年总航班架次与供给量：</p>
+      \[
+        n_{\text{flt},2019} = \frac{UH_{2019} \cdot n_{\text{ac}} \cdot 365}{t_{\text{total},2019}} = \frac{19.5 \times 55 \times 365}{12.4167} = 31527.2 \approx 31528\;\text{flights}
+      \]
+      \[
+        ASK_{2019} = n_{\text{flt},2019} \cdot n_{\text{seats},777} \cdot d_{\text{avg}} = 31527.2 \times 268 \times 8068 = 6.8169 \times 10^{10}\;\text{seat km}
+      \]
+      \[
+        LF_{2019} = \frac{RPK_{2019}}{ASK_{2019}} = \frac{5.883 \times 10^{10}}{6.8169 \times 10^{10}} = 86.30\% \approx 86\%
+      \]
+    </details>
+    <div class="note"><span class="lbl">跨讲基准核验</span>
+      Exercise 4 第 18 页 Table 1 直接采用了此处 2019 基线结果：\(BH_{2019} = 9\text{:}25\;\text{h}\)、\(LF_{2019} = 86\%\)、\(n_{\text{flt},2019} = 31528\)、\(RPK_{2019} = 5.88 \times 10^{10}\;\text{PAX km}\)，完全吻合。注意 \(n_{\text{flt},2019}\) 为 \(31527.2\) 向上取整至 \(31528\)。
+    </div>
+  </article>
+
+  <article class="task" id="e2-2" data-track="787">
+    <h3><span class="tno">Team 787</span>Boeing 787-9 机队需求测算 (2027 &amp; 2035)</h3>
+    <div class="tmeta">
+      <span class="badge t787">Team 787</span>
+      <a class="cn-ref" href="course-notes.html#ch2-2">笔记 §2.2</a>
+    </div>
+    <div class="q">
+      <p><b>Customer Requirements (Slide 29):</b> 2022 traffic is \(80\%\) of 2019; from 2022 to 2027 recovery growth is \(5\%\;\text{p.a.}\), completing replacement of the 777 fleet with \(LF_{2027} = 86\%\) and \(UH_{2027} = 17\;\text{h/day}\) (constant distance \(8068\;\text{km}\) and flight speed). From 2027 to 2035, demand grows at \(3\%\;\text{p.a.}\) and \(LF \le 88\%\).</p>
+      <p><b>787-9 Data (Slide 30):</b> \(n_{\text{seats},787} = 257\); \(MH_{2027} = 1\text{:}15\;\text{h} = 1.25\;\text{h}\), \(t_{\text{turn},2027} = 1.50\;\text{h}\); \(MH_{2035} = 1.00\;\text{h}\), \(t_{\text{turn},2035} = 1.25\;\text{h}\).</p>
+      <ol class="parts">
+        <li>What is the expected traffic performance in 2027?</li>
+        <li>How many Boeing 787-9 have to be in service in 2027 to fulfil this demand?</li>
+        <li>In long-term operation (year 2035), utilization cannot be increased above \(19\;\text{h/day}\) and new aircraft are not to be bought. How many seats have to be installed on each 787-9 in 2035 to cover the expected demand? Is that number realistic?</li>
+      </ol>
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p><b>(a) 2027 年预期运输周转量：</b></p>
+      <p>以 2019 年精算值 \(RPK_{2019} = 5.8832 \times 10^{10}\;\text{PAX km}\) (若用取整值 \(5.88 \times 10^{10}\) 则结果为 \(6.004 \times 10^{10}\)) 计算：</p>
+      \[
+        RPK_{2022} = 0.80 \cdot RPK_{2019} = 4.7065 \times 10^{10}\;\text{PAX km}
+      \]
+      \[
+        RPK_{2027} = RPK_{2022} \cdot (1.05)^5 = 4.7065 \times 10^{10} \times 1.27628 = 6.007 \times 10^{10} \approx 6.01 \times 10^{10}\;\text{PAX km}
+      \]
+      \[
+        n_{\text{PAX},2027} = \frac{RPK_{2027}}{d_{\text{avg}}} = \frac{6.007 \times 10^{10}}{8068} \approx 7{,}445{,}300\;\text{PAX} \quad (\text{Ex 4 基准为 } 7{,}445{,}500)
+      \]
+      <p><b>(b) 2027 年所需 Boeing 787-9 架数：</b></p>
+      \[
+        ASK_{2027} = \frac{RPK_{2027}}{LF_{2027}} = \frac{6.0069 \times 10^{10}}{0.86} = 6.9847 \times 10^{10}\;\text{seat km}
+      \]
+      \[
+        n_{\text{flt},787,2027} = \frac{ASK_{2027}}{n_{\text{seats},787} \cdot d_{\text{avg}}} = \frac{6.9847 \times 10^{10}}{257 \times 8068} = 33{,}686.1 \approx 33{,}687\;\text{flights}
+      \]
+      <p>单班总占用时间 \(BH + MH_{2027} + t_{\text{turn},2027} = 9.4167 + 1.25 + 1.50 = 12.1667\;\text{h}\)，因此机队规模为：</p>
+      \[
+        n_{\text{ac},787} = \frac{n_{\text{flt},787,2027} \cdot 12.1667}{17 \times 365} = 66.05 \approx 66\;\text{架}
+      \]
+      <p><b>(c) 2035 年单机所需座位数与可行性评估：</b></p>
+      \[
+        RPK_{2035} = RPK_{2027} \cdot (1.03)^8 = 6.0069 \times 10^{10} \times 1.26677 = 7.609 \times 10^{10} \approx 7.61 \times 10^{10}\;\text{PAX km}
+      \]
+      <p>取上限客座率 \(LF_{2035} = 88\%\) 与上限利用率 \(UH_{2035} = 19\;\text{h/day}\)，不增购飞机 (\(n_{\text{ac}} = 66\) 架)，单班总时间降为 \(9.4167 + 1.00 + 1.25 = 11.6667\;\text{h}\)：</p>
+      \[
+        ASK_{2035} = \frac{RPK_{2035}}{0.88} = 8.647 \times 10^{10}\;\text{seat km}, \qquad
+        n_{\text{flt},787,2035} = \frac{19 \times 66 \times 365}{11.6667} = 39{,}232.3 \approx 39{,}233\;\text{flights}
+      \]
+      \[
+        n_{\text{seats},787,2035} = \frac{ASK_{2035}}{n_{\text{flt},787,2035} \cdot d_{\text{avg}}} = \frac{8.647 \times 10^{10}}{39{,}232.3 \times 8068} = 273.18 \approx 274\;\text{座}
+      \]
+      <p><b>合理性评估：</b>由 257 座增至 274 座仅增加 <b>17 座</b> (+6.6%)。参考现代 787-9 高密度两舱或三舱构型 (通常可达 280–290+ 座，全经济/密排可达 330+ 座)，在不缩减商务舱的前提下小幅增加超级经济舱与经济舱排数在工程与适航逃生门认证上<b>完全可行</b>。</p>
+    </details>
+    <div class="note"><span class="lbl">跨讲基准核验</span>
+      Slide 58 最终对比表给出 787 采购量为 <b>66 架</b>；Exercise 4 第 27 页 Table 2 直接给出 \(n_{\text{flt},787,2027} = 33{,}687\)、\(n_{\text{flt},787,2035} = 39{,}233\)，且 2035 客舱构型为 \(48 + 29 + 197 = 274\) 座，与此处推导完全一致。
+    </div>
+  </article>
+
+  <article class="task" id="e2-3" data-track="a350">
+    <h3><span class="tno">Team A350</span>Airbus A350-900 机队需求测算 (2027 &amp; 2035)</h3>
+    <div class="tmeta">
+      <span class="badge ta350">Team A350</span>
+      <a class="cn-ref" href="course-notes.html#ch2-2">笔记 §2.2</a>
+    </div>
+    <div class="q">
+      <p><b>A350-900 Data (Slide 31):</b> \(n_{\text{seats},A350} = 293\); \(MH_{2027} = 1\text{:}30\;\text{h} = 1.50\;\text{h}\), \(t_{\text{turn},2027} = 2.00\;\text{h}\); \(MH_{2035} = 1.25\;\text{h}\), \(t_{\text{turn},2035} = 1.75\;\text{h}\).</p>
+      <ol class="parts">
+        <li>What is the expected traffic performance in 2027?</li>
+        <li>How many A350 need to be introduced until 2027?</li>
+        <li>In long-term operation (year 2035), new aircraft are not to be bought. Which utilization has to be achieved in 2035, assuming that further densification of the seating layout is not possible?</li>
+      </ol>
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p><b>(a) 2027 年预期运输周转量：</b>与全网需求相同，\(RPK_{2027} \approx 6.01 \times 10^{10}\;\text{PAX km}\)。</p>
+      <p><b>(b) 2027 年所需 Airbus A350-900 架数：</b></p>
+      \[
+        n_{\text{flt},A350,2027} = \frac{ASK_{2027}}{n_{\text{seats},A350} \cdot d_{\text{avg}}} = \frac{6.9847 \times 10^{10}}{293 \times 8068} = 29{,}547.2 \approx 29{,}548\;\text{flights}
+      \]
+      <p>单班总时间 \(9.4167 + 1.50 + 2.00 = 12.9167\;\text{h}\)：</p>
+      \[
+        n_{\text{ac},A350} = \frac{29{,}547.2 \times 12.9167}{17 \times 365} = 61.51 \rightarrow \lceil 61.51 \rceil = 62\;\text{架}
+      \]
+      <p><b>(c) 2035 年所需日利用率：</b></p>
+      <p>座位保持 \(293\) 座不变、客座率取上限 \(LF_{2035} = 88\%\)，2035 年所需航班数与单班总时间 (\(9.4167 + 1.25 + 1.75 = 12.4167\;\text{h}\)) 为：</p>
+      \[
+        n_{\text{flt},A350,2035} = \frac{7.6093 \times 10^{10} / 0.88}{293 \times 8068} = 36{,}578.8 \approx 36{,}579\;\text{flights}
+      \]
+      \[
+        UH_{2035} = \frac{36{,}578.8 \times 12.4167}{62 \times 365} = 20.07\;\text{h/day}
+      \]
+      <p><b>运营可行性提示：</b>\(20.07\;\text{h/day}\) 已经超过通常单机日利用率的物理极限 (需预留例行检查、不可用与排班缓冲，一般不超过 \(19\;\text{h/day}\))，说明若不增购飞机，A350 在 2035 年仍面临客舱加密或提高班次密度的压力 (Exercise 4 也将验证不加密时的利润水平)。</p>
+    </details>
+    <div class="note"><span class="lbl">跨讲基准核验</span>
+      Slide 58 给出 A350 采购量为 <b>62 架</b>，Exercise 4 第 27 页 Table 3 给出 \(n_{\text{flt},A350,2027} = 29{,}548\)、\(n_{\text{flt},A350,2035} = 36{,}579\)，全部精确一致。
+    </div>
+  </article>
+
+  <article class="task" id="e2-4" data-track="a380">
+    <h3><span class="tno">Team A380</span>Airbus A380 机队需求测算 (2027 &amp; 2035)</h3>
+    <div class="tmeta">
+      <span class="badge ta380">Team A380</span>
+      <a class="cn-ref" href="course-notes.html#ch2-2">笔记 §2.2</a>
+    </div>
+    <div class="q">
+      <p><b>A380 Data (Slide 32):</b> \(n_{\text{seats},A380} = 509\); \(MH_{2027} = 2\text{:}00\;\text{h}\), \(t_{\text{turn},2027} = 2.15\;\text{h}\); \(MH_{2035} = 1.50\;\text{h}\), \(t_{\text{turn},2035} = 2.00\;\text{h}\); Load factor in 2027 = \(79\%\), Load factor in 2035 = \(81\%\).</p>
+      <ol class="parts">
+        <li>What is the expected traffic performance in 2027?</li>
+        <li>How many A380 need to be introduced until 2027?</li>
+        <li>In long-term operation (year 2035), new aircraft are not to be bought. Which utilization has to be achieved in 2035, assuming that further densification of the seating layout is not possible?</li>
+      </ol>
+    </div>
+    <div class="erratum"><b>原课件笔误与格式混用说明 (Slide 32)：</b>
+      1) 表格符号与第 (b) 问原文误从 A350 页复制为 \(n_{\text{seats},A350}\) 与 "How many A350"，实际对象为 <b>A380</b>；
+      2) \(t_{\text{turn},A380,2027}\) 写为 <code>2.15 h</code> (十进制小时，而上方 \(MH\) 写为 <code>2:00 h</code>，前页 787 也把 \(1\text{:}15\;\text{h}\) 与 \(1.50\;\text{h}\) 混用)。按十进制 \(2.15\;\text{h}\) 与按 \(2\text{:}15\;\text{h} = 2.25\;\text{h}\) 均向上取整为 <b>41 架</b>，不影响整数机队结论。
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p><b>(a) 2027 年预期运输周转量：</b>\(RPK_{2027} \approx 6.01 \times 10^{10}\;\text{PAX km}\)。</p>
+      <p><b>(b) 2027 年所需 A380 架数：</b>由于超大型客机在非所有航线都能满载，本题指定 A380 客座率为 \(LF_{2027} = 79\%\)：</p>
+      \[
+        ASK_{A380,2027} = \frac{6.0069 \times 10^{10}}{0.79} = 7.6036 \times 10^{10}\;\text{seat km}
+      \]
+      \[
+        n_{\text{flt},A380,2027} = \frac{7.6036 \times 10^{10}}{509 \times 8068} = 18{,}515.6 \approx 18{,}516\;\text{flights}
+      \]
+      <p>按十进制 \(t_{\text{turn},2027} = 2.15\;\text{h}\)，单班总时间 \(9.4167 + 2.00 + 2.15 = 13.5667\;\text{h}\)：</p>
+      \[
+        n_{\text{ac},A380} = \frac{18{,}515.6 \times 13.5667}{17 \times 365} = 40.48 \rightarrow \lceil 40.48 \rceil = 41\;\text{架}
+      \]
+      <p>(若按 \(2\text{:}15\;\text{h} = 2.25\;\text{h}\) 计，得 \(40.78\) 架，同样向上取整为 41 架。)</p>
+      <p><b>(c) 2035 年所需日利用率：</b></p>
+      <p>2035 年客座率提升至 \(LF_{2035} = 81\%\)，单班总时间 \(9.4167 + 1.50 + 2.00 = 12.9167\;\text{h}\)，取 \(n_{\text{ac}} = 41\) 架：</p>
+      \[
+        n_{\text{flt},A380,2035} = \frac{7.6093 \times 10^{10} / 0.81}{509 \times 8068} = 22{,}875.9 \approx 22{,}876\;\text{flights}
+      \]
+      \[
+        UH_{2035} = \frac{22{,}875.9 \times 12.9167}{41 \times 365} = 19.74\;\text{h/day}
+      \]
+      <p>注意：此数值将在 Exercise 4 Table 3 留空项中直接引用。</p>
+    </details>
+  </article>
+</section>

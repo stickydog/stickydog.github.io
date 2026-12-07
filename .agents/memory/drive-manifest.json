@@ -25,6 +25,7 @@
     "flight-dynamics/handwritten": "1Wj9nxp_hbXerWBEhZ-xVNMaZWrJX3c7B",
     "flight-dynamics/tutorials": "1wVE__BwjdeihAqDn1frSKPZO2MSVOPxp",
     "introduction-to-aeronautics": "1se_9FNh0gL8tm-DGkzNsEyRVK53MDqQC",
+    "introduction-to-aeronautics/exercises": "1vGsB_5Y3g0mv0tNcaaDK007JJyEWra6m",
     "introduction-to-aeronautics/lectures": "1T1l48s5bc764Xc24yErscZTHj3-yArl6",
     "mechanics": "1UdD8OndPqSJ9czLDc5cNklIGEGI_OH0e",
     "mechanics/exam": "1MFimRayy1GTJb7_mroNTvPOxYlyd9gng",
@@ -659,6 +660,48 @@
       "size": 743282,
       "url": "https://drive.google.com/file/d/1TcQB3cHCDBXMrgkbKDgw5yEDvJ2IaYLl/view?usp=sharing",
       "folderId": "1s-jcQ96t22-FqV5bRUNMJR3RmyPTNfel"
+    },
+    "introduction-to-aeronautics/exercises/exercise-01.pdf": {
+      "id": "15piH4TtdzG7TOS6Q_SBmPVvQopfK9cI7",
+      "name": "exercise-01.pdf",
+      "size": 619636,
+      "url": "https://drive.google.com/file/d/15piH4TtdzG7TOS6Q_SBmPVvQopfK9cI7/view?usp=sharing",
+      "folderId": "1vGsB_5Y3g0mv0tNcaaDK007JJyEWra6m"
+    },
+    "introduction-to-aeronautics/exercises/exercise-02.pdf": {
+      "id": "1Fl---WbaBA4LLXrwznIGutoN67WxrdJ8",
+      "name": "exercise-02.pdf",
+      "size": 1244280,
+      "url": "https://drive.google.com/file/d/1Fl---WbaBA4LLXrwznIGutoN67WxrdJ8/view?usp=sharing",
+      "folderId": "1vGsB_5Y3g0mv0tNcaaDK007JJyEWra6m"
+    },
+    "introduction-to-aeronautics/exercises/exercise-03.pdf": {
+      "id": "1gPECxaGQy4_0XOC-JtTB10Y-wRNw_2Qo",
+      "name": "exercise-03.pdf",
+      "size": 1320612,
+      "url": "https://drive.google.com/file/d/1gPECxaGQy4_0XOC-JtTB10Y-wRNw_2Qo/view?usp=sharing",
+      "folderId": "1vGsB_5Y3g0mv0tNcaaDK007JJyEWra6m"
+    },
+    "introduction-to-aeronautics/exercises/exercise-04.pdf": {
+      "id": "1GFoIXgZ_4hI6GH9jwUhpbFvLho-js0e_",
+      "name": "exercise-04.pdf",
+      "size": 1376799,
+      "url": "https://drive.google.com/file/d/1GFoIXgZ_4hI6GH9jwUhpbFvLho-js0e_/view?usp=sharing",
+      "folderId": "1vGsB_5Y3g0mv0tNcaaDK007JJyEWra6m"
+    },
+    "introduction-to-aeronautics/exercises/exercise-05.pdf": {
+      "id": "1Jgocyky9IRcR4E4u2AAKqMvabWQ1Qrf-",
+      "name": "exercise-05.pdf",
+      "size": 1850808,
+      "url": "https://drive.google.com/file/d/1Jgocyky9IRcR4E4u2AAKqMvabWQ1Qrf-/view?usp=sharing",
+      "folderId": "1vGsB_5Y3g0mv0tNcaaDK007JJyEWra6m"
+    },
+    "introduction-to-aeronautics/exercises/exercise-06-solved.pdf": {
+      "id": "1qeGebi_BIMHx-Wfy6KwsKu-tHqaQ4MH6",
+      "name": "exercise-06-solved.pdf",
+      "size": 3207773,
+      "url": "https://drive.google.com/file/d/1qeGebi_BIMHx-Wfy6KwsKu-tHqaQ4MH6/view?usp=sharing",
+      "folderId": "1vGsB_5Y3g0mv0tNcaaDK007JJyEWra6m"
     }
   }
 }

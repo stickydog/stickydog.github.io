@@ -1,0 +1,272 @@
+<section class="set" id="e3" data-short="Exercise 3 · 性能与航程">
+  <h2 class="set-title"><span class="set-num">Exercise 3</span>飞机设计与飞行性能 Aircraft Design and Performance<span class="set-src">Slides 1–39</span></h2>
+  <p class="lead">利用国际标准大气 (ISA) 表、平飞力学平衡、各飞行阶段质量分数与 Breguet 航程/航时公式，计算平均航程 (\(8068\;\text{km}\)) 所需燃油与起飞质量，绘制有效载荷–航程图，并评估 EWR–HKG 超长航线与等待航线 (holding) 的可行性。</p>
+
+  <article class="task" id="e3-0" data-track="base">
+    <h3><span class="tno">理论回顾</span>任务剖面、Breguet 公式与 ISA 标准大气</h3>
+    <div class="tmeta">
+      <span class="badge base">核心公式与参数</span>
+      <a class="cn-ref" href="course-notes.html#ch3-3">笔记 §3.3</a>
+      <a class="cn-ref" href="course-notes.html#appA">公式速查</a>
+    </div>
+    <div class="q">
+      <p><b>Mission Mass Fractions &amp; Breguet Equations (Slides 8–10, 12, 19):</b></p>
+      <p>Horizontal equilibrium: \(L = W = m \cdot g\), \(T = D\), with \(L = \frac{1}{2}\rho v^2 S C_L\). Three-phase simplified mission: Phase 1 (Taxi &amp; Take-off/Climb) \(m_1 / m_0 = 0.97\); Phase 2 (Cruise) via Breguet equation; Phase 3 (Descent, Holding, Landing, Taxi) \(m_3 / m_2 = 0.98\). ISA MSL: \(T_0 = 288.15\;\text{K}\), \(\rho_0 = 1.225\;\text{kg/m}^3\), \(\kappa = 1.4\), \(R_s = 287.05\;\text{J/(kg}\cdot\text{K)}\), \(1\;\text{NM} = 1.852\;\text{km}\), \(1\;\text{ft} = 0.3048\;\text{m}\).</p>
+    </div>
+    <details class="sol" open>
+      <summary>查看公式、任务剖面与 ISA 参考表</summary>
+      <p><b>1. 巡航与等待航线 (holding) 的 Breguet 公式：</b></p>
+      \[
+        \frac{m_{\text{end}}}{m_{\text{begin}}} = \exp\!\left(-\frac{R_C}{v_C} \cdot g \cdot SFC \cdot \frac{C_{D,C}}{C_{L,C}}\right), \qquad
+        R = -\frac{C_L}{C_D} \cdot \frac{v}{g} \cdot \frac{1}{SFC} \cdot \ln\!\left(1 - \frac{m_{\text{fuel,cruise}}}{m_1}\right)
+      \]
+      <p>若给定等待时间 \(t_H\) 与恒定速度 \(v_H\)，则航程 \(R_H = v_H \cdot t_H\)，对应耐航 (endurance) 质量分数：</p>
+      \[
+        \frac{m_{H,\text{end}}}{m_{H,\text{begin}}} = \exp\!\left(-t_H \cdot g \cdot SFC \cdot \frac{C_{D,H}}{C_{L,H}}\right)
+      \]
+      <p><b>2. 由末段逆推起飞质量：</b>由于燃油质量消耗本身改变总重，必须从着陆质量 \(LW\) 开始逆序求解：\(LW = m_{\text{OE}} + m_{\text{PAX}} + m_{\text{cargo}} + m_{\text{reserve}}\)，依次求 \(m_2 = LW / 0.98\)、\(C_{L,C}\)、\(m_1\) 与 \(m_0 = m_1 / 0.97\)。Slide 16 给出的制造商标准单名旅客含行李质量为 \(95\text{–}100\;\text{kg}\) (下文基准取 \(95\;\text{kg/PAX}\))。</p>
+      <figure class="fig">
+        <img src="exercises/ex3-mission-profile.png" alt="三段简化飞行任务剖面与质量分数：起飞爬升 0.97、巡航至 FL390、下降着陆 0.98">
+        <figcaption>图 3.1：习题标准简化任务剖面，巡航末段高度为 FL390 (\(39000\;\text{ft}\)) (Slide 12)。</figcaption>
+      </figure>
+      <figure class="fig small">
+        <img src="exercises/ex3-isa-table.png" alt="国际标准大气 ISA 查表数据，含 FL390 与 FL100 参数">
+        <figcaption>图 3.2：国际标准大气 (ISA) 查表参考。常用点：FL390 时 \(T = -56.5^\circ\text{C} = 216.65\;\text{K}\)、\(\sigma = 0.2583\) (\(\rho = 0.316\;\text{kg/m}^3\))；FL100 时 \(\sigma = 0.7385\) (\(\rho = 0.905\;\text{kg/m}^3\)) (Slide 14)。</figcaption>
+      </figure>
+    </details>
+  </article>
+
+  <article class="task" id="e3-1" data-track="base">
+    <h3><span class="tno">777 示例</span>Boeing 777-200 任务燃油与有效载荷–航程图</h3>
+    <div class="tmeta">
+      <span class="badge base">777-200 示范</span>
+      <a class="cn-ref" href="course-notes.html#ch3-3">笔记 §3.3</a>
+    </div>
+    <div class="q">
+      <p><b>777-200 Data (Slides 13–14):</b> Average mission in 2022 (\(d = 8068\;\text{km}\)), \(n_{\text{seats},777} = 268\), \(LF_{2022} = 86\%\), \(m_{\text{cargo}} = 5\;\text{t}\), \(m_{\text{OE}} = 138\;\text{t}\), \(S = 427.8\;\text{m}^2\), \(C_{D,C} = 0.02623\), \(SFC = 1.45\times 10^{-5}\;\text{kg/(N}\cdot\text{s)}\), \(m_{\text{TOW}} = 298\;\text{t}\), \(m_{\text{fuel,max}} = 137\;\text{t}\), \(m_{\text{pl,max}} = 57\;\text{t}\).</p>
+      <ol class="parts">
+        <li>Please calculate the Landing Weight \(LW\), assuming that after landing \(5\;\text{t}\) of fuel remain onboard (reserve). Also calculate the weight at the end of the cruise phase.</li>
+        <li>Please calculate the fuel mass required for the mission and the take-off mass. During the cruise the altitude may be assumed as being adjusted to keep the aerodynamic coefficients and the Mach number constant at their optimum values. At the end of the cruise phase the aircraft is at FL390 at a speed of \(M = 0.84\).</li>
+        <li>Please draw the payload-range diagram for the 777-200. Assume for the calculation of maximum ranges that the entire available fuel except for \(15\;\text{t}\) (take-off, climb, approach, landing, reserve) is used for the cruise flight only, covering the entire flight distance. Use the aerodynamic coefficients, flight speeds and the mission profile of task (b).</li>
+      </ol>
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p><b>(a) 着陆质量与巡航末质量：</b></p>
+      <p>旅客数 \(n_{\text{PAX}} = \lceil 268 \times 0.86 \rceil = 231\;\text{PAX}\) (与 Exercise 6 Table 1 一致)；按 \(95\;\text{kg/PAX}\) 计算：</p>
+      \[
+        m_{\text{PAX}} = 231 \times 95\;\text{kg} = 21.945\;\text{t}, \qquad
+        LW = m_{\text{OE}} + m_{\text{PAX}} + m_{\text{cargo}} + m_{\text{reserve}} = 138 + 21.945 + 5 + 5 = 169.95\;\text{t}
+      \]
+      \[
+        m_2 = \frac{LW}{0.98} = \frac{169.945}{0.98} = 173.41\;\text{t}
+      \]
+      <p><b>(b) 巡航速度、升力系数与任务耗油量：</b></p>
+      <p>由 ISA 表查得 FL390 处 \(T_C = 216.65\;\text{K}\)，\(\rho_C = 0.2583 \times 1.225 = 0.3164\;\text{kg/m}^3\) (课件简写为 \(0.316\;\text{kg/m}^3\))：</p>
+      \[
+        v_C = M \sqrt{\kappa R_s T_C} = 0.84 \sqrt{1.4 \times 287.05 \times 216.65} = 247.86\;\text{m/s} \approx 247.9\;\text{m/s}
+      \]
+      <p>由巡航末段平飞力学平衡 \(L = W_2 = m_2 g\) 求升力系数：</p>
+      \[
+        C_{L,C} = \frac{m_2 g}{\frac{1}{2}\rho_C v_C^2 S} = \frac{173{,}413 \times 9.81}{0.5 \times 0.316 \times 247.9^2 \times 427.8} = 0.4095
+      \]
+      <p>代入 Breguet 公式逆推巡航初质量 \(m_1\) 与起飞质量 \(m_0\)：</p>
+      \[
+        \frac{m_2}{m_1} = \exp\!\left(-\frac{8068 \times 10^3}{247.9} \times 9.81 \times 1.45 \times 10^{-5} \times \frac{0.02623}{0.4095}\right) = e^{-0.2966} = 0.7433
+      \]
+      \[
+        m_1 = \frac{173.41}{0.7433} = 233.29\;\text{t}, \qquad
+        m_0 = \frac{m_1}{0.97} = 240.50\;\text{t}
+      \]
+      <p>本航次实际消耗燃油 \(m_{\text{fuel,burned}} = m_0 - LW = 240.50 - 169.95 = 70.55\;\text{t}\) (若含 \(5\;\text{t}\) 备用油，则总装载油量 \(m_{\text{fuel,total}} = 75.55\;\text{t}\))。</p>
+      <p><b>(c) 有效载荷–航程图关键点：</b></p>
+      <p>先求最大零燃油质量 \(MZFM = m_{\text{OE}} + m_{\text{pl,max}} = 138 + 57 = 195\;\text{t}\)。</p>
+      <ul>
+        <li><b>最大有效载荷航程点 (MPR)</b>：飞机装满 \(57\;\text{t}\) 商载且达到 \(MTOM = 298\;\text{t}\)，可用总油 \(298 - 195 = 103\;\text{t}\)，扣除 \(15\;\text{t}\) 后巡航可用油 \(m_{\text{fuel,MPR}} = 88\;\text{t}\)，\(m_{1,\text{MPR}} = 298 \times 0.97 = 289.06\;\text{t}\)。</li>
+        <li><b>最大起飞质量与满油点 (MFR)</b>：装满油箱 \(137\;\text{t}\) 且总重达 \(MTOM = 298\;\text{t}\)，此时商载降至 \(298 - 138 - 137 = 23\;\text{t}\)，巡航可用油 \(m_{\text{fuel,MFR}} = 137 - 15 = 122\;\text{t}\)，\(m_{1,\text{MFR}} = 289.06\;\text{t} \approx 289.1\;\text{t}\)。</li>
+        <li><b>转场航程点 (Ferry Range)</b>：零商载、满油 \(137\;\text{t}\)，\(m_{1,\text{Ferry}} = (138 + 137) \times 0.97 = 266.75\;\text{t} \approx 266.8\;\text{t}\)，巡航可用油 \(122\;\text{t}\)。</li>
+      </ul>
+      <p>使用 Slide 24 隐含的 \(C_{L,C} = 0.4182\)，可得官方印刷值：\(R_{\text{MPR}} = 10{,}086\;\text{km}\)、\(R_{\text{MFR}} = 15{,}233\;\text{km}\)、\(R_{\text{Ferry}} = 16{,}984\;\text{km}\) (若严格用上步 \(C_{L,C} = 0.4095\)，对应值为 \(9{,}876 / 14{,}916 / 16{,}630\;\text{km}\))。</p>
+    </details>
+    <div class="note"><span class="lbl">跨讲基准核验</span>
+      1) Slide 24 官方印刷值为 \(R_{\text{MFR}} = 15{,}233\;\text{km}\) 与 \(R_{\text{Ferry}} = 16{,}984\;\text{km}\)；2) Exercise 6 Table 1 采用的 777 平均耗油量为 \(69.5\;\text{t}\)，对应消耗燃油 \(m_0 - LW\) 经小幅取整或 \(C_{L,C} \approx 0.418\) 所得 (以 \(C_{L,C}=0.4182\) 计为 \(69.1\;\text{t}\))，两者偏差约 \(1.5\%\)。
+    </div>
+  </article>
+
+  <article class="task" id="e3-2" data-track="787">
+    <h3><span class="tno">Team 787</span>Boeing 787-9 任务性能、等待航线与 EWR–HKG 校核</h3>
+    <div class="tmeta">
+      <span class="badge t787">Team 787</span>
+      <a class="cn-ref" href="course-notes.html#ch3-3">笔记 §3.3</a>
+    </div>
+    <div class="q">
+      <p><b>787-9 Data (Slides 33–34):</b> \(n_{\text{seats},787} = 257\), \(LF_{2027} = 86\%\), \(m_{\text{cargo}} = 5\;\text{t}\), \(m_{\text{OE}} = 129\;\text{t}\), \(S = 377\;\text{m}^2\), \(C_{D,C} = 0.02439\), \(C_{D,H} = 0.02700\), \(SFC = 1.18\times 10^{-5}\;\text{kg/(N}\cdot\text{s)}\), \(v_H = 260\;\text{kt}\), \(m_{\text{TOW}} = 254\;\text{t}\), \(m_{\text{fuel,max}} = 101.5\;\text{t}\), \(m_{\text{pl,max}} = 52.5\;\text{t}\).</p>
+      <ol class="parts">
+        <li>Calculate \(LW\) (with \(5\;\text{t}\) reserve) and weight at end of cruise \(m_2\).</li>
+        <li>Calculate required fuel mass and take-off mass for \(d = 8068\;\text{km}\) (end of cruise at FL390, \(M = 0.85\)).</li>
+        <li>Bad weather requires a holding of \(30\;\text{min}\) at FL100 (\(v_H = 260\;\text{kt}\)). Descent mass fraction \(0.98\), final approach mass fraction \(0.99\), reserve after landing \(2\;\text{t}\). How much fuel is needed? Is that in line with MTOM and tank capacity?</li>
+        <li>Draw the payload-range diagram (entire available fuel except \(15\;\text{t}\) for cruise).</li>
+        <li>Can the 787 fly EWR–HKG (\(R_C = 12955\;\text{km}\)) with minimum \(5\;\text{t}\) fuel reserve?</li>
+      </ol>
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p><b>(a) 着陆质量与巡航末质量：</b></p>
+      <p>\(n_{\text{PAX}} = \lceil 257 \times 0.86 \rceil = 222\;\text{PAX}\) (与 Exercise 6 Table 1 一致)，零燃油质量 \(ZFM = 129 + 222 \times 0.095 + 5 = 155.09\;\text{t}\)：</p>
+      \[
+        LW = 155.09 + 5 = 160.09\;\text{t}, \qquad m_2 = \frac{160.09}{0.98} = 163.36\;\text{t}
+      \]
+      <p><b>(b) 常规任务耗油与起飞质量：</b></p>
+      <p>巡航速度 \(v_C = 0.85 \sqrt{1.4 \times 287.05 \times 216.65} = 250.81\;\text{m/s}\)：</p>
+      \[
+        C_{L,C} = \frac{163{,}357 \times 9.81}{0.5 \times 0.3164 \times 250.81^2 \times 377} = 0.4271
+      \]
+      \[
+        \frac{m_2}{m_1} = \exp\!\left(-\frac{8068 \times 10^3}{250.81} \times 9.81 \times 1.18 \times 10^{-5} \times \frac{0.02439}{0.4271}\right) = e^{-0.2126} = 0.8085
+      \]
+      \[
+        m_1 = \frac{163.36}{0.8085} = 202.06\;\text{t}, \qquad m_0 = \frac{202.06}{0.97} = 208.31\;\text{t}
+      \]
+      <p>任务净耗油 \(m_{\text{fuel,burned}} = 208.31 - 160.09 = 48.22\;\text{t}\) (含 \(5\;\text{t}\) 备用油总装油 \(53.22\;\text{t}\)；与 Exercise 6 基准 \(48.4\;\text{t}\) 高度一致)。</p>
+      <p><b>(c) 含 30 min FL100 等待航线的燃油与限制校核：</b></p>
+      <p>查 ISA 表得 FL100 处 \(\sigma = 0.7385\)，\(\rho_{100} = 0.7385 \times 1.225 = 0.9047\;\text{kg/m}^3\)；\(v_H = 260 \times 1.852 / 3.6 = 133.76\;\text{m/s}\)；\(t_H = 1800\;\text{s}\)。从最终着陆逆推：</p>
+      \[
+        LW_c = 155.09 + 2 = 157.09\;\text{t}, \qquad m_{H,\text{end}} = \frac{157.09}{0.99} = 158.68\;\text{t}
+      \]
+      \[
+        C_{L,H} = \frac{158{,}677 \times 9.81}{0.5 \times 0.9047 \times 133.76^2 \times 377} = 0.5102
+      \]
+      \[
+        m_{H,\text{start}} = \frac{158.68}{\exp\!\left(-1800 \times 9.81 \times 1.18\times 10^{-5} \times \frac{0.02700}{0.5102}\right)} = \frac{158.68}{0.9890} = 160.44\;\text{t}
+      \]
+      <p>再逆推下降段 (\(0.98\)) 与巡航段：\(m_2 = 160.44 / 0.98 = 163.71\;\text{t}\)，\(C_{L,C} = 0.4281\)，得 \(m_1 = 202.39\;\text{t}\)，\(m_0 = 208.66\;\text{t}\)。</p>
+      <p>所需总装油量 (含 \(2\;\text{t}\) 备降余油) 为 \(208.66 - 155.09 = 53.57\;\text{t}\) (净消耗 \(51.57\;\text{t}\))，远低于 \(MTOM = 254\;\text{t}\) 与最大油箱容量 \(101.5\;\text{t}\)，<b>完全满足限制</b>。</p>
+      <p><b>(d) 有效载荷–航程图关键点：</b></p>
+      <p>\(MZFM = 129 + 52.5 = 181.5\;\text{t}\)；采用 (b) 问 \(C_{L,C} = 0.4271\) 与 \(v_C = 250.81\;\text{m/s}\)：</p>
+      <ul>
+        <li><b>MPR</b>：总油 \(254 - 181.5 = 72.5\;\text{t}\)，巡航油 \(57.5\;\text{t}\)，\(m_1 = 254 \times 0.97 = 246.38\;\text{t}\) → \(R_{\text{MPR}} = 10{,}084\;\text{km}\)。</li>
+        <li><b>MFR</b>：满油 \(101.5\;\text{t}\)，商载 \(254 - 129 - 101.5 = 23.5\;\text{t}\)，巡航油 \(86.5\;\text{t}\) → \(R_{\text{MFR}} = 16{,}409\;\text{km}\)。</li>
+        <li><b>Ferry</b>：\(m_1 = (129 + 101.5)\times 0.97 = 223.59\;\text{t}\)，巡航油 \(86.5\;\text{t}\) → \(R_{\text{Ferry}} = 18{,}562\;\text{km}\)。</li>
+      </ul>
+      <p><b>(e) EWR–HKG (\(12{,}955\;\text{km}\)) 可行性：</b></p>
+      <p>代入 \(R_C = 12{,}955\;\text{km}\)、\(m_2 = 163.36\;\text{t}\)、\(C_{L,C} = 0.4271\)：</p>
+      \[
+        m_1 = \frac{163.36}{\exp(-0.3414)} = 229.83\;\text{t}, \qquad
+        m_0 = \frac{229.83}{0.97} = 236.94\;\text{t} \le 254\;\text{t}
+      \]
+      <p>总装油量 \(m_{\text{fuel,total}} = 236.94 - 155.09 = 81.85\;\text{t} \le 101.5\;\text{t}\)。起飞质量与油量均有充裕余量，<b>787-9 可顺利直飞 EWR–HKG</b>。</p>
+    </details>
+  </article>
+
+  <article class="task" id="e3-3" data-track="a350">
+    <h3><span class="tno">Team A350</span>Airbus A350-900 连续爬升巡航与航程图</h3>
+    <div class="tmeta">
+      <span class="badge ta350">Team A350</span>
+      <a class="cn-ref" href="course-notes.html#ch3-3">笔记 §3.3</a>
+    </div>
+    <div class="q">
+      <p><b>A350-900 Data (Slides 35–36):</b> \(n_{\text{seats},A350} = 293\), \(LF_{2027} = 86\%\), \(m_{\text{cargo}} = 5\;\text{t}\), \(m_{\text{OE}} = 142.3\;\text{t}\), \(S = 354\;\text{m}^2\), \(C_{D,C} = 0.0285\), \(SFC = 1.23\times 10^{-5}\;\text{kg/(N}\cdot\text{s)}\), \(R_{\text{MPR}} = 10800\;\text{km}\), \(R_{\text{MFR}} = 15900\;\text{km}\), \(R_{\text{Ferry}} = 17800\;\text{km}\).</p>
+      <ol class="parts">
+        <li>Calculate \(LW\) (with \(5\;\text{t}\) reserve) and \(m_2\).</li>
+        <li>Calculate required fuel mass and take-off mass for \(d = 8068\;\text{km}\) (end of cruise at FL390, \(M = 0.85\)).</li>
+        <li>What was the initial cruise FL and initial cruise speed assuming continuous climb? (\(C_L\) and \(M\) remain constant; you may use \(p = \rho R T\)).</li>
+        <li>Draw the payload-range diagram using the given range values.</li>
+        <li>Can the A350 fly EWR–HKG (\(12955\;\text{km}\)) with minimum \(5\;\text{t}\) fuel reserve?</li>
+      </ol>
+    </div>
+    <div class="erratum"><b>数据表说明 (Slide 35)：</b>
+      Team A350 数据表直接给出了三项特征航程 (\(10800 / 15900 / 17800\;\text{km}\))，而未直接列出 \(m_{\text{TOW}}\)、\(m_{\text{fuel,max}}\) 与 \(m_{\text{pl,max}}\)。在绘制有效载荷–航程图时，可利用 Breguet 比航程常数与三个给定航程反推对应的隐含质量边界 (\(m_{\text{fuel,max}} \approx 109.1\;\text{t}\)、\(MTOM \approx 274.8\;\text{t}\)、\(m_{\text{pl,max}} \approx 49.3\;\text{t}\)) 以便与其余机型同图对比。
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p><b>(a) 着陆质量与巡航末质量：</b>\(n_{\text{PAX}} = \lceil 293 \times 0.86 \rceil = 252\;\text{PAX}\)，\(ZFM = 142.3 + 252 \times 0.095 + 5 = 171.24\;\text{t}\)：</p>
+      \[
+        LW = 171.24 + 5 = 176.24\;\text{t}, \qquad m_2 = \frac{176.24}{0.98} = 179.84\;\text{t}
+      \]
+      <p><b>(b) 巡航耗油与起飞质量：</b>\(v_C = 250.81\;\text{m/s}\)：</p>
+      \[
+        C_{L,C} = \frac{179{,}837 \times 9.81}{0.5 \times 0.3164 \times 250.81^2 \times 354} = 0.5008
+      \]
+      \[
+        \frac{m_2}{m_1} = \exp\!\left(-\frac{8068 \times 10^3}{250.81} \times 9.81 \times 1.23 \times 10^{-5} \times \frac{0.0285}{0.5008}\right) = e^{-0.2209} = 0.8018
+      \]
+      \[
+        m_1 = \frac{179.84}{0.8018} = 224.29\;\text{t}, \qquad m_0 = \frac{224.29}{0.97} = 231.23\;\text{t}
+      \]
+      <p>任务净耗油 \(m_{\text{fuel,burned}} = 231.23 - 176.24 = 54.99\;\text{t} \approx 55.0\;\text{t}\)，与 Exercise 6 Table 1 给出的 \(55.0\;\text{t}\) 完全吻合！</p>
+      <p><b>(c) 连续爬升巡航的初始高度层 FL 与初始速度：</b></p>
+      <p>在平流层 (\(h > 11\;\text{km} \approx 36{,}089\;\text{ft}\)) 内 ISA 温度恒为 \(T = 216.65\;\text{K}\)，声速恒定，故 Mach 数不变意味着<b>巡航真空速全程恒定</b>：\(v_1 = v_2 = 250.81\;\text{m/s}\) (需在下方校核 \(h_1\) 是否仍在对流层顶以上，若略低于 \(11\;\text{km}\) 需取对流层气温修正)。</p>
+      <p>由 \(L = \frac{1}{2}\rho v^2 S C_L\) 与 \(v_1 = M\sqrt{\kappa R_s T}\)、\(p = \rho R_s T\) 可知 \(\frac{1}{2}\rho v^2 = \frac{\kappa}{2} p M^2\)。因 \(C_L\) 与 \(M\) 均恒定，巡航始末大气静压严格正比于飞机质量：</p>
+      \[
+        \frac{p_1}{p_2} = \frac{m_1}{m_2} = \frac{224.29}{179.84} = 1.2472 \quad \Rightarrow \quad p_1 = 1.2472 \times 197\;\text{hPa} = 245.7\;\text{hPa}
+      \]
+      <p>查 ISA 表或用等温气压公式，\(245.7\;\text{hPa}\) 处于对流层顶 (226.3 hPa @ 11 km) 以下、约 <b>34,300–34,400 ft</b> 之间 (若按表在 \(34000\;\text{ft}\) (\(250\;\text{hPa}\), \(-52.4^\circ\text{C}\)) 与 \(35000\;\text{ft}\) (\(238\;\text{hPa}\), \(-54.3^\circ\text{C}\)) 之间线性插值，得 \(h_1 \approx 34{,}360\;\text{ft} \approx \text{FL344}\))。</p>
+      <p>按该高度大气温度 \(T_1 \approx 220.1\;\text{K}\)，对应初始巡航速度 \(v_1 = 0.85\sqrt{1.4 \times 287.05 \times 220.1} = 252.8\;\text{m/s}\) (若近似留在等温层直接取 \(T_1 = 216.65\;\text{K}\)，则 \(v_1 = 250.8\;\text{m/s}\))。</p>
+      <p><b>(d) 有效载荷–航程图：</b>直接按给定三航程 \(10{,}800 / 15{,}900 / 17{,}800\;\text{km}\) 绘制，见图 3.3。</p>
+      <p><b>(e) EWR–HKG (\(12{,}955\;\text{km}\)) 可行性：</b></p>
+      <p>任务载荷 \(252 \times 0.095 + 5 = 28.94\;\text{t}\)。一方面该航程小于 \(R_{\text{MFR}} = 15{,}900\;\text{km}\) 且载荷远低于斜线包线，直接由图 3.3 可判可行；另一方面用 Breguet 验算得 \(m_0 = 264.33\;\text{t}\)，总装油 \(93.09\;\text{t}\)，均在常规 A350-900 能力包线内 (MTOM \(280\;\text{t}\) / 航程表反推边界见上)，<b>可以直飞 EWR–HKG</b>。</p>
+    </details>
+  </article>
+
+  <article class="task" id="e3-4" data-track="a380">
+    <h3><span class="tno">Team A380</span>Airbus A380 任务性能、等待航线与 EWR–HKG 校核</h3>
+    <div class="tmeta">
+      <span class="badge ta380">Team A380</span>
+      <a class="cn-ref" href="course-notes.html#ch3-3">笔记 §3.3</a>
+    </div>
+    <div class="q">
+      <p><b>A380 Data (Slides 37–38):</b> \(n_{\text{seats},A380} = 509\), \(LF_{2027} = 81\%\), \(m_{\text{cargo}} = 10\;\text{t}\), \(m_{\text{OE}} = 275.1\;\text{t}\), \(S = 846\;\text{m}^2\), \(C_{D,C} = 0.02859\), \(SFC = 1.53\times 10^{-5}\;\text{kg/(N}\cdot\text{s)}\), \(v_H = 260\;\text{kt}\), \(m_{\text{TOW}} = 561.1\;\text{t}\), \(l_{\text{fuel,max}} = 320{,}000\;\text{l}\), \(\rho_{\text{fuel}} = 800\;\text{kg/m}^3\), \(m_{\text{pl,max}} = 84.20\;\text{t}\).</p>
+      <ol class="parts">
+        <li>Calculate \(LW\) (with \(6\;\text{t}\) reserve) and \(m_2\).</li>
+        <li>Calculate required fuel mass and take-off mass for \(d = 8068\;\text{km}\) (FL390, \(M = 0.85\)).</li>
+        <li>Bad weather requires a holding of \(40\;\text{min}\) at FL100 (\(v_H = 260\;\text{kt}\)). Descent \(0.98\), final approach \(0.99\), reserve \(3\;\text{t}\). How much fuel is needed? Is that in line with MTOM and tank capacity?</li>
+        <li>Draw the payload-range diagram (entire available fuel except \(15\;\text{t}\) for cruise).</li>
+        <li>Can the A380 fly EWR–HKG (\(12955\;\text{km}\)) with minimum \(6\;\text{t}\) fuel reserve?</li>
+      </ol>
+    </div>
+    <div class="erratum"><b>原课件笔误与缺失参数说明 (Slide 37)：</b>
+      1) 表格拼写笔误 <code>Fuel Denisty</code> (应为 Fuel Density)；
+      2) 表格未给出等待航线阻力系数 \(C_{D,H}\) (787 表中单独给出了 \(C_{D,H}\))，下方第 (c) 问计算中显式采用近似 \(C_{D,H} \approx C_{D,C} = 0.02859\)。
+    </div>
+    <details class="sol">
+      <summary>查看解答与数值验算</summary>
+      <p><b>油箱容量单位换算：</b>\(m_{\text{fuel,max}} = 320{,}000\;\text{l} \times 10^{-3}\;\text{m}^3/\text{l} \times 800\;\text{kg/m}^3 = 256{,}000\;\text{kg} = 256.0\;\text{t}\)。</p>
+      <p><b>(a) 着陆质量与巡航末质量：</b>\(n_{\text{PAX}} = \lceil 509 \times 0.81 \rceil = 413\) (若四舍五入为 \(412\;\text{PAX}\)，仅差 \(0.095\;\text{t}\))；按 \(412\;\text{PAX}\) 计，\(ZFM = 275.1 + 412 \times 0.095 + 10 = 324.24\;\text{t}\)：</p>
+      \[
+        LW = 324.24 + 6 = 330.24\;\text{t}, \qquad m_2 = \frac{330.24}{0.98} = 336.98\;\text{t}
+      \]
+      <p><b>(b) 常规任务耗油与起飞质量：</b>\(v_C = 250.81\;\text{m/s}\)：</p>
+      \[
+        C_{L,C} = \frac{336{,}980 \times 9.81}{0.5 \times 0.3164 \times 250.81^2 \times 846} = 0.3927
+      \]
+      \[
+        \frac{m_2}{m_1} = \exp\!\left(-\frac{8068 \times 10^3}{250.81} \times 9.81 \times 1.53 \times 10^{-5} \times \frac{0.02859}{0.3927}\right) = e^{-0.3516} = 0.7036
+      \]
+      \[
+        m_1 = \frac{336.98}{0.7036} = 478.94\;\text{t}, \qquad m_0 = \frac{478.94}{0.97} = 493.75\;\text{t}
+      \]
+      <p>任务净耗油 \(m_{\text{fuel,burned}} = 493.75 - 330.24 = 163.51\;\text{t}\) (含 \(6\;\text{t}\) 备油总装油 \(169.51\;\text{t}\))。</p>
+      <p><b>(c) 含 40 min FL100 等待航线的燃油校核：</b></p>
+      <p>取 \(t_H = 2400\;\text{s}\)、\(\rho_{100} = 0.9047\;\text{kg/m}^3\)、\(v_H = 133.76\;\text{m/s}\)、近似 \(C_{D,H} \approx 0.02859\)：</p>
+      \[
+        LW_c = 324.24 + 3 = 327.24\;\text{t}, \qquad m_{H,\text{end}} = \frac{327.24}{0.99} = 330.55\;\text{t}, \qquad C_{L,H} = 0.4737
+      \]
+      \[
+        m_{H,\text{start}} = \frac{330.55}{\exp(-2400 \times 9.81 \times 1.53 \times 10^{-5} \times \frac{0.02859}{0.4737})} = \frac{330.55}{0.9785} = 337.82\;\text{t}
+      \]
+      <p>进而 \(m_2 = 344.71\;\text{t}\)、\(C_{L,C} = 0.4017\)、\(m_1 = 486.08\;\text{t}\)、\(m_0 = 501.11\;\text{t} \le 561.1\;\text{t}\)。总装油量 \(176.87\;\text{t} \le 256.0\;\text{t}\)，<b>满足限制</b>。</p>
+      <p><b>(d) 有效载荷–航程图：</b>\(MZFM = 275.1 + 84.20 = 359.30\;\text{t}\)；采用 \(C_{L,C} = 0.3927\)：</p>
+      <ul>
+        <li><b>MPR</b>：总油 \(561.1 - 359.3 = 201.8\;\text{t}\)，巡航油 \(186.8\;\text{t}\) → \(R_{\text{MPR}} = 9{,}648\;\text{km}\)。</li>
+        <li><b>MFR</b>：满油 \(256.0\;\text{t}\)，商载降至 \(561.1 - 275.1 - 256.0 = 30.0\;\text{t}\)，巡航油 \(241.0\;\text{t}\) → \(R_{\text{MFR}} = 13{,}422\;\text{km}\)。</li>
+        <li><b>Ferry</b>：\(m_1 = (275.1 + 256.0)\times 0.97 = 515.17\;\text{t}\)，巡航油 \(241.0\;\text{t}\) → \(R_{\text{Ferry}} = 14{,}476\;\text{km}\)。</li>
+      </ul>
+      <p><b>(e) EWR–HKG (\(12{,}955\;\text{km}\)) 可行性：</b></p>
+      <p>直接按本航次参数代入 \(R_C = 12{,}955\;\text{km}\)，得所需起飞质量 \(m_0 = 610.92\;\text{t} > 561.1\;\text{t}\) 且总装油 \(286.68\;\text{t} > 256.0\;\text{t}\)；对比图 3.3 包线，\(12{,}955\;\text{km}\) 时 A380 最大允许商载已跌破 \(40\;\text{t}\)，无法承载 \(49.1\;\text{t}\) 任务载荷。因此在本题参数下 <b>A380 无法满载该航次载荷直飞 EWR–HKG</b> (需减载约 \(12\;\text{t}\))。</p>
+      <figure class="fig wide">
+        <img src="exercises/ex3-payload-range-compare.png" alt="777-200、787-9、A350-900 与 A380 有效载荷–航程图及 EWR-HKG 航线校核">
+        <figcaption>图 3.3：四款机型有效载荷–航程包线与 EWR–HKG (\(12{,}955\;\text{km}\)) 航线校核，787-9 与 A350-900 均位于包线内，A380 超出包线。</figcaption>
+      </figure>
+    </details>
+  </article>
+</section>

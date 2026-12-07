@@ -25,7 +25,7 @@
 |---|---|---|
 | `index.html`、各课程 `index.html`、`404.html` (导航页) | 手写，共用 `assets/site.css` | 全部规则 |
 | `*/course-notes.html` (课程笔记) | 单文件：内嵌 CSS/JS、KaTeX 预渲染、图片 base64 内嵌 | 全部规则 |
-| `aerodynamics/exercises.html`、`structure-material/exercises.html`、`flight-dynamics/exercises.html` (习题页) | **构建产物**，源文件在各自的 `_build/exercises/` | 全部规则，但只改源文件 (见第八节) |
+| `aerodynamics/exercises.html`、`structure-material/exercises.html`、`flight-dynamics/exercises.html`、`introduction-to-aeronautics/exercises.html` (习题页) | **构建产物**，源文件在各自的 `_build/exercises/` | 全部规则，但只改源文件 (见第八节) |
 | `structure-material/truss-stiffness-animation.html` (交互演示) | 手写单文件，自有样式，公式用 MathJax | 术语、文字排版、`<head>` 要求、返回首页链接；样式与公式引擎例外 |
 | `aerodynamics/notebooks/*.html` | Jupyter 导出，正文为英文 | **不改原英文正文**；允许补充 `<head>` 元信息与顶部 `.site-crumb` 返回导航，交互组件失效时允许重导静态图版 |
 | PDF、`.m`、`.mat`、`.txt`、`.zip`、`.pptx`、`.ipynb`、图片 | 原始资料 | 原样保存，不改内容 |
