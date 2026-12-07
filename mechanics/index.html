@@ -12,7 +12,7 @@
 <main>
   <p class="crumb"><a href="../">← 首页</a></p>
   <h1>Engineering Mechanics I 工程力学</h1>
-  <p class="sub">课程笔记 · 课件 · Central Exercise 习题课 · 模拟考试</p>
+  <p class="sub">课程笔记 · 习题与解答 · 课件 · Central Exercise 习题课 · 模拟考试</p>
 
   <section>
     <h2>课程笔记 Lecture Notes</h2>
@@ -20,6 +20,16 @@
       <li><a href="course-notes.html">
         <span class="t">工程力学 I (静力学) 课程笔记</span><span class="tag">第 1–14 章</span>
         <span class="d">力与力矩 · 截面法、静定性与桁架 · 梁与刚架的内力图 · 虚功原理、势能与稳定性、摩擦 · 公式速查 / 术语表 / 模拟考试题型</span>
+      </a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>习题与解答 Exercises</h2>
+    <ul class="items">
+      <li><a href="exercises.html">
+        <span class="t">习题与解答网页</span><span class="tag">CE W3–W11 · Test Exam · 33 题</span>
+        <span class="d">Central Exercise W3–W6、W8–W11 与期末模拟考 Test Exam (LRG0010) 全套题目与解答：英文原题 + 逐步校核 + Python/SymPy 验算 + 重绘极点与内力图；手写/原卷笔误单独标注勘误；解答默认收起，支持按核心与模拟考筛选</span>
       </a></li>
     </ul>
   </section>
@@ -58,53 +68,89 @@
 
   <section>
     <h2>习题课 Central Exercise</h2>
-    <p class="note">每周习题课幻灯片，W5 起为带手写解答的版本 (PDF)</p>
+    <p class="note">每周习题课幻灯片，8 次均带手写/填写解答 (PDF)，网页版含逐步校核、Python 验算与重绘图示</p>
     <ul class="items">
-      <li><a href="https://drive.google.com/file/d/1WlEQYYjZO-_XWgd5R7c5dL1Aqv1sESxp/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="t">W3 · 力系平衡与截面法</span><span class="tag">12 页</span>
-        <span class="d">绳吊重物的汇交力系；截面法要点；带铰组合梁的支反力</span>
-      </a></li>
-      <li><a href="https://drive.google.com/file/d/1F3M1AdaK1zJCpxbhnK4AIEg2SLywU5pL/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="t">W4 · 静定性</span><span class="tag">14 页</span>
-        <span class="d">计数准则与极点准则的判定流程；极点图规则；位移图与小角度假设</span>
-      </a></li>
-      <li><a href="https://drive.google.com/file/d/1UACzhADuhd2cspS9i2rjcPm2Nw3VroLN/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="t">W5 · 桁架与分布载荷</span><span class="tag">12 页</span>
-        <span class="d">截面法 (Ritter 法) 求杆力；分段抛物线载荷的合力与作用位置</span>
-      </a></li>
-      <li><a href="https://drive.google.com/file/d/197U0IgT4Ogv3jJPXxrXrDr5ZWELUl_t5/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="t">W6 · 梁的内力图</span><span class="tag">13 页</span>
-        <span class="d">外伸梁 (均布载荷 + 集中力偶 + 斜力) 的支反力、分段积分与 N/Q/M 图；边界条件表</span>
-      </a></li>
-      <li><a href="https://drive.google.com/file/d/1m5hXcRbil2T3YiEw7dcEIaGwOkub1q8_/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="t">W8 · 零力杆与节点法</span><span class="tag">15 页</span>
-        <span class="d">零力杆三条规则；节点法与截面法求杆力</span>
-      </a></li>
-      <li><a href="https://drive.google.com/file/d/1A7M_EmvsjkJxYx9P9AMiMKSFyh854_ht/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="t">W9 · 空间结构</span><span class="tag">12 页</span>
-        <span class="d">三维支座表；空间微分关系；空间折梁的支反力与 Q<sub>y</sub>、M<sub>z</sub></span>
-      </a></li>
-      <li><a href="https://drive.google.com/file/d/1fym_ylVDjhJ9DKiW5vWO_cGXzoh30n50/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="t">W10 · 虚功原理</span><span class="tag">13 页</span>
+      <li><div class="card">
+        <span class="t">W3 · 力系平衡与截面法</span><span class="tag">12 页 · 含手写解答</span>
+        <span class="d">绳吊重物的汇交力系；截面法要点；悬臂梁与带铰组合梁的支反力 (附手写符号勘误)</span>
+        <div class="links">
+          <a href="exercises.html#w3">网页版：题目 + 解答 + 勘误</a>
+          <a href="https://drive.google.com/file/d/1WlEQYYjZO-_XWgd5R7c5dL1Aqv1sESxp/view?usp=sharing" class="alt" target="_blank" rel="noopener">原 PDF</a>
+        </div>
+      </div></li>
+      <li><div class="card">
+        <span class="t">W4 · 静定性</span><span class="tag">14 页 · 含手写解答</span>
+        <span class="d">计数准则与极点准则的判定流程；5 道组合刚体极点图 (含滑移副) 与位移图</span>
+        <div class="links">
+          <a href="exercises.html#w4">网页版：题目 + 解答 + 重绘极点图</a>
+          <a href="https://drive.google.com/file/d/1F3M1AdaK1zJCpxbhnK4AIEg2SLywU5pL/view?usp=sharing" class="alt" target="_blank" rel="noopener">原 PDF</a>
+        </div>
+      </div></li>
+      <li><div class="card">
+        <span class="t">W5 · 桁架与分布载荷</span><span class="tag">12 页 · 含手写解答</span>
+        <span class="d">截面法 (Ritter 法) 与节点法求 25 杆桁架杆力；分段抛物线载荷的合力与作用位置</span>
+        <div class="links">
+          <a href="exercises.html#w5">网页版：题目 + 解答 + 补充说明</a>
+          <a href="https://drive.google.com/file/d/1UACzhADuhd2cspS9i2rjcPm2Nw3VroLN/view?usp=sharing" class="alt" target="_blank" rel="noopener">原 PDF</a>
+        </div>
+      </div></li>
+      <li><div class="card">
+        <span class="t">W6 · 梁的内力图</span><span class="tag">13 页 · 含手写解答</span>
+        <span class="d">外伸梁与带铰复合梁的支反力、分段积分与 N/Q/M 图；边界条件表与正负号校核</span>
+        <div class="links">
+          <a href="exercises.html#w6">网页版：题目 + 解答 + 重绘内力图</a>
+          <a href="https://drive.google.com/file/d/197U0IgT4Ogv3jJPXxrXrDr5ZWELUl_t5/view?usp=sharing" class="alt" target="_blank" rel="noopener">原 PDF</a>
+        </div>
+      </div></li>
+      <li><div class="card">
+        <span class="t">W8 · 零力杆与节点法</span><span class="tag">15 页 · 含解答</span>
+        <span class="d">控制臂力矩、零力杆三条规则迭代消去、节点法与三截面法求杆力</span>
+        <div class="links">
+          <a href="exercises.html#w8">网页版：题目 + 解答 + 补充说明</a>
+          <a href="https://drive.google.com/file/d/1m5hXcRbil2T3YiEw7dcEIaGwOkub1q8_/view?usp=sharing" class="alt" target="_blank" rel="noopener">原 PDF</a>
+        </div>
+      </div></li>
+      <li><div class="card">
+        <span class="t">W9 · 空间结构</span><span class="tag">12 页 · 含手写解答</span>
+        <span class="d">三维支座表；空间微分关系；空间折梁的支反力、6 分量内力与考试作图清单</span>
+        <div class="links">
+          <a href="exercises.html#w9">网页版：题目 + 解答 + 重绘展开图</a>
+          <a href="https://drive.google.com/file/d/1A7M_EmvsjkJxYx9P9AMiMKSFyh854_ht/view?usp=sharing" class="alt" target="_blank" rel="noopener">原 PDF</a>
+        </div>
+      </div></li>
+      <li><div class="card">
+        <span class="t">W10 · 虚功原理</span><span class="tag">13 页 · 含手写解答</span>
         <span class="d">刚架的支反力 F<sup>b</sup>、M<sup>a</sup> 与内力 M<sup>m</sup>、Q<sup>p</sup>：极点图 + 位移图 + δW = 0</span>
-      </a></li>
-      <li><a href="https://drive.google.com/file/d/1QvB4DpsmCJOxeVMwPHmzXJC9q3gGxGIA/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="t">W11 · 势能、稳定性与摩擦</span><span class="tag">17 页</span>
+        <div class="links">
+          <a href="exercises.html#w10">网页版：题目 + 解答 + 极点位移图</a>
+          <a href="https://drive.google.com/file/d/1fym_ylVDjhJ9DKiW5vWO_cGXzoh30n50/view?usp=sharing" class="alt" target="_blank" rel="noopener">原 PDF</a>
+        </div>
+      </div></li>
+      <li><div class="card">
+        <span class="t">W11 · 势能、稳定性与摩擦</span><span class="tag">17 页 · 含手写解答</span>
         <span class="d">弹簧约束滑杆与扭簧杆的平衡及稳定性；钳子的静摩擦；绳摩擦 (Euler–Eytelwein)</span>
-      </a></li>
+        <div class="links">
+          <a href="exercises.html#w11">网页版：题目 + 解答 + 势能曲线</a>
+          <a href="https://drive.google.com/file/d/1QvB4DpsmCJOxeVMwPHmzXJC9q3gGxGIA/view?usp=sharing" class="alt" target="_blank" rel="noopener">原 PDF</a>
+        </div>
+      </div></li>
     </ul>
   </section>
 
   <section>
     <h2>模拟考试 Test Exam</h2>
     <ul class="items">
-      <li><a href="https://drive.google.com/file/d/1CMt6RyqFvo6HXOLAq-iXVN69g_vMjldC/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="t">Test Exam · 期末模拟</span><span class="tag">26 页 · 无解答</span>
-        <span class="d">LRG0010，90 分钟 / 90 分：桁架、平面刚架内力图、空间刚架、虚功原理、绳摩擦、力法。题型分析见笔记附录 C</span>
-      </a></li>
+      <li><div class="card">
+        <span class="t">Test Exam · 期末模拟</span><span class="tag">26 页 · 原卷无解答 (网页含自解)</span>
+        <span class="d">LRG0010，90 分钟 / 90 分：桁架、平面刚架内力图、空间刚架、虚功原理、绳摩擦、二次超静定力法。题型分析见笔记附录 C</span>
+        <div class="links">
+          <a href="exercises.html#ex">网页版：6 道大题完整自解 + 验算</a>
+          <a href="https://drive.google.com/file/d/1CMt6RyqFvo6HXOLAq-iXVN69g_vMjldC/view?usp=sharing" class="alt" target="_blank" rel="noopener">原 PDF</a>
+        </div>
+      </div></li>
     </ul>
   </section>
-  <footer>最后更新：2026-12-01 · <a href="https://github.com/stickydog/stickydog.github.io">源文件</a></footer>
+  <footer>最后更新：2026-12-07 · <a href="https://github.com/stickydog/stickydog.github.io">源文件</a></footer>
 </main>
 </body>
 </html>

@@ -1,0 +1,98 @@
+<section class="set" id="w8" data-short="W8 · 零力杆与节点法">
+  <h2 class="set-title"><span class="set-num">Central Exercise W8</span>静定稳定性、零力杆与节点法 Determinacy, Zero-Force Members and Method of Joints<span class="set-src">CE W8 · Slides 1–15</span></h2>
+  <p class="lead">辨析计数准则 (CC) 与极点准则 (PC) 对"静定/超静定"与"几何稳定/瞬变"的分工，并通过 4 道课堂快练巩固力臂求力矩、零力杆迭代消去、节点法与多截面剖切。</p>
+
+  <article class="task" id="w8-1" data-tier="std">
+    <h3><span class="tno">W8 Ex 1</span>控制臂力矩平衡与垂直力臂</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch3-1">笔记 §3.1</a>
+    </div>
+    <div class="q">
+      <p>Control arm \(AB\) is subjected to a counterclockwise moment \(M\) and held in position by cable \(AC\). Knowing that the tension in the cable is \(15\;\text{lbs}\), determine the magnitude of the moment \(M\).</p>
+      <figure class="fig small"><img src="exercises/w8-ex1.png" alt="W8 Ex 1 控制臂受拉索与力矩示意图"><figcaption>原题图 (CE W8 Slide 4)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与验算</summary>
+      <p>以固定铰 \(B\) 为坐标原点，\(A(-16,\ 20)\;\text{in.}\)，\(C(8,\ 16)\;\text{in.}\)。拉索方向矢量 \(\vec{r}_{AC} = (24,\ -4)\;\text{in.}\)，长度 \(L_{AC} = \sqrt{24^2 + (-4)^2} = \sqrt{592} \approx 24.331\;\text{in.}\)。</p>
+      <p>绳拉力矢量 \(\vec{F} = 15\cdot\frac{(24,\ -4)}{\sqrt{592}}\;\text{lbs}\)，对 \(B\) 点取矩 \(\sum M_B = 0\) (或直接用矢量叉积计算垂距 \(d_\perp\))：</p>
+      \[
+        M = |\vec{r}_{BA} \times \vec{F}| = \frac{15}{\sqrt{592}}\bigl|(-16)(-4) - (20)(24)\bigr| = \frac{15 \times 416}{\sqrt{592}} \approx 256.46\;\text{lbs}\cdot\text{in} \approx 256.5\;\text{lbs}\cdot\text{in}
+      \]
+      <figure class="fig small"><img src="exercises/w8-ex1-sol.png" alt="W8 Ex 1 官方解答图"><figcaption>官方解答：利用力线到铰 \(B\) 的垂距 \(d_\perp\) 计算力矩 (Slide 5)</figcaption></figure>
+    </details>
+  </article>
+
+  <article class="task" id="w8-2" data-tier="core">
+    <h3><span class="tno">W8 Ex 2</span>复杂桁架的零力杆迭代消去</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch7-3">笔记 §7.3</a>
+    </div>
+    <div class="q">
+      <p>Given the truss shown, eliminate all the zero-force members, and draw the remaining truss.</p>
+      <figure class="fig small"><img src="exercises/w8-ex2.png" alt="W8 Ex 2 零力杆识别原题图"><figcaption>原题图 (CE W8 Slide 6)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与验算</summary>
+      <p>按零力杆三条规则自外向内迭代消去 (共 <b>7 根</b>零力杆)：</p>
+      <ol>
+        <li><b>规则 I (无外载两杆非共线节点)</b>：节点 \(G\) 处得 \(GF = 0,\ GH = 0\)；节点 \(D\) 处得 \(DC = 0,\ DE = 0\)。</li>
+        <li><b>规则 III (无外载三杆节点且两杆共线)</b>：节点 \(B\) 处 \(AB,\ BC\) 共线 \(\implies BF = 0\)；消去 \(DC,\ DE\) 后节点 \(I\) 仍为三杆无载 (\(FI,\ IC\) 共线) \(\implies IE = 0\)。</li>
+        <li><b>规则 II (两杆节点受沿其中一杆的外载)</b>：消去 \(DE\) 与 \(IE\) 后，节点 \(E\) 仅剩水平杆 \(FE\)、竖向杆 \(EC\) 及沿 \(FE\) 方向的水平外载 \(F_E\)，故竖向杆 \(EC = 0\)！</li>
+      </ol>
+      <p>最终仅剩有效承载桁架：固定支座 \(A\)–\(H\) 支撑的三角刚性骨架 \(AH\)–\(HF\)–\(FA\)–\(AC\)–\(FC\)–\(FE\)，全部零力杆已标灰。</p>
+      <figure class="fig small"><img src="exercises/w8-ex2-sol.png" alt="W8 Ex 2 零力杆消去结果图"><figcaption>官方解答：消去 7 根零力杆后的等效承载桁架 (Slide 7)</figcaption></figure>
+    </details>
+    <div class="note"><span class="lbl">关键提醒</span>
+      <ul>
+        <li>节点 \(E\) 只有在先消去 \(DE\) 与 \(IE\) 之后才退化为两杆节点，可见零力杆识别必须<b>逐轮迭代</b>。</li>
+        <li>实际工程中，如果外载荷工况可能发生变化，零力杆<b>不能</b>从结构上物理移除 (否则某工况下会退化或变成机动体系)。</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="task" id="w8-3" data-tier="std">
+    <h3><span class="tno">W8 Ex 3</span>三角桁架的节点法求解</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch7-4">笔记 §7.4</a>
+    </div>
+    <div class="q">
+      <p>The interactive below shows a triangular truss supported by a pin at \(A\) and a roller at \(B\), and loaded at joint \(C\) by \(2\;\text{kN}\ (270^\circ)\). By using Method of Joint to calculate support reactions and internal forces.</p>
+      <figure class="fig small"><img src="exercises/w8-ex3.png" alt="W8 Ex 3 三角桁架示意图"><figcaption>原题图 (CE W8 Slide 8)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与验算</summary>
+      <p>底角 \(53.1^\circ\) 近似对应 \(3\text{–}4\text{–}5\) 直角三角形 (\(\sin 53.13^\circ = 0.8,\ \cos 53.13^\circ = 0.6\))。</p>
+      <p><b>第 1 步：支座反力。</b> 由左右对称与水平无载得 \(A_x = 0\)，\(A_y = B_y = 1.00\;\text{kN}\ (\uparrow)\)。</p>
+      <p><b>第 2 步：节点法求杆力。</b></p>
+      <ul>
+        <li>节点 \(C\)：\(\sum F_x = 0 \implies S_{AC} = S_{BC}\)；\(\sum F_y = 0:\ -2 - 2 S_{AC}\sin 53.1^\circ = 0 \implies S_{AC} = S_{BC} \approx -1.25\;\text{kN}\) (受压 C)。</li>
+        <li>节点 \(A\)：\(\sum F_x = 0:\ S_{AB} + S_{AC}\cos 53.1^\circ = 0 \implies S_{AB} = 1.25 \times 0.6 = +0.75\;\text{kN}\) (受拉 T)。</li>
+      </ul>
+      <figure class="fig small"><img src="exercises/w8-ex3-sol.png" alt="W8 Ex 3 官方解答图"><figcaption>官方解答：各杆内力与拉压状态 (Slide 9)</figcaption></figure>
+    </details>
+  </article>
+
+  <article class="task" id="w8-4" data-tier="std">
+    <h3><span class="tno">W8 Ex 4</span>三截面剖切暴露桁架内力</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch7-5">笔记 §7.5</a>
+    </div>
+    <div class="q">
+      <p>Expose the internal forces in the truss members by cutting through the truss at three locations. The known loads are shown in red, and the unknown reactions at \(F_x,\ F_y,\ A_x\), and unknown member forces are shown in blue. Assume all members are in tension.</p>
+      <figure class="fig small"><img src="exercises/w8-ex4.png" alt="W8 Ex 4 三处截面剖切桁架图"><figcaption>原题图 (CE W8 Slide 10)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看三处截面受力图</summary>
+      <p><b>(1) 整体受力图 (求支座反力 \(F_x, F_y, A_x\))：</b> 设各跨水平间距 \(w\)、高度 \(h\)，则整体平衡直接解得：\(F_y = P_B + P_D + P_E\)，对 \(A\) 取矩得 \(F_x = \frac{w P_B + 3w P_D + 4w P_E}{h}\) (向左)，\(A_x = F_x\) (向右)。</p>
+      <figure class="fig small"><img src="exercises/w8-ex4-fbd.png" alt="W8 Ex 4 整体受力图"><figcaption>整体隔离体与支座反力 (Slide 11)</figcaption></figure>
+      <p><b>(2) 三处 Ritter 截面 (均按受拉假设标出成对杆力)：</b> 截面 1 截断 \(FG,\ AG,\ AB\)；截面 2 截断 \(GH,\ GC,\ BC\)；截面 3 截断 \(GH,\ CH,\ CD\)。</p>
+      <figure class="fig small"><img src="exercises/w8-ex4-cut1.png" alt="W8 Ex 4 截面 1"><figcaption>Cut 1 (Slide 12)</figcaption></figure>
+      <figure class="fig small"><img src="exercises/w8-ex4-cut2.png" alt="W8 Ex 4 截面 2"><figcaption>Cut 2 (Slide 13)</figcaption></figure>
+      <figure class="fig small"><img src="exercises/w8-ex4-cut3.png" alt="W8 Ex 4 截面 3"><figcaption>Cut 3 (Slide 14)</figcaption></figure>
+    </details>
+  </article>
+</section>

@@ -1,0 +1,131 @@
+<section class="set" id="w10" data-short="W10 · 虚功原理">
+  <h2 class="set-title"><span class="set-num">Central Exercise W10</span>虚功原理 Principle of Virtual Work<span class="set-src">CE W10 · Slides 1–13</span></h2>
+  <p class="lead">对同一带铰直角刚架分别求解 2 个支座反力 (\(F^b,\ M^a\)) 与 2 个截面内力 (\(M^m,\ Q^p\))。严格演练"解除对应约束并显式补反力/内力 → 绘极点图 → 绘小角度虚位移图求转角关系 → 列 \(\delta W = 0\)"四步法。</p>
+
+  <article class="task" id="w10-1" data-tier="core">
+    <h3><span class="tno">W10 (1/4)</span>用虚功原理求斜支座反力 \(F^b\)</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch12-3">笔记 §12.3</a>
+      <a class="cn-ref" href="course-notes.html#ch12-5">§12.5</a>
+    </div>
+    <div class="q">
+      <p><b>We know:</b> \(p = 2\;\text{kN/m},\ M^c = 0.75\;\text{kNm}\). Geometry: \(AG = 2\;\text{m},\ GP = 1\;\text{m},\ PM = 1\;\text{m},\ MB = 2\;\text{m}\), vertical leg \(BC = 4.5\;\text{m}\); inclined roller at \(B\) has track slope \(1:2\).</p>
+      <p><b>Calculate:</b> Support reaction \(F^b\) with principle of virtual work.</p>
+      <figure class="fig"><img src="exercises/w10-ex1.png" alt="W10 刚架虚功原理原题图"><figcaption>原题图 (CE W10 Slide 5，4 个求解子目标共用此图)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与极点位移图</summary>
+      <p>先将分布载荷替换为合力：\(R_1 = 2 \times 2 = 4\;\text{kN}\) (在 \(AG\) 中点)；\(R_2 = 2 \times 4 = 8\;\text{kN}\) (在 \(GB\) 中点)；竖杆三角形载荷合力 \(R_3 = \frac{1}{2}\times 4.5 \times 2 = 4.5\;\text{kN}\) (向左，距 \(B\) 高 \(1.5\;\text{m}\))。</p>
+      <ol>
+        <li><b>使其可动：</b> 撤去 \(B\) 处斜向活动铰链，显式补出垂直于斜面 (竖直方向与水平方向分量比为 \(2:1\)) 的支座反力 \(F^b\)，其竖向分力 \(F_v^b = \frac{2}{\sqrt{5}}F^b\)。</li>
+        <li><b>极点图与虚位移图：</b> 左侧 \(AG\) 因 \(A\) 端固定不动，故右侧刚架 \(GBC\) 仅绕铰 \(G = (0,1)\) 顺时针微转 \(\delta\varphi_2\) (\(\delta\varphi_3 = \delta\varphi_2\))。各力作用点沿力方向的虚位移：
+          \(\delta u_2 = 2\,\delta\varphi_2\) (向下)、\(\delta u_3 = 1.5\,\delta\varphi_2\) (向左)、\(\delta u_{bv} = 4\,\delta\varphi_2\) (向下)、\(B\) 端水平虚位移 \(\delta u_{bH} = 0\)。</li>
+        <li><b>列虚功方程 \(\delta W = 0\)：</b>
+          \[
+            \delta W = -F_v^b\,\delta u_{bv} + R_2\,\delta u_2 - R_3\,\delta u_3 + M^c\,\delta\varphi_2 = 0
+          \]
+          \[
+            -4 F_v^b + 8(2) - 4.5(1.5) + 0.75 = 0 \implies F_v^b = \frac{16 - 6.75 + 0.75}{4} = 2.5\;\text{kN}
+          \]
+        </li>
+        <li><b>还原斜支座总反力：</b>
+          \[
+            F^b = \frac{\sqrt{5}}{2} F_v^b = \frac{5\sqrt{5}}{4}\;\text{kN} \approx 2.80\;\text{kN}
+          \]
+        </li>
+      </ol>
+      <figure class="fig"><img src="exercises/w10-sol.png" alt="W10 四问极点与虚位移图汇总"><figcaption>W10 四问极点图与虚位移图总览 (子图 (a) 对应本问 \(F^b\))</figcaption></figure>
+    </details>
+  </article>
+
+  <article class="task" id="w10-2" data-tier="std">
+    <h3><span class="tno">W10 (2/4)</span>用虚功原理求固定端力偶矩 \(M^a\)</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch12-3">笔记 §12.3</a>
+      <a class="cn-ref" href="course-notes.html#ch12-5">§12.5</a>
+    </div>
+    <div class="q">
+      <p><b>Calculate:</b> Support moment \(M^a\) with principle of virtual work.</p>
+    </div>
+    <details class="sol">
+      <summary>查看解答与验算</summary>
+      <ol>
+        <li><b>使其可动：</b> 将固定端 \(A\) 改为固定铰支座，显式补出顺时针支座反力偶 \(M^a\) (按手写假设方向)。</li>
+        <li><b>极点图与转角关系：</b> 刚体 1 (\(AG\)) 绕 \((0,1) = A\) 顺时针微转 \(\delta\varphi_1\)，刚体 2 (\(GBC\)) 绕 \((0,2) = B\) 逆时针微转 \(\delta\varphi_2\) (因其受斜向活动铰约束且铰 \(G\) 向下移动)。由铰 \(G\ (1,2)\) 竖直位移连续性：
+          \[
+            2\,\delta\varphi_1 = 4\,\delta\varphi_2 \implies \delta\varphi_1 = 2\,\delta\varphi_2
+          \]
+          各力作用点虚位移：\(\delta u_1 = 1\,\delta\varphi_1 = 2\,\delta\varphi_2\) (向下)、\(\delta u_2 = 2\,\delta\varphi_2\) (向下)、\(\delta u_3 = 1.5\,\delta\varphi_2\) (向左，与 \(R_3\) 同向)。
+        </li>
+        <li><b>列虚功方程 \(\delta W = 0\)：</b>
+          \[
+            \delta W = M^a\,\delta\varphi_1 + R_1\,\delta u_1 + R_2\,\delta u_2 + R_3\,\delta u_3 - M^c\,\delta\varphi_2 = 0
+          \]
+          \[
+            2 M^a + 4(2) + 8(2) + 4.5(1.5) - 0.75 = 0 \implies M^a = \frac{0.75 - 6.75 - 24}{2} = -15\;\text{kNm}
+          \]
+          负号表明 \(M^a\) 实际方向与假设相反，即<b>逆时针 \(15\;\text{kNm}\)</b>。
+        </li>
+      </ol>
+    </details>
+  </article>
+
+  <article class="task" id="w10-3" data-tier="std">
+    <h3><span class="tno">W10 (3/4)</span>用虚功原理求截面弯矩 \(M^m\)</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch12-4">笔记 §12.4</a>
+      <a class="cn-ref" href="course-notes.html#ch12-5">§12.5</a>
+    </div>
+    <div class="q">
+      <p><b>Calculate:</b> Internal bending moment \(M^m\) at point \(M\) with principle of virtual work.</p>
+    </div>
+    <details class="sol">
+      <summary>查看解答与验算</summary>
+      <ol>
+        <li><b>引入虚铰：</b> 在截面 \(M\) 处插入转动铰，显式标出成对正弯矩 \(M^m\) (使梁下侧受拉)；将 \(GB\) 均布载荷按 \(M\) 点拆为 \(GM\) 段合力 \(R_{21} = 4\;\text{kN}\) 与 \(MB\) 段合力 \(R_{22} = 4\;\text{kN}\)。</li>
+        <li><b>极点图与转角关系：</b> 刚体 1 (\(GM\)) 绕 \((0,1) = G\) 顺时针微转 \(\delta\varphi_1\)，刚体 2 (\(MBC\)) 绕 \((0,2) = B\) 逆时针微转 \(\delta\varphi_2\)；因 \(GM = MB = 2\;\text{m}\)，有 \(\delta\varphi_1 = \delta\varphi_2\)。</li>
+        <li><b>列虚功方程 \(\delta W = 0\)：</b> 相对转角为 \(\delta\varphi_1 + \delta\varphi_2 = 2\,\delta\varphi_1\)，两 \(M^m\) 均做负功：
+          \[
+            \delta W = -2M^m\,\delta\varphi_1 + R_{21}(1\,\delta\varphi_1) + R_{22}(1\,\delta\varphi_2) + R_3(1.5\,\delta\varphi_2) - M^c\,\delta\varphi_2 = 0
+          \]
+          \[
+            M^m = \frac{4 + 4 + 6.75 - 0.75}{2} = 7\;\text{kNm}
+          \]
+        </li>
+      </ol>
+    </details>
+  </article>
+
+  <article class="task" id="w10-4" data-tier="core">
+    <h3><span class="tno">W10 (4/4)</span>用虚功原理求截面剪力 \(Q^p\)</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch12-4">笔记 §12.4</a>
+      <a class="cn-ref" href="course-notes.html#ch12-5">§12.5</a>
+    </div>
+    <div class="q">
+      <p><b>Calculate:</b> Internal shear force \(Q^p\) at point \(P\) with principle of virtual work.</p>
+    </div>
+    <details class="sol">
+      <summary>查看解答与验算</summary>
+      <ol>
+        <li><b>引入剪力铰 (切向力铰 `||`)：</b> 在截面 \(P\) 处插入竖向平行滑移副，释放竖向错动并显式标出成对正剪力 \(Q^p\) (左段向下、右段向上)；将 \(GB\) 载荷按 \(P\) 点拆为 \(GP\) 段 \(R_{21} = 2\;\text{kN}\) 与 \(PB\) 段 \(R_{22} = 6\;\text{kN}\)。</li>
+        <li><b>极点图与转角关系：</b> 切向力铰强制左右两刚体转角相等 (\(\delta\varphi_1 = \delta\varphi_2\)，如总图子图 (d) 所示)。设 \(GP\) 顺时针微转 \(\delta\varphi_1\)，则 \(PBC\) 亦绕 \(B\) <b>顺时针</b>微转 \(\delta\varphi_2 = \delta\varphi_1\)！于是左断面下移 \(\delta u_{P,L} = 1\,\delta\varphi_1\)，右断面上移 \(\delta u_{P,R} = 3\,\delta\varphi_2 = 3\,\delta\varphi_1\)，相对错动量与各自 \(Q^p\) 同向。</li>
+        <li><b>列虚功方程 \(\delta W = 0\)：</b>
+          \[
+            \delta W = Q^p(\delta u_{P,L} + \delta u_{P,R}) + R_{21}(0.5\,\delta\varphi_1) - R_{22}(1.5\,\delta\varphi_2) - R_3(1.5\,\delta\varphi_2) + M^c\,\delta\varphi_2 = 0
+          \]
+          \[
+            4\,Q^p + 2(0.5) - 6(1.5) - 4.5(1.5) + 0.75 = 0 \implies Q^p = \frac{-1 + 9 + 6.75 - 0.75}{4} = 3.5\;\text{kN}
+          \]
+        </li>
+      </ol>
+    </details>
+    <div class="note"><span class="lbl">双法验算与手写对照</span>
+      上述 4 个结果 \(F^b = \frac{5\sqrt{5}}{4}\;\text{kN},\ M^a = -15\;\text{kNm},\ M^m = 7\;\text{kNm},\ Q^p = 3.5\;\text{kN}\) 经直接静力平衡方程复核，全部完全一致。
+    </div>
+  </article>
+</section>

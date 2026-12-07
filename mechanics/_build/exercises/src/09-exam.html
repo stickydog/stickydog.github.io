@@ -1,0 +1,370 @@
+<section class="set" id="ex" data-short="模拟考试 · Test Exam">
+  <h2 class="set-title"><span class="set-num">Test Exam (LRG0010)</span>期末模拟考试全 6 题与解答<span class="set-src">Semestrale · 90 分钟 / 90 分</span></h2>
+  <p class="lead">TUM Engineering Mechanics I 模拟卷完整 6 道大题 (原卷无官方解答)。以下每题均保留英文原题与原图，提供完整推导、重绘解答图及 Python / SymPy 独立交叉验算。</p>
+
+  <article class="task" id="ex-1" data-tier="exam">
+    <h3><span class="tno">Exam Q1</span>平面理想桁架：零力杆与指定杆力 (14 分)</h3>
+    <div class="tmeta">
+      <span class="badge self">完整自解 · Python 验算</span>
+      <a class="cn-ref" href="course-notes.html#appC-2">笔记 附录 C.2</a>
+      <a class="cn-ref" href="course-notes.html#ch7-3">§7.3</a>
+      <a class="cn-ref" href="course-notes.html#ch7-5">§7.5</a>
+    </div>
+    <div class="q">
+      <p>Given is the shown plane ideal truss made of rigid bars. It is rotatable at point \(A\) and movable at point \(B\). At point \(C\) a point load \(F\) is applied in positive \(y\)-direction. At point \(D\), a concentrated load \(\frac{3}{2}F\) is applied in the negative \(y\)-direction. Given quantities: \(a,\ F\), coordinate system \(xy\) (right-hand system).</p>
+      <ol class="parts">
+        <li>Mark clearly all zero bars of the system in the sketch. (2 Points)</li>
+        <li>Calculate the bar forces \(S_1\) and \(S_2\) in bars \(1\) and \(2\) as a result of the given load. (6 Points)</li>
+        <li>Calculate the bar force \(S_3\) in bar \(3\) as a result of the given load. (6 Points)</li>
+      </ol>
+      <figure class="fig"><img src="exercises/ex-q1.png" alt="Test Exam Q1 平面理想桁架原题图"><figcaption>原题图 (Semestrale p. 2，\(n = 16,\ b = 29,\ s = 3\))</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看完整解答与验算</summary>
+      <p><b>(a) 零力杆识别 (共 3 根)：</b></p>
+      <p>依据规则 III (无外载三杆节点且两杆共线)，下弦杆上共有 3 个未受外载的三杆中间节点，其各自连接的竖杆必为零力杆：</p>
+      <ul>
+        <li>节点 \((2a, 0)\) 处：竖杆连接 \((2a, 0)\text{–}D\) 为零力杆；</li>
+        <li>节点 \((8a, 0)\) 处：竖杆连接 \((8a, 0)\text{–}(8a, 2a)\) 为零力杆；</li>
+        <li>节点 \((10a, 0)\) 处：竖杆连接 \((10a, 0)\text{–}(10a, 2a)\) 为零力杆。</li>
+      </ul>
+      <p>注：节点 \((4a, 0)\) 汇交 4 杆、\(B\ (6a, 0)\) 有支座反力、\((6a, a)\) 汇交 4 杆，均不为零力杆；\(32 \times 32\) 全局矩阵验证恰仅此 3 根杆内力恒零。</p>
+      <p><b>整体支座反力 (先验算，各小问其实也可直接截右侧独立求解)：</b></p>
+      \[
+        \sum F_x = 0 \implies A_x = 0,\qquad
+        \sum M_A = 0:\ 6a\,B_y - 2a\left(\frac{3}{2}F\right) + 12a\,F = 0 \implies B_y = -\frac{3}{2}F\ (\downarrow)
+      \]
+      \[
+        \sum F_y = 0:\ A_y + B_y - \frac{3}{2}F + F = 0 \implies A_y = +2F\ (\uparrow)
+      \]
+      <p><b>(b) Ritter 截面 I 求 \(S_1,\ S_2\) (切过上弦杆 \((6a,2a)\text{–}(8a,2a)\)、斜杆 \(1\) 与下弦杆 \((6a,0)\text{–}(7a,0)\)；或改用节点法/两次截面直接截右侧)：</b></p>
+      <p>在 \(x \in (6a, 7a)\) 处作竖直截面 Cut I (截断上弦、杆 1、下弦)，取右侧隔离体，仅受右端 \(C\ (12a, 0)\) 向上外力 \(F\)。斜杆 1 水平跨度 \(a\)、竖直高度 \(2a\)，故倾角满足 \(\sin\alpha_1 = \frac{2}{\sqrt{5}}\)：</p>
+      \[
+        \sum F_y = 0\ (\text{Cut I 右侧}):\quad S_1\sin\alpha_1 + F = 0 \implies S_1 = -\frac{\sqrt{5}}{2}F\ (\text{受压})
+      \]
+      <p>接着在 \(x \in (7a, 8a)\) 处作截面 (截断上弦、杆 2、下弦) 或对节点 \((7a, 0)\) 列 \(\sum F_y = 0\)，因杆 1 与杆 2 倾角相同，下弦不提供竖向分量：</p>
+      \[
+        S_1\sin\alpha_1 + S_2\sin\alpha_1 = 0 \implies S_2 = -S_1 = +\frac{\sqrt{5}}{2}F\ (\text{受拉})
+      \]
+      <p><b>(c) Ritter 截面 II 与节点 \((6a, a)\) 联合求 \(S_3\)：</b></p>
+      <p>在 \(x \in (4a, 6a)\) 处作竖直截面 Cut II，截断上弦 \((4a,2a)\text{–}(6a,2a)\)、斜杆 \(3\) \((4a,2a)\text{–}(6a,a)\)、下斜杆 \((4a,0)\text{–}(6a,a)\) 与下弦 \((4a,0)\text{–}(6a,0)\) 共 4 杆，取包含 \(B\) 与 \(C\) 的右侧隔离体。各杆倾角满足 \(\sin\alpha_3 = \frac{a}{\sqrt{5}a} = \frac{1}{\sqrt{5}}\)。</p>
+      <ol>
+        <li><b>节点 \((6a, a)\) 水平平衡 (无外载)：</b> 左右两斜杆均连向左侧同一横坐标 \(x = 4a\)，竖杆与横线垂直无水平分量，故：
+          \[
+            \sum F_x = 0:\ -S_3\cos\alpha_3 - S_{\text{下斜}}\cos\alpha_3 = 0 \implies S_{\text{下斜}} = -S_3
+          \]
+        </li>
+        <li><b>Cut II 右侧隔离体竖向平衡：</b> 水平上弦与下弦均无竖向分量，仅 \(S_3\) (向左上)、\(S_{\text{下斜}}\) (向左下)、\(B_y = -\frac{3}{2}F\) 与右端载荷 \(+F\) 参与 \(\sum F_y = 0\)：
+          \[
+            \sum F_y = 0:\ S_3\sin\alpha_3 - S_{\text{下斜}}\sin\alpha_3 + B_y + F = 0 \implies 2 S_3 \cdot \frac{1}{\sqrt{5}} - \frac{3}{2}F + F = 0 \implies S_3 = +\frac{\sqrt{5}}{4}F\ (\text{受拉})
+          \]
+        </li>
+      </ol>
+      <figure class="fig"><img src="exercises/ex-q1-sol.png" alt="Test Exam Q1 零力杆与 Ritter 截面图"><figcaption>经 \(32 \times 32\) 全局矩阵验算的零力杆 (虚线) 与截面示意图</figcaption></figure>
+    </details>
+  </article>
+
+  <article class="task" id="ex-2" data-tier="exam">
+    <h3><span class="tno">Exam Q2</span>平面刚架的支反力、铰力与 \(N/Q/M\) 内力图 (16 分)</h3>
+    <div class="tmeta">
+      <span class="badge self">完整自解 · Python 验算</span>
+      <a class="cn-ref" href="course-notes.html#appC-3">笔记 附录 C.3</a>
+      <a class="cn-ref" href="course-notes.html#ch11-1">§11.1</a>
+      <a class="cn-ref" href="course-notes.html#ch10-3">§10.3</a>
+    </div>
+    <div class="q">
+      <p>Given is the shown planar rigid frame structure, which is supported at points \(A\) and \(B\) by two supports. At point \(G\) there is a moment joint. The system is loaded by two point loads \(F_1 = 2 q_0 l\) and \(F_2 = 4 q_0 l\) at point \(C\), which act in negative \(x_4\)-direction respectively negative \(z_4\)-direction, by a single moment \(M_L = q_0 l^2\) in point \(D\) as drawn as well as in the area \(x_1 \in [0, l]\) by a triangular line load in positive \(z_1\)-direction with maximum value \(q_0\) as drawn.</p>
+      <p><b>Given quantities:</b> \(l,\ q_0,\ F_1 = 2q_0 l,\ F_2 = 4l,\ M_L = q_0 l^2\), coordinate systems \(x_1 z_1,\ x_2 z_2,\ x_3 z_3,\ x_4 z_4\) (right handed systems).</p>
+      <ol class="parts">
+        <li>Draw all support and joint reactions of the system in the section cut and name them meaningfully and unambiguously. (4 Points)</li>
+        <li>Draw the internal forces of the normal force \(N\), the shear force \(Q\) and the bending moment \(M\) in the entire structure in the sketches provided. Specify the sign, zeros, maxima and minima, polynomial order, characteristic values and tangents parallel to the structure. (12 Points)</li>
+      </ol>
+      <figure class="fig"><img src="exercises/ex-q2.png" alt="Test Exam Q2 平面带铰刚架原题图"><figcaption>原题图 (Semestrale p. 6，注意 \(A\) 为竖向平行滑移支座，释放 \(z_1\) 方向位移)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看完整解答与 \(N/Q/M\) 内力图</summary>
+      <p><b>第 1 步：识别支座价数与从铰 \(G\) 分体求反力。</b></p>
+      <p>体系含 \(2\) 个刚体：\(AG\) 与 \(BCDG\) (\(3E = 6\))。\(A\) 为允许沿 \(z_1\) 滑动的 2 价平行滑移支座 (\(A_z = 0\)，仅提供水平力 \(A_x\) 与反力偶 \(M_A\))；\(B\) 为 2 价固定铰 (\(B_x,\ B_z\))；\(G\) 为 2 价转动铰 (\(G_x,\ G_z\))。总约束 \(s+i = 2+2+2 = 6\)，静定。</p>
+      <p>三角分布载荷 \(q(x_1) = q_0\left(1 - \frac{x_1}{l}\right)\) 合力 \(R_q = \frac{1}{2}q_0 l\) 作用于 \(x_1 = \frac{l}{3}\)。记 \(+x\) 向右、\(+z\) 向下，逆时针力矩为正 (\(+y\) 指向纸内)：</p>
+      <ul>
+        <li><b>体 I (\(AG\))</b>：\(A_x + G_x = 0\)；\(G_z + \frac{1}{2}q_0 l = 0 \implies G_z = -\frac{1}{2}q_0 l\) (在体 I 上实际向上，传递给体 II 的 \(-G_z = +\frac{1}{2}q_0 l\) 向下)；\(\sum M_A = M_A + G_z l + \frac{l}{3}\cdot\frac{1}{2}q_0 l = 0\)? 注意 \(\vec{r}\times\vec{F}\) 中向下力产生顺时针 (\(-y\)) 力矩，故：
+          \[
+            M_A - G_z l - \frac{1}{6}q_0 l^2 = 0 \implies M_A = -\frac{1}{3}q_0 l^2\ (\text{即实际为顺时针 }\frac{1}{3}q_0 l^2)
+          \]
+        </li>
+        <li><b>体 II (\(BCDG\))</b>：对 \(B\ (0, l)\) 取逆时针矩 (注意 \(D\) 处 \(M_L = q_0 l^2\) 箭头为顺时针)：
+          \[
+            G_x l + G_z l + 4 q_0 l^2 - q_0 l^2 = 0 \implies G_x = -G_z - 3 q_0 l = -\frac{5}{2}q_0 l
+          \]
+          回代得 \(A_x = -G_x = +\frac{5}{2}q_0 l\) (向右)，并由整体水平与竖直平衡：
+          \[
+            B_x = 2q_0 l - A_x = -\frac{1}{2}q_0 l\ (\leftarrow),\qquad
+            B_z = 4q_0 l - \frac{1}{2}q_0 l = \frac{7}{2}q_0 l\ (\text{向下})
+          \]
+        </li>
+      </ul>
+      <p><b>第 2 步：各段解析式与关键特征值 (按给定局部坐标系)：</b></p>
+      <ol>
+        <li><b>段 \(AG\ (x_1 \in [0, l])\)</b>：
+          \(N_1 = -\frac{5}{2}q_0 l\) (常值，负)；
+          \(Q_1(x_1) = -\int_0^{x_1} q_0(1 - \frac{s}{l})\,\mathrm{d}s = \frac{q_0 x_1(x_1 - 2l)}{2l}\) (二次抛物线，\(0 \to -\frac{1}{2}q_0 l\)，在 \(x_1 = l\) 处斜率为 \(0\)，即水平切线)；
+          \(M_1(x_1) = \frac{q_0(2l^3 - 3l x_1^2 + x_1^3)}{6l}\) (三次曲线，由 \(+\frac{1}{3}q_0 l^2\) 单调降至铰 \(G\) 处 \(0\)，且 \(x_1 = 0\) 处切线水平)。
+        </li>
+        <li><b>段 \(GD\ (x_2 \in [0, \sqrt{2}l])\)</b>：将体 II 在 \(G\) 处受力 \((\frac{5}{2}q_0 l,\ \frac{1}{2}q_0 l)\) 投影到 \(\vec{e}_{x2} = (\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}})\) 与 \(\vec{e}_{z2} = (-\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}})\)：
+          \(N_2 = -\frac{3\sqrt{2}}{2}q_0 l\) (常值，负)；
+          \(Q_2 = +\sqrt{2}\,q_0 l\) (常值，正)；
+          \(M_2(x_2) = \sqrt{2}\,q_0 l\, x_2\) (线性，由 \(G\) 处 \(0\) 增至 \(D\) 处 \(+2 q_0 l^2\))。
+        </li>
+        <li><b>段 \(BC\ (x_3 \in [0, l])\)</b>：
+          \(N_3 = +\frac{1}{2}q_0 l\) (常值，正)；
+          \(Q_3 = -\frac{7}{2}q_0 l\) (常值，负)；
+          \(M_3(x_3) = -\frac{7}{2}q_0 l\, x_3\) (线性，由 \(B\) 处 \(0\) 降至 \(C\) 处 \(-\frac{7}{2}q_0 l^2\))。
+        </li>
+        <li><b>段 \(CD\ (x_4 \in [0, l])\)</b>：越过 \(C\) 处 \(F_1, F_2\) 后：
+          \(N_4 = \frac{1}{2}q_0 l + 2q_0 l = +\frac{5}{2}q_0 l\) (常值，正)；
+          \(Q_4 = -\frac{7}{2}q_0 l + 4q_0 l = +\frac{1}{2}q_0 l\) (常值，正)；
+          \(M_4(x_4) = -\frac{7}{2}q_0 l^2 + \frac{1}{2}q_0 l\, x_4\) (线性，由 \(C\) 处 \(-\frac{7}{2}q_0 l^2\) 升至 \(D\) 处 \(-3 q_0 l^2\))。
+        </li>
+      </ol>
+      <p><b>节点 \(D\) 平衡校验：</b> \(M_2(\text{end}) + M_4(\text{end}) + M_L(\text{CW}) = 2q_0 l^2 + (-3q_0 l^2) + q_0 l^2 = 0\)，节点 \(D\) 力与力矩完全闭合！</p>
+      <figure class="fig"><img src="exercises/ex-q2-nqm.png" alt="Test Exam Q2 N/Q/M 内力图"><figcaption>经 Python 验算的完整 \(N / Q / M\) 内力图 (各段阶次、正负号、跳变与切线均标注)</figcaption></figure>
+    </details>
+    <div class="erratum"><b>原试卷印刷笔误 (Semestrale p. 6)：</b>题干正文写明 \(F_2 = 4 q_0 l\)，但文末 <code>Given quantities</code> 一行漏印了 \(q_0\)，误写为 \(F_2 = 4l\)。按量纲一致性显然应采用正文及图注中的 \(F_2 = 4 q_0 l\)。</div>
+  </article>
+
+  <article class="task" id="ex-3" data-tier="exam">
+    <h3><span class="tno">Exam Q3</span>三维刚架的 6 个截面内力全解 (23 分)</h3>
+    <div class="tmeta">
+      <span class="badge self">完整自解 · Python 验算</span>
+      <a class="cn-ref" href="course-notes.html#appC-4">笔记 附录 C.4</a>
+      <a class="cn-ref" href="course-notes.html#ch11-2">§11.2</a>
+    </div>
+    <div class="q">
+      <p>Given is a one-piece rigid frame shown below. It is supported at point \(B\) by a 1-value support and at point \(A\) by a 5-value support which only permits rotation about the \(x_3\)-axis. At the free end \(D\), a point load \(F = 4pr\) acts in the positive \(z_4\)-direction. Another concentrated load \(F = 4pr\) is applied at point \(G\) in the negative \(y_4\)-direction. In beam section \(BE\), a triangular distributed load with maximum value \(p\) acts in positive \(y_1\)-direction as drawn. At point \(E\), a single moment \(M = 2pr^2\) acts in negative \(x_2\)-direction. In the beam section \(CE\), a constant distributed load \(p\) acts in positive \(x_2\)-direction. Given quantities: \(r,\ p,\ F = 4pr,\ M = 2pr^2\), coordinate systems \(x_1 y_1 z_1,\ x_2 y_2 z_2,\ x_3 y_3 z_3,\ x_4 y_4 z_4\) (right handed systems).</p>
+      <p>Draw all internal forces in the entire structure in the sketches. Specify the sign, zero points, maximum and minimum points, polynomial order, characteristic values and tangents parallel to the structure. (23 Points)</p>
+      <figure class="fig"><img src="exercises/ex-q3.png" alt="Test Exam Q3 三维刚架原题图"><figcaption>原题图 (Semestrale p. 10，注意 \(B\) 为法向沿 \(z_1\) 轴的 1 价支座，\(A\) 仅释放绕 \(x_3\) 轴的转动)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看完整解答与 6 分量内力图</summary>
+      <p><b>第 1 步：建立全局坐标系并求 6 个支座反力。</b></p>
+      <p>取 \((X, Y, Z) = (x_1, y_1, z_1)\)，原点设于 \(E(0,0,0)\)，则 \(B(-2r,0,0)\)、\(C(0,2r,0)\)、\(A(0,4r,0)\)、\(G(0,2r,-r)\)、\(D(0,2r,-2r)\)。\(A\) 允许绕 \(x_3\ (+Y)\) 转动故 \(M_{AY} = 0\)；\(B\) 处方形支座板平行于 \((x_1, y_1)\) 面，仅提供沿 \(z_1\ (+Z)\) 的反力 \(B_Z\)。整体 6 个平衡方程解得：</p>
+      \[
+        B_Z = -pr,\qquad
+        A_X = 4pr,\qquad A_Y = -7pr,\qquad A_Z = pr,\qquad
+        M_{AX} = -12pr^2,\qquad M_{AY} = 0,\qquad M_{AZ} = \frac{28}{3}pr^2
+      \]
+      <p><b>第 2 步：沿题目给定的 4 个局部右手坐标系逐段求解 6 个内力分量。</b></p>
+      <div class="table-wrap"><table class="tbl">
+        <thead><tr><th>梁段与坐标</th><th>\(N\)</th><th>\(Q_y\)</th><th>\(Q_z\)</th><th>\(M_x\)</th><th>\(M_y\)</th><th>\(M_z\)</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>\(BE\)</b> (\(s\in[0,2r]\))</td>
+            <td>\(0\)</td>
+            <td>\(\frac{ps(s-4r)}{4r}\)<br>(二次：\(0 \to -pr\))</td>
+            <td>\(+pr\)<br>(常值)</td>
+            <td>\(0\)</td>
+            <td>\(+prs\)<br>(线性：\(0 \to 2pr^2\))</td>
+            <td>\(\frac{ps^2(6r-s)}{12r}\)<br>(三次：\(0 \to \frac{4}{3}pr^2\))</td>
+          </tr>
+          <tr>
+            <td><b>\(DG\)</b> (\(s\in[0,r]\))</td>
+            <td>\(0\)</td>
+            <td>\(0\)</td>
+            <td>\(-4pr\)<br>(常值)</td>
+            <td>\(0\)</td>
+            <td>\(-4prs\)<br>(线性：\(0 \to -4pr^2\))</td>
+            <td>\(0\)</td>
+          </tr>
+          <tr>
+            <td><b>\(GC\)</b> (\(s\in[r,2r]\))</td>
+            <td>\(0\)</td>
+            <td>\(+4pr\)<br>(常值)</td>
+            <td>\(-4pr\)<br>(常值)</td>
+            <td>\(0\)</td>
+            <td>\(-4prs\)<br>(线性：\(-4pr^2 \to -8pr^2\))</td>
+            <td>\(4pr(r-s)\)<br>(线性：\(0 \to -4pr^2\))</td>
+          </tr>
+          <tr>
+            <td><b>\(EC\)</b> (\(s\in[0,2r]\))</td>
+            <td>\(-p(r+s)\)<br>(线性：\(-pr \to -3pr\))</td>
+            <td>\(0\)</td>
+            <td>\(-pr\)<br>(常值)</td>
+            <td>\(+4pr^2\)<br>(常值)</td>
+            <td>\(-prs\)<br>(线性：\(0 \to -2pr^2\))</td>
+            <td>\(-\frac{4}{3}pr^2\)<br>(常值)</td>
+          </tr>
+          <tr>
+            <td><b>\(CA\)</b> (\(s\in[0,2r]\))</td>
+            <td>\(-7pr\)<br>(常值)</td>
+            <td>\(+4pr\)<br>(常值)</td>
+            <td>\(-pr\)<br>(常值)</td>
+            <td>\(0\)</td>
+            <td>\(-pr(10r+s)\)<br>(线性：\(-10pr^2 \to -12pr^2\))</td>
+            <td>\(-\frac{4}{3}pr(r+3s)\)<br>(线性：\(-\frac{4}{3}pr^2 \to -\frac{28}{3}pr^2\))</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <p><b>拐角与支座校核：</b></p>
+      <ul>
+        <li><b>拐角 \(E\)</b>：\(BE\) 端 \(M_{y1} = +2pr^2\) (沿 \(+Y\)) 与外力偶 \(M = -2pr^2\) (沿 \(-Y\)) 叠加进入 \(EC\) 段，给出 \(M_{x2} = +2pr^2 - (-2pr^2) = +4pr^2\)；\(BE\) 端 \(M_{z1} = +\frac{4}{3}pr^2\) (沿 \(+Z\)) 对应 \(z_2 = -Z\) 轴的 \(M_{z2} = -\frac{4}{3}pr^2\)。</li>
+        <li><b>节点 \(C\)</b>：\(EC\) 端扭矩 \(M_{x2} = +4pr^2\) 恰被 \(GC\) 端弯矩 \(M_{z4} = -4pr^2\) 抵消，使立柱 \(CA\) 扭矩 \(M_{x3} = 0\)，完美满足 \(A\) 端绕 \(x_3\) 自由转动 (零扭矩支座) 的边界条件。</li>
+      </ul>
+      <figure class="fig"><img src="exercises/ex-q3-sol.png" alt="Test Exam Q3 三维刚架六分量内力图"><figcaption>经 Python 验算的 Test Exam Q3 三维六分量展开内力图 (各段均检验 \(M_y' = +Q_z,\ M_z' = -Q_y\))</figcaption></figure>
+    </details>
+  </article>
+
+  <article class="task" id="ex-4" data-tier="exam">
+    <h3><span class="tno">Exam Q4</span>三体刚架系统的虚功原理求支座弯矩 \(M_{Bz}\) (14 分)</h3>
+    <div class="tmeta">
+      <span class="badge self">完整自解 · Python 验算</span>
+      <a class="cn-ref" href="course-notes.html#appC-5">笔记 附录 C.5</a>
+      <a class="cn-ref" href="course-notes.html#ch12-3">§12.3</a>
+    </div>
+    <div class="q">
+      <p>Given is the shown planar system of rigid frames and beams. Beam \(\boxed{1}\) is supported by a sliding support in point \(A\). Frame \(\boxed{2}\) is hinged to beam \(\boxed{1}\) at point \(D\) and supported by a parallel glide support at point \(B\). Beam \(\boxed{3}\) is hinged to frame \(\boxed{2}\) at point \(E\) and is also supported with a parallel glide support at point \(C\). Given quantities: \(b,\ q_0,\ F,\ M_L\), coordinate system \(xyz\) (right-hand system). The system is to be analyzed exclusively with the principle of virtual work.</p>
+      <p>Determine the support moment \(M_{Bz}\) at point \(B\). Assume the positive direction of action of the support moment \(M_{Bz}\) is the positive \(z\)-direction. (14 Points)</p>
+      <figure class="fig"><img src="exercises/ex-q4.png" alt="Test Exam Q4 虚功原理原题图"><figcaption>原题图 (Semestrale p. 15，\(+z\) 指向纸外，即逆时针为正)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看完整解答与极点位移图</summary>
+      <ol>
+        <li><b>第 1 步：解除 \(B\) 处转动约束并显式补出 \(M_{Bz}\)。</b> 将 \(B\) 处的 \(45^\circ\) 平行滑移副改为仅沿 \(45^\circ\) 斜墙滑动的铰接滑块 (仍保留法向力约束)，显式在刚体 2 上标出逆时针 (\(+z\)) 未知反力偶 \(M_{Bz}\)。</li>
+        <li><b>第 2 步：绘制极点图定位全部主极点。</b> 以 \(A\) 为坐标原点 \((0, 0)\)，则 \(D(0, 2b)\)、\(B(b, 5b)\)、\(E(4b, 4b)\)、\(C(6b, 2b)\)：
+          <ul>
+            <li><b>刚体 3 (\(EC\))</b>：\(C\) 处为竖向平行滑移副 (禁止转动，\(\delta\varphi_3 = 0\)；仅允许沿 \(y\) 平移)，故主极点 \((0, 3) = \infty_x\) (水平无穷远)，刚体 3 上所有点 (含铰 \(E\) 与加载点 \(J\)) 仅作纯竖直虚位移 \(\delta y_3\)。</li>
+            <li><b>刚体 2 (\(DBE\))</b>：由 \(E\) 仅作竖直运动知 \((0,2)\) 在水平线 \(y = 4b\) 上；由 \(B\) 沿 \(45^\circ\) 墙面 \((1,1)\) 滑动知 \((0,2)\) 在过 \(B(b,5b)\) 且垂直于 \((1,1)\) 的直线 \(x + y = 6b\) 上。两线交于刚体 2 的直角拐点：
+              \[
+                (0, 2) = (2b,\ 4b)
+              \]
+            </li>
+            <li><b>刚体 1 (\(AGD\))</b>：\(A\) 处沿 \(y\) 滑动要求 \((0,1)\) 在水平线 \(y = 0\) 上；由三极点共线 \((0,1)\text{–}(1,2)\text{–}(0,2)\)，连线 \(D(0,2b)\) 与 \((0,2)=(2b,4b)\) (斜率 \(1\)) 交 \(y=0\) 于 \((0,1) = (-2b,\ 0)\)。</li>
+          </ul>
+        </li>
+        <li><b>第 3 步：建立虚拟位移关系 (设刚体 2 绕 \((0,2)\) 逆时针转 \(\delta\varphi_2\))。</b>
+          <ul>
+            <li>铰 \(D(0, 2b)\) 相对 \((0,2)=(2b, 4b)\) 的水平位移 \(\delta x_D = +2b\,\delta\varphi_2\)；对刚体 1 而言，\(\delta x_D = -2b\,\delta\varphi_1\) (因绕 \((-2b,0)\) 转动，或直接看 \(A\) 点 \(\delta x_A = 0\) 且 \(AD = 2b\))，故：
+              \[
+                \delta\varphi_1 = -\delta\varphi_2 \quad (\text{顺时针})
+              \]
+            </li>
+            <li>刚体 2 上三角形分布载荷合力 \(R = \frac{1}{2}q_0(2b) = q_0 b\) (方向 \(+y\)) 作用于 \(x_R = \frac{4}{3}b,\ y_R = 2b\)。相对主极点 \((0,2)=(2b, 4b)\)，其水平坐标差 \(\Delta x = \frac{4}{3}b - 2b = -\frac{2}{3}b\)，故竖向虚位移 \(\delta y_R = \Delta x \cdot \delta\varphi_2 = -\frac{2}{3}b\,\delta\varphi_2\) (向下)。</li>
+            <li>铰 \(E(4b, 4b)\) 相对 \((0,2)=(2b, 4b)\) 水平差 \(+2b\)，故刚体 3 的竖直平动 \(\delta y_3 = \delta y_E = +2b\,\delta\varphi_2\) (向上)。</li>
+          </ul>
+        </li>
+        <li><b>第 4 步：应用虚功原理 \(\delta W = 0\)。</b>
+          \[
+            \delta W = M_{Bz}\,\delta\varphi_2 + M_L\,\delta\varphi_1 + R\,\delta y_R - F\,\delta y_3 = 0
+          \]
+          \[
+            \left(M_{Bz} - M_L - \frac{2}{3}q_0 b^2 - 2 F b\right)\delta\varphi_2 = 0 \implies M_{Bz} = M_L + \frac{2}{3}q_0 b^2 + 2 F b
+          \]
+        </li>
+      </ol>
+      <figure class="fig"><img src="exercises/ex-q4-sol.png" alt="Test Exam Q4 极点图与虚位移图"><figcaption>经直接 9 方程静力平衡验算完全一致的极点图与虚位移图</figcaption></figure>
+    </details>
+  </article>
+
+  <article class="task" id="ex-5" data-tier="exam">
+    <h3><span class="tno">Exam Q5</span>竖向可滑圆盘与挡板间的绳摩擦 (7 分)</h3>
+    <div class="tmeta">
+      <span class="badge self">完整自解 · Python 验算</span>
+      <a class="cn-ref" href="course-notes.html#appC-6">笔记 附录 C.6</a>
+      <a class="cn-ref" href="course-notes.html#ch14-6">§14.6</a>
+    </div>
+    <div class="q">
+      <p>Given is the shown planar system. A rigid homogeneous circular disk is supported for displacement along the \(y\)-axis. A displacement in the \(x\)-direction and its rotation are blocked. A non-elastic rope is guided around the circular disk in a three-quarter arc. The static friction coefficient \(\mu_S\) between the circular disk and the rope is known and given. At point \(K\), the rope is also in contact with a fixed plate with an unknown coefficient of static friction \(\mu_0\). At the end of the rope \(B\), the force \(F\) acts in the positive \(y\)-direction.</p>
+      <p>Determine the minimum required static friction coefficient \(\mu_0\) on the plate as a function of \(\mu_S\), so that the rope end \(A\) just does not start to slip. (7 Points)</p>
+      <figure class="fig small"><img src="exercises/ex-q5.png" alt="Test Exam Q5 圆盘与挡板绳摩擦原题图"><figcaption>原题图 (Semestrale p. 18)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看完整解答与受力分析</summary>
+      <p><b>第 1 步：整体 (圆盘 + 四分之三圆弧绳段) 竖向平衡求 \(K\) 处正压力 \(N_K\)。</b></p>
+      <p>圆盘可在 \(y\) 方向自由滑动 (不计自重)，\(B\) 端以力 \(F\) 沿 \(+y\) 向上拉绳，迫使圆盘向上压紧固定挡板 \(K\) 处；切去挡板并对 (圆盘 + 所绕绳段) 列竖向平衡：</p>
+      \[
+        \sum F_y = 0:\quad F - N_K = 0 \implies N_K = F
+      \]
+      <p><b>第 2 步：3/4 圆弧段 (\(\varphi = \frac{3\pi}{2}\)) 的 Euler–Eytelwein 带摩擦关系。</b></p>
+      <p>当绳端 \(A\) 即将向左滑动时，\(B\) 端为紧边 (\(F\))，\(K\) 点左侧进入圆弧处的绳拉力 \(S_K\) 为松边：</p>
+      \[
+        F = S_K\,e^{\mu_S \cdot \frac{3\pi}{2}} \implies S_K = F\,e^{-\frac{3\pi}{2}\mu_S}
+      \]
+      <p><b>第 3 步：\(K\) 点夹持绳段的极限防滑平衡。</b></p>
+      <p>绳端 \(A\) 为自由端 (张力为 \(0\))，\(K\) 点处的绳微元同时被上方的固定挡板 (摩擦因数 \(\mu_0\)) 与下方<b>禁止转动</b>的圆盘 (摩擦因数 \(\mu_S\)) 以正压力 \(N_K = F\) 夹紧。当绳欲向左滑动时，上下两个接触面同时提供向右的静摩擦力：</p>
+      \[
+        \sum F_x = 0:\quad R_{\text{plate}} + R_{\text{disk}} - S_K = 0 \implies (\mu_0 + \mu_S) N_K = S_K
+      \]
+      \[
+        (\mu_0 + \mu_S) F = F\,e^{-\frac{3\pi}{2}\mu_S} \implies \mu_{0,\min} = \max\left(0,\ e^{-\frac{3\pi}{2}\mu_S} - \mu_S\right)
+      \]
+      <p>即：当 \(e^{-\frac{3\pi}{2}\mu_S} > \mu_S\) (约 \(\mu_S < 0.273\)) 时，需 \(\mu_0 \ge e^{-\frac{3\pi}{2}\mu_S} - \mu_S\)；若 \(\mu_S \ge 0.273\)，即使挡板完全光滑 (\(\mu_0 = 0\))，仅靠圆盘底面与弧段摩擦已足以防滑。</p>
+      <figure class="fig"><img src="exercises/ex-q5-sol.png" alt="Test Exam Q5 整体与夹持微元受力图"><figcaption>圆盘 + 绳系统竖向平衡与 \(K\) 点双面夹持摩擦分析</figcaption></figure>
+    </details>
+    <div class="note"><span class="lbl">模型细节辨析</span>
+      题目明确强调圆盘"rotation is blocked"且绳在 \(K\) 点"is <b>also</b> in contact with a fixed plate"，表明 \(K\) 点同时存在来自固定挡板与不转动圆盘的双接触面摩擦 \((\mu_0 + \mu_S)N_K\)。若某些简化解答仅计上板单侧摩擦 \(\mu_0 N_K\)，则会得到 \(\mu_0 = e^{-\frac{3\pi}{2}\mu_S}\)；严格按 Coulomb 摩擦定律分析双接触面夹持，\((\mu_0 + \mu_S)F\) 才是物理完备的解答。
+    </div>
+  </article>
+
+  <article class="task" id="ex-6" data-tier="exam">
+    <h3><span class="tno">Exam Q6</span>五杆支承刚性矩形板的二次超静定力法 (16 分)</h3>
+    <div class="tmeta">
+      <span class="badge self">完整自解 · Python 验算</span>
+      <a class="cn-ref" href="course-notes.html#appC-7">笔记 附录 C.7</a>
+    </div>
+    <div class="q">
+      <p>The shown planar system is given. The rigid rectangular disk \(\boxed{6}\) is supported at points \(A,\ B,\ C\) and \(D\) by five hinged expansion rods \(\boxed{1},\ \boxed{2},\ \boxed{3},\ \boxed{4}\) and \(\boxed{5}\) (each with length \(a\) and constant stiffness \(EA\)). Thus, the system is 2-fold statically indeterminate. The load at point \(E\) is a force \(F\) in the negative \(y\)-direction. Given quantities: \(a,\ F,\ EA\), coordinate system \(xy\) (right-hand system).</p>
+      <p>Solve this exercise using only the force magnitude method. Use the member force \(S_4\) in rod \(\boxed{4}\) as the statically indeterminate \(X_1\) and the rod force \(S_5\) in rod \(\boxed{5}\) as the statically indeterminate \(X_2\). Calculate the beam force \(S_4\) in rod \(4\) due to the given load. (16 Points)</p>
+      <figure class="fig"><img src="exercises/ex-q6.png" alt="Test Exam Q6 二次超静定力法原题图"><figcaption>原题图 (Semestrale p. 20，全部 5 根二力杆等长 \(a\)、等刚度 \(EA\))</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看完整力法推导与刚度法双重验算</summary>
+      <p><b>第 1 步：选取基本静定体系 (0-System)。</b></p>
+      <p>按题目指定切断杆 \(4\) 与杆 \(5\)，以轴力 \(X_1 = S_4,\ X_2 = S_5\) (受拉为正) 为多余未知力；剩余由杆 \(1,\ 2,\ 3\) 支承矩形刚板 \(6\) 的基本体系恰有 \(3\) 根不共点也不全平行的二力杆，静定且几何不变。</p>
+      <p>设刚板左下角 \(A(0,0)\)，则 \(B(2a,0)\)、\(C(3a,a)\)、\(D(4a,a)\)、\(E(2a,a)\)。各杆 (按受拉 \(S_i > 0\) 对刚板施加的拉力矢量) 如下：</p>
+      <ul>
+        <li>杆 1 (作用于 \(A\)，左下 \(45^\circ\))：\(\vec{F}_1 = S_1\left(-\frac{\sqrt{2}}{2},\ -\frac{\sqrt{2}}{2}\right)\)；</li>
+        <li>杆 2 (作用于 \(A\)，竖直向下)：\(\vec{F}_2 = S_2(0,\ -1)\)；</li>
+        <li>杆 3 (作用于 \(B\)，右下 \(45^\circ\))：\(\vec{F}_3 = S_3\left(\frac{\sqrt{2}}{2},\ -\frac{\sqrt{2}}{2}\right)\)；</li>
+        <li>杆 4 (作用于 \(C\)，竖直向上)：\(\vec{F}_4 = X_1(0,\ +1)\)；</li>
+        <li>杆 5 (作用于 \(D\)，右上 \(45^\circ\))：\(\vec{F}_5 = X_2\left(\frac{\sqrt{2}}{2},\ \frac{\sqrt{2}}{2}\right)\)。</li>
+      </ul>
+      <p><b>第 2 步：求解 0-System (外载 \(F\) 单独作用) 与两个单位工况 1-System (\(X_1=1\))、2-System (\(X_2=1\))。</b></p>
+      <p>对刚板列 \(\sum F_x = 0,\ \sum F_y = 0,\ \sum M_A = 0\) 分别解得 5 根杆的轴力向量 \((S_1,\ S_2,\ S_3,\ S_4,\ S_5)^\top\)：</p>
+      \[
+        \mathbf{S}^{(0)} = \begin{pmatrix} -\sqrt{2} \\ 1 \\ -\sqrt{2} \\ 0 \\ 0 \end{pmatrix} F, \qquad
+        \mathbf{S}^{(1)} = \begin{pmatrix} \frac{3\sqrt{2}}{2} \\ -2 \\ \frac{3\sqrt{2}}{2} \\ 1 \\ 0 \end{pmatrix}, \qquad
+        \mathbf{S}^{(2)} = \begin{pmatrix} \frac{5}{2} \\ -\frac{3\sqrt{2}}{2} \\ \frac{3}{2} \\ 0 \\ 1 \end{pmatrix}
+      \]
+      <figure class="fig"><img src="exercises/ex-q6-sol.png" alt="Test Exam Q6 基本体系与三组载荷工况"><figcaption>基本静定体系：0-System、1-System 与 2-System</figcaption></figure>
+      <p><b>第 3 步：计算柔度系数 \(\delta_{jk} = \sum_{i=1}^5 \frac{S_i^{(j)} S_i^{(k)} L_i}{E A}\) (因 \(L_i = a,\ EA\) 全同，公因子 \(\frac{a}{EA}\) 可约去)。</b></p>
+      \[
+        \overline{\delta}_{11} = \sum_{i=1}^5 \bigl(S_i^{(1)}\bigr)^2 = \frac{9}{2} + 4 + \frac{9}{2} + 1 + 0 = 14
+      \]
+      \[
+        \overline{\delta}_{22} = \sum_{i=1}^5 \bigl(S_i^{(2)}\bigr)^2 = \frac{25}{4} + \frac{9}{2} + \frac{9}{4} + 0 + 1 = 14
+      \]
+      \[
+        \overline{\delta}_{12} = \overline{\delta}_{21} = \sum_{i=1}^5 S_i^{(1)} S_i^{(2)} = \frac{15\sqrt{2}}{4} + 3\sqrt{2} + \frac{9\sqrt{2}}{4} + 0 + 0 = 9\sqrt{2}
+      \]
+      \[
+        \overline{\delta}_{10} = \sum_{i=1}^5 S_i^{(1)} S_i^{(0)} = (-3 - 2 - 3)F = -8F
+      \]
+      \[
+        \overline{\delta}_{20} = \sum_{i=1}^5 S_i^{(2)} S_i^{(0)} = \left(-\frac{5\sqrt{2}}{2} - \frac{3\sqrt{2}}{2} - \frac{3\sqrt{2}}{2}\right)F = -\frac{11\sqrt{2}}{2}F
+      \]
+      <p><b>第 4 步：解力法正则方程 \(\overline{\mathbf{\Delta}}\mathbf{X} + \overline{\mathbf{\delta}}_0 = \mathbf{0}\)。</b></p>
+      \[
+        \begin{bmatrix} 14 & 9\sqrt{2} \\ 9\sqrt{2} & 14 \end{bmatrix}
+        \begin{pmatrix} X_1 \\ X_2 \end{pmatrix}
+        = \begin{pmatrix} 8 \\ \frac{11\sqrt{2}}{2} \end{pmatrix} F
+      \]
+      <p>行列式 \(\det = 14^2 - (9\sqrt{2})^2 = 196 - 162 = 34\)，由 Cramer 法则解得：</p>
+      \[
+        S_4 = X_1 = \frac{14 \times 8 - 9\sqrt{2}\cdot\frac{11\sqrt{2}}{2}}{34}F = \frac{112 - 99}{34}F = \frac{13}{34}F \approx 0.3824 F\ (\text{受拉})
+      \]
+      \[
+        S_5 = X_2 = \frac{14\cdot\frac{11\sqrt{2}}{2} - 9\sqrt{2}\times 8}{34}F = \frac{77\sqrt{2} - 72\sqrt{2}}{34}F = \frac{5\sqrt{2}}{34}F \approx 0.2080 F\ (\text{受拉})
+      \]
+      <p><b>叠加与位移法双重验算：</b> 由 \(\mathbf{S} = \mathbf{S}^{(0)} + X_1\mathbf{S}^{(1)} + X_2\mathbf{S}^{(2)}\) 得其余三杆内力分别为 \(S_1 = -\frac{\sqrt{2}}{17}F,\ S_2 = -\frac{7}{34}F,\ S_3 = -\frac{7\sqrt{2}}{34}F\)；以刚板三自由度 \((u,\ v,\ \varphi)\) 独立建立总势能最小化位移方程求解，5 根杆内力与上述力法结果完全一致。</p>
+    </details>
+  </article>
+</section>

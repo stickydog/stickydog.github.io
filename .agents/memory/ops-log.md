@@ -2,6 +2,13 @@
 
 > 每次 Agent 完成资料入库、课程新增、故障修复或全站巡检后，在此文件顶部追加一条简洁记录。
 
+## 2026-12-07 · 工程力学：新增 Central Exercise W3–W11 与 Test Exam 习题网页并整合重点至课程笔记
+
+- **新建习题集源码与构建**：新增 `mechanics/_build/exercises/` (`package.json` 锁定 `katex@0.16.47`、`build.js`、`template.html`、`src/01-w3.html` 至 `src/09-exam.html`)，预渲染生成离线单文件 `mechanics/exercises.html` (1254 个 KaTeX 公式，0 错误，约 2.22 MB)。从高清 PDF 裁剪 37 张原题与官方示意图，并用 Python/Matplotlib 精绘 17 张极点图、N/Q/M 内力图、势能曲线与力法基本体系图至 `mechanics/exercises/` (共 54 张，约 4.14 MB)。
+- **SymPy 交叉验算与原件勘误**：逐题符号与数值验证全部 33 道题/子问 (含 W10 与 Test Exam Q4 的虚功 vs 平衡双法互证、Test Exam Q6 的力法 vs 刚度法互证)，以橙色 `.erratum` 框显式标注 W3-4、W4-2、W6-1/W6-2、W9-2、W11-1 手写稿及 Test Exam Q2 (`F_2 = 4l`) 印刷笔误；同步更正站点旧文中 "W3–W4 无手写解答" 的描述。
+- **精炼整合进课程笔记**：更新 `mechanics/course-notes.html` (修正第 6 章沿袭的 W3-4 符号笔误，在第 5–14 章补充极点判据对照表、零力杆红线、W9 考试作图 6 项评分表、3D 拐角转换、虚功四步与双面摩擦要点；在附录 A/B/C 补充力法公式、2 个术语及 Test Exam Q6 力法四步速记，并建立与 `exercises.html#...` 双向锚点)。
+- **站点、CI 与质检同步**：更新 `mechanics/index.html`、`index.html`、`.github/workflows/verify.yml`、`AGENTS.md`、`README.md` 与 `.agents/memory/backlog.md`；`node scripts/check-site.mjs --check-builds` 通过 (`0` 错误)，并完成本地浏览器桌面端与移动端视觉及交互验收后推送 `main`。
+
 ## 2026-12-07 · 新增航空概论 Exercise 1–6 习题与解答网页及原 PDF 归档
 
 - **新建习题集源码与构建**：新增 `introduction-to-aeronautics/_build/exercises/` (`package.json` 锁定 `katex@0.16.47`、`build.js`、`template.html`、`src/01-*.html` 至 `src/07-*.html`)，预渲染生成离线单文件 `introduction-to-aeronautics/exercises.html` (909 个 KaTeX 公式，0 错误，约 1.62 MB)，并裁剪 10 张课件原图及绘制 2 张对比曲线图 (`ex3-payload-range-compare.png`、`ex5-rcce-compare.png`) 至 `introduction-to-aeronautics/exercises/`。

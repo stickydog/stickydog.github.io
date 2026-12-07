@@ -1,0 +1,136 @@
+<section class="set" id="w11" data-short="W11 · 势能与摩擦">
+  <h2 class="set-title"><span class="set-num">Central Exercise W11</span>势能、平衡稳定性与摩擦 Potential Energy, Stability and Friction<span class="set-src">CE W11 · Slides 1–17</span></h2>
+  <p class="lead">前两题利用总势能一阶驻值 (\(\Pi'=0\)) 与二阶导数 (\(\Pi'' \gtrless 0\)) 判定平衡位置存在性与稳定性；后两题演练干摩擦极限平衡条件与 Euler–Eytelwein 带摩擦指数关系。</p>
+
+  <article class="task" id="w11-1" data-tier="core">
+    <h3><span class="tno">W11 Ex 1</span>弹簧约束滑杆的势能、平衡角与稳定性判别</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch13-4">笔记 §13.4</a>
+      <a class="cn-ref" href="course-notes.html#ch13-5">§13.5</a>
+    </div>
+    <div class="q">
+      <p><b>We know:</b> \(g = 9.81\;\text{m/s}^2,\ k = 200\;\text{N/m},\ m = 10\;\text{kg},\ l = 0.6\;\text{m}\). Wheels massless, \(r \approx 0\;\text{m}\), all frictionless, spring relaxed for \(\theta = 0\).</p>
+      <p><b>Calculate:</b> Angle \(\theta\) for equilibrium and evaluation of equilibrium.</p>
+      <figure class="fig small"><img src="exercises/w11-ex1.png" alt="W11 Ex 1 弹簧约束滑杆示意图"><figcaption>原题图 (CE W11 Slide 3)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与势能曲线</summary>
+      <p><b>第 1 步：建立总势能 \(V(\theta)\)。</b> 以 \(\theta = 0\) (直立贴墙状态) 为重力势能与弹簧势能零点；当杆转过 \(\theta\) 时，质心高度从 \(\frac{l}{2}\) 降至 \(\frac{l}{2}\cos\theta\)，弹簧伸长量 \(\Delta s = l - l\cos\theta\)：</p>
+      \[
+        V(\theta) = V_g(\theta) + V_e(\theta) = \frac{1}{2}m g l(\cos\theta - 1) + \frac{1}{2}k l^2(1 - \cos\theta)^2
+      \]
+      <p><b>第 2 步：一阶导数求平衡位置。</b></p>
+      \[
+        \frac{\mathrm{d}V}{\mathrm{d}\theta} = -\frac{1}{2}m g l\sin\theta + k l^2(1 - \cos\theta)\sin\theta = \sin\theta\left(-\frac{1}{2}m g l + k l^2(1 - \cos\theta)\right) = 0
+      \]
+      <p>解得两个平衡角：</p>
+      <ul>
+        <li>\(\sin\theta_1 = 0 \implies \theta_1 = 0^\circ\)；</li>
+        <li>\(\cos\theta_2 = 1 - \frac{m g}{2 k l} = 1 - \frac{10 \times 9.81}{2 \times 200 \times 0.6} = 0.59125 \implies \theta_2 = 53.75^\circ \approx 53.8^\circ\) (对称还有 \(-53.75^\circ\))。</li>
+      </ul>
+      <p><b>第 3 步：二阶导数判定稳定性。</b></p>
+      \[
+        \frac{\mathrm{d}^2 V}{\mathrm{d}\theta^2} = -\frac{1}{2}m g l\cos\theta + k l^2\bigl[\sin^2\theta + (1 - \cos\theta)\cos\theta\bigr]
+      \]
+      <ul>
+        <li>\(\theta_1 = 0^\circ\)：\(\left.\dfrac{\mathrm{d}^2 V}{\mathrm{d}\theta^2}\right|_{0} = -\frac{1}{2}m g l = -29.43\;\text{J} < 0\) \(\implies\) <b>不稳定平衡</b>；</li>
+        <li>\(\theta_2 = 53.75^\circ\)：\(\left.\dfrac{\mathrm{d}^2 V}{\mathrm{d}\theta^2}\right|_{\theta_2} = k l^2\sin^2\theta_2 = 200\times 0.36 \times (1 - 0.59125^2) = +46.83\;\text{J} > 0\) \(\implies\) <b>稳定平衡</b> (代入圆整后的 \(53.8^\circ\) 得 \(46.91\;\text{J}\))。</li>
+      </ul>
+      <figure class="fig"><img src="exercises/w11-ex1-pot.png" alt="W11 Ex 1 总势能曲线与稳定平衡点"><figcaption>总势能 \(V(\theta)\) 随角度变化曲线及稳定性判别</figcaption></figure>
+    </details>
+    <div class="erratum"><b>原手写板书笔误 (Slides 4–5)：</b>作者在手写 \(V'(\theta)\) 与 \(V''(\theta)\) 的重力项时均漏写了杆长 \(l\) (误写为 \(-\frac{1}{2}mg\sin\theta\) 与 \(-\frac{1}{2}mg\cos\theta\))，并在 Slide 5 底部把 \(\frac{\mathrm{d}^2 V}{\mathrm{d}\theta^2}\) 笔误写作 \(\frac{\mathrm{d}V}{\mathrm{d}\theta}\)；但 \(\theta_2\) 表达式与最终稳定性数值 \(46.9127 > 0\) 实为按含 \(l\) 的正确公式及圆整角 \(53.8^\circ\) 算得。</div>
+  </article>
+
+  <article class="task" id="w11-2" data-tier="std">
+    <h3><span class="tno">W11 Ex 2</span>扭转弹簧约束悬挂杆的平衡存在性与稳定性</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch13-4">笔记 §13.4</a>
+      <a class="cn-ref" href="course-notes.html#ch13-5">§13.5</a>
+    </div>
+    <div class="q">
+      <p><b>We know:</b> \(m,\ l,\ g,\ c_\varphi,\ \varphi \in (0, \frac{\pi}{2})\) (spring relaxed at \(\varphi_0 \in (0, \frac{\pi}{2})\)).</p>
+      <p><b>Calculate:</b> Potential, existence of equilibrium, and stability analysis.</p>
+      <figure class="fig small"><img src="exercises/w11-ex2.png" alt="W11 Ex 2 扭转弹簧悬挂杆示意图"><figcaption>原题图 (CE W11 Slide 6)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与验算</summary>
+      <p><b>第 1 步：总势能。</b> \(\varphi\) 从水平线向下量起，故质心位于基准面下方 \(\frac{l}{2}\sin\varphi\)：</p>
+      \[
+        V(\varphi) = V_g(\varphi) + V_e(\varphi) = -\frac{1}{2}m g l\sin\varphi + \frac{1}{2}c_\varphi(\varphi - \varphi_0)^2
+      \]
+      <p><b>第 2 步：平衡存在性论证 (介值定理)。</b></p>
+      \[
+        \frac{\mathrm{d}V}{\mathrm{d}\varphi} = -\frac{1}{2}m g l\cos\varphi + c_\varphi(\varphi - \varphi_0)
+      \]
+      <p>考察区间端点 \([0,\ \frac{\pi}{2}]\) (已知 \(\varphi_0 \in (0, \frac{\pi}{2})\))：</p>
+      \[
+        \left.\frac{\mathrm{d}V}{\mathrm{d}\varphi}\right|_{\varphi=0} = -\frac{1}{2}m g l - c_\varphi\varphi_0 < 0, \qquad
+        \left.\frac{\mathrm{d}V}{\mathrm{d}\varphi}\right|_{\varphi=\pi/2} = c_\varphi\left(\frac{\pi}{2} - \varphi_0\right) > 0
+      \]
+      <p>由连续函数介值定理，区间 \((0, \frac{\pi}{2})\) 内必存在至少一个平衡解 \(\varphi^*\) 使 \(V'(\varphi^*) = 0\)。</p>
+      <p><b>第 3 步：稳定性与唯一性。</b> 在整个区间 \(\varphi \in (0, \frac{\pi}{2})\) 上二阶导数恒正：</p>
+      \[
+        \frac{\mathrm{d}^2 V}{\mathrm{d}\varphi^2} = \frac{1}{2}m g l\sin\varphi + c_\varphi > 0
+      \]
+      <p>故 \(V'(\varphi)\) 严格单调递增，平衡位置<b>唯一且稳定</b>。</p>
+    </details>
+  </article>
+
+  <article class="task" id="w11-3" data-tier="std">
+    <h3><span class="tno">W11 Ex 3</span>夹钳防滑的最小臂长 \(x\) (静摩擦)</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch14-3">笔记 §14.3</a>
+      <a class="cn-ref" href="course-notes.html#ch14-7">§14.7</a>
+    </div>
+    <div class="q">
+      <p><b>We know:</b> Weight of the object \(G\), distances \(l,\ b\), angle \(2\alpha\), static friction coefficient \(\mu_0\).</p>
+      <p><b>Calculate:</b> \(x\), so that the object does not slip from the plier.</p>
+      <figure class="fig small"><img src="exercises/w11-ex3.png" alt="W11 Ex 3 夹钳防滑示意图"><figcaption>原题图 (CE W11 Slide 13)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与验算</summary>
+      <p><b>第 1 步：整体平衡求支反力。</b> 设铰 \(A\)、\(B\) 水平间距 \(2d\)，\(G\) 位于正中，故 \(F_{BH} = 0\)，\(F_{AV} = F_{BV} = \frac{G}{2}\)。</p>
+      <p><b>第 2 步：分离重物，列摩擦临界条件。</b> 重物两侧竖直防滑摩擦力 \(R = \frac{G}{2}\)，临界防滑条件 \(R \le \mu_0 N \implies N \ge \frac{R}{\mu_0} = \frac{G}{2\mu_0}\)。</p>
+      <p><b>第 3 步：分离左钳臂，对中间铰 \(G_0\) 取矩。</b> \(F_{AV}\) 垂直距铰轴水平力臂为 \(x\sin\alpha\)，重物反推钳臂的压力 \(N\) 距铰轴竖直力臂为 \(2l\)，竖向摩擦力 \(R\) 距铰轴水平力臂为 \(\frac{b}{2}\)：</p>
+      \[
+        \sum M_{G_0} = 0:\quad F_{AV}\cdot x\sin\alpha + R\cdot\frac{b}{2} - N\cdot 2l = 0
+      \]
+      <p>代入 \(F_{AV} = R = \frac{G}{2}\) 与临界 \(N = \frac{G}{2\mu_0}\)，约去 \(\frac{G}{2}\) 得：</p>
+      \[
+        x\sin\alpha + \frac{b}{2} - \frac{2l}{\mu_0} = 0 \implies x_{\min} = \frac{1}{\sin\alpha}\left(\frac{2l}{\mu_0} - \frac{b}{2}\right)
+      \]
+      <p>当 \(x \ge x_{\min}\) 时，实际所需摩擦因数不超过 \(\mu_0\)，重物不滑落 (注意需满足 \(\frac{2l}{\mu_0} > \frac{b}{2}\) 才需要外加臂长)。</p>
+    </details>
+  </article>
+
+  <article class="task" id="w11-4" data-tier="core">
+    <h3><span class="tno">W11 Ex 4</span>竖直滑板防下滑的最小拉绳力 \(F_{\min}\) (干摩擦 + 带摩擦)</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch14-3">笔记 §14.3</a>
+      <a class="cn-ref" href="course-notes.html#ch14-6">§14.6</a>
+      <a class="cn-ref" href="course-notes.html#ch14-7">§14.7</a>
+    </div>
+    <div class="q">
+      <p>Calculate the minimum necessary value of the force applied at point \(C\) so that the plate just does not slip in the negative \(y\)-direction. <b>We know:</b> coordinate system \(x,y\); mass \(m\), gravity \(g\); friction coefficients \(\mu_0,\ \mu_S\); angle interval \(\alpha \in [0, 90^\circ]\).</p>
+      <figure class="fig small"><img src="exercises/w11-ex4.png" alt="W11 Ex 4 滑板与带摩擦圆筒示意图"><figcaption>原题图 (CE W11 Slide 16)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与验算</summary>
+      <p><b>第 1 步：分离滑板 \(A\)。</b> 滑板有向下 (\(-y\)) 滑动趋势，故静摩擦力 \(R\) 向上，临界时 \(R = \mu_0 N\)；绳拉力 \(S\) 以仰角 \(\alpha\) 拉滑板：</p>
+      \[
+        \sum F_x = 0:\ S\cos\alpha - N = 0 \implies N = S\cos\alpha
+      \]
+      \[
+        \sum F_y = 0:\ R - m g + S\sin\alpha = 0 \implies S(\mu_0\cos\alpha + \sin\alpha) = m g \implies S = \frac{m g}{\mu_0\cos\alpha + \sin\alpha}
+      \]
+      <p><b>第 2 步：固定圆柱 \(B\) 上的 Euler–Eytelwein 带摩擦。</b> 由几何关系知绳在圆柱上包角 \(\varphi = \pi - \alpha\)。题目求<b>最小</b>拉力 \(F_{\min}\)，此时绳刚有向 \(A\) 侧下滑的趋势 (紧边在 \(S\) 侧、松边在 \(F\) 侧)，摩擦力助力拉住滑板：</p>
+      \[
+        S = F_{\min}\,e^{\mu_S \varphi} \implies F_{\min} = S\,e^{-\mu_S(\pi - \alpha)} = \frac{m g}{\mu_0\cos\alpha + \sin\alpha}\,e^{-\mu_S(\pi - \alpha)}
+      \]
+    </details>
+  </article>
+</section>

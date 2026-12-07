@@ -55,9 +55,12 @@ flight-dynamics/
 mechanics/               Engineering Mechanics I (工程力学 / 静力学)
   index.html
   course-notes.html
+  exercises.html         习题与解答网页 (Central Exercise W3–W11 与 Test Exam 全 6 题)
+  exercises/             习题网页用到的示意图与重绘内力/极点图
+  _build/exercises/      习题网页的源文件：改 src/*.html 后在该目录运行 npm install && npm run build
   lectures/              课件 Lecture 1–17 (缺 9、12–14)
-  exercises/             Central Exercise 幻灯片 (W5 起带手写解答)
-  exam/                  Test Exam (无解答)
+  exercises/             Central Exercise 幻灯片 (W3–W11 均带手写/填写解答，PDF 托管于 Drive)
+  exam/                  Test Exam (原卷无解答，网页版含自解)
 introduction-to-aeronautics/  Introduction to Aeronautics (航空概论)
   index.html
   course-notes.html

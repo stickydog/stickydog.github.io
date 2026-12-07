@@ -1,0 +1,139 @@
+<section class="set" id="w4" data-short="W4 · 静定性与极点图">
+  <h2 class="set-title"><span class="set-num">Central Exercise W4</span>静定性：计数准则、极点准则与位移图 Static Determinacy and Pole Plans<span class="set-src">CE W4 · Slides 1–14</span></h2>
+  <p class="lead">对 5 个平面刚体组合体系依次执行计数准则 (I)、极点准则 (II) 与虚拟位移图 (III) 检验。只有当两个必要条件 \(s+i=3E\) 与极点条件同时满足时，体系才是静定且几何不变的。</p>
+
+  <article class="task" id="w4-1" data-tier="core">
+    <h3><span class="tno">W4 Ex 1</span>两刚体铰接连续梁的静定性判定</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch5-2">笔记 §5.2</a>
+      <a class="cn-ref" href="course-notes.html#ch5-3">§5.3</a>
+    </div>
+    <div class="q">
+      <p><b>Calculate:</b> If the system is statically determinate with counting criterion (I), pole criterion (II) and displacement diagram (III).</p>
+      <figure class="fig small"><img src="exercises/w4-ex1.png" alt="W4 Ex 1 两跨铰接连续梁示意图"><figcaption>原题图 (CE W4 Slide 9)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与极点图</summary>
+      <p><b>(I) 计数准则：</b> 刚体数 \(E = 2\)，支座反力数 \(s = 2 + 1 + 1 = 4\) (左端固定铰 \(2\)、中间与右端活动铰各 \(1\))，中间转动铰数 \(i = 2\)。</p>
+      \[
+        s + i = 4 + 2 = 6 = 3E \quad (\text{计数准则满足})
+      \]
+      <p><b>(II) 极点准则：</b></p>
+      <ul>
+        <li>刚体 1：左端固定铰要求主极点 \((0,1)\) 位于该固定点，而中间活动铰的运动垂线 (竖直线) 不经过左端固定铰，两者无交点，故主极点 \((0,1)\) <b>不存在</b>——刚体 1 已被完全固定。</li>
+        <li>刚体 2：因此铰链 \((1,2)\) 等效为刚体 2 的固定点，要求 \((0,2)\) 在 \((1,2)\) 处；右端活动铰垂线 (竖直线) 不经过 \((1,2)\)，故 \((0,2)\) 同样<b>不存在</b>。</li>
+      </ul>
+      <p><b>(III) 位移图与结论：</b> 所有主极点均不存在，体系不存在任何虚位移 (\(\delta\varphi_1 = \delta\varphi_2 = 0\))，<b>静定且几何不变</b>。</p>
+      <figure class="fig"><img src="exercises/w4-ex1-sol.png" alt="W4 Ex 1 极点图与位移判别示意图"><figcaption>重绘极点图：刚体 1 已被完全固定，进而固定刚体 2</figcaption></figure>
+    </details>
+  </article>
+
+  <article class="task" id="w4-2" data-tier="std">
+    <h3><span class="tno">W4 Ex 2</span>双柱单跨铰接刚架的机动分析</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch5-2">笔记 §5.2</a>
+      <a class="cn-ref" href="course-notes.html#ch5-3">§5.3</a>
+    </div>
+    <div class="q">
+      <p><b>Calculate:</b> If the system is statically determinate with counting criterion (I), pole criterion (II) and displacement diagram (III).</p>
+      <figure class="fig small"><img src="exercises/w4-ex2.png" alt="W4 Ex 2 双柱铰接门式刚架示意图"><figcaption>原题图 (CE W4 Slide 10)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与极点图</summary>
+      <p><b>(I) 计数准则：</b> \(E = 3\)，两个底部固定铰 \(s = 2 + 2 = 4\)，两个顶部转动铰 \(i = 2 + 2 = 4\)。</p>
+      \[
+        s + i = 4 + 4 = 8 < 9 = 3E \quad (\text{欠约束，多出 } 1\text{ 个自由度})
+      \]
+      <p><b>(II) 极点准则：</b> 主极点 \((0,1)\) 在左下固定铰，\((0,3)\) 在右下固定铰；相对极点 \((1,2)\) 与 \((2,3)\) 分别在左上与右上铰链。连线 \((0,1)\text{–}(1,2)\) 与 \((0,3)\text{–}(2,3)\) 均为竖直线且互相平行，相交于竖直无穷远处，即主极点 \((0,2) = \infty\) <b>存在</b> (极点准则不满足，体系为水平侧移机构)。</p>
+      <p><b>(III) 位移图 (小角度假设)：</b> 横梁 2 作纯水平虚位移 \(\delta u_2\)，两立柱分别绕各自底部固定铰转动 \(\delta\varphi_1, \delta\varphi_3\)：</p>
+      \[
+        \delta u_2 = L_1 \sin\delta\varphi_1 \approx L_1\,\delta\varphi_1, \qquad
+        \delta u_2 = L_3 \sin\delta\varphi_3 \approx L_3\,\delta\varphi_3
+      \]
+      <figure class="fig"><img src="exercises/w4-ex2-sol.png" alt="W4 Ex 2 极点图与位移图"><figcaption>重绘极点图与位移图：无穷远主极点 \((0,2)\) 对应水平平动</figcaption></figure>
+    </details>
+    <div class="erratum"><b>原手写板书笔误 (Slide 10)：</b>左下角小角度假设框内误写成 \(\sin\theta = \theta\ (\theta \to \infty)\)，应为 \(\theta \to 0\)。</div>
+  </article>
+
+  <article class="task" id="w4-3" data-tier="core">
+    <h3><span class="tno">W4 Ex 3</span>含切向力铰 (平行滑移副) 的三体系统</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch5-3">笔记 §5.3</a>
+    </div>
+    <div class="q">
+      <p><b>Calculate:</b> If the system is statically determinate with counting criterion (I), pole criterion (II) and displacement diagram (III).</p>
+      <figure class="fig small"><img src="exercises/w4-ex3.png" alt="W4 Ex 3 含切向力铰的三体结构"><figcaption>原题图 (CE W4 Slide 11)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与极点图</summary>
+      <p><b>(I) 计数准则：</b> \(E = 3\)；左端固定端 + 右端斜向活动铰共 \(s = 3 + 1 = 4\)；中间 1 个转动铰 + 1 个切向力铰 (释放竖向相对错动、传递轴力与弯矩，\(i = 2\)) 共 \(i = 2 + 2 = 4\)。故 \(s + i = 8 < 9 = 3E\)，欠约束。</p>
+      <p><b>(II) 极点准则：</b></p>
+      <ul>
+        <li>刚体 1 固定于墙面，故 \((0,2)\) 落于铰链 \((1,2)\) 处。</li>
+        <li>切向力铰只允许两刚体沿竖直方向相对平移 (无相对转动，\(\delta\varphi_2 = \delta\varphi_3\))，故相对极点 \((2,3)\) 位于垂直于相对运动的水平方向无穷远处 (\(\infty_{\text{horiz}}\))。</li>
+        <li>根据三极点共线定理，\((0,3)\) 必位于过 \((0,2)\) 的水平线上；同时右端斜向活动铰决定 \((0,3)\) 位于其运动垂线上。两线交于右端活动铰处，\((0,3)\) <b>存在且共线</b>，故极点准则不满足，体系可动。</li>
+      </ul>
+      <p><b>(III) 位移图：</b> 刚体 2 绕 \((0,2)\) 转动 \(\delta\varphi_2\)，刚体 3 绕 \((0,3)\) 转动 \(\delta\varphi_3 = \delta\varphi_2\)，切向力铰处产生竖向错动。</p>
+      <figure class="fig"><img src="exercises/w4-ex3-sol.png" alt="W4 Ex 3 极点图与位移图"><figcaption>重绘极点图与位移图：切向力铰强制 \(\delta\varphi_2 = \delta\varphi_3\)</figcaption></figure>
+    </details>
+  </article>
+
+  <article class="task" id="w4-4" data-tier="std">
+    <h3><span class="tno">W4 Ex 4</span>含封闭三角支承的超静定体系</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch5-2">笔记 §5.2</a>
+      <a class="cn-ref" href="course-notes.html#ch5-3">§5.3</a>
+    </div>
+    <div class="q">
+      <p><b>Calculate:</b> If the system is statically determinate with counting criterion (I), pole criterion (II) and displacement diagram (III).</p>
+      <figure class="fig small"><img src="exercises/w4-ex4.png" alt="W4 Ex 4 超静定三体结构"><figcaption>原题图 (CE W4 Slide 12)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与极点图</summary>
+      <p><b>(I) 计数准则：</b> 刚体数 \(E = 3\)；支座有左上固定铰 (2)、右上活动铰 (1) 及下部固定铰 (2)，故 \(s = 2 + 1 + 2 = 5\)；内部有 3 个转动铰 (刚体 1–2、1–3 及下部两杆分别连于固定铰的 2 个连接点各计铰数，合并共 \(i = 2 + 2 + 2 = 6\))。</p>
+      \[
+        s + i = 5 + 6 = 11 > 9 = 3E \quad (\text{二次超静定})
+      \]
+      <p><b>(II)–(III) 极点准则与位移图：</b> 刚体 1 已被左固定铰和右活动铰完全固定；刚体 2、3 两端分别铰接在固定的刚体 1 与底部固定铰上，构成两个固定不动的二力杆，体系无任何极点与虚位移，<b>几何不变但非静定 (二次超静定)</b>。</p>
+      <figure class="fig"><img src="exercises/w4-ex4-sol.png" alt="W4 Ex 4 超静定判别示意图"><figcaption>刚体 1 已由自身支座固定，下部二杆构成 2 个多余约束</figcaption></figure>
+    </details>
+  </article>
+
+  <article class="task" id="w4-5" data-tier="core">
+    <h3><span class="tno">W4 Ex 5</span>含法向力铰 (轴向滑移副) 的曲杆体系</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch5-2">笔记 §5.2</a>
+      <a class="cn-ref" href="course-notes.html#ch5-3">§5.3</a>
+    </div>
+    <div class="q">
+      <p><b>Calculate:</b> If the system is statically determinate with counting criterion (I), pole criterion (II) and displacement diagram (III).</p>
+      <figure class="fig small"><img src="exercises/w4-ex5.png" alt="W4 Ex 5 含法向力铰的三体体系"><figcaption>原题图 (CE W4 Slide 13)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与极点图</summary>
+      <p><b>(I) 计数准则：</b> 刚体数 \(E = 3\)；两端固定铰支座 \(s = 2 + 2 = 4\)；中间有 1 个法向力铰 (允许沿 \(45^\circ\) 杆轴相对滑动，传递剪力与弯矩，\(i = 2\)) 与 1 个转动铰 (\(i = 2\))，共 \(i = 4\)。</p>
+      \[
+        s + i = 4 + 4 = 8 < 9 = 3E \quad (\text{欠约束，非静定})
+      \]
+      <p><b>(II) 极点准则：</b></p>
+      <ul>
+        <li>主极点 \((0,1)\) 在左下固定铰，\((0,3)\) 在右上固定铰，相对极点 \((2,3)\) 在铰链 \((2,3)\)。</li>
+        <li>法向力铰 \((1,2)\) 允许沿 \(45^\circ\) 轴向相对平移、禁止相对转动 (\(\delta\varphi_1 = \delta\varphi_2\))，故其相对极点 \((1,2)\) 位于垂直于 \(45^\circ\) 滑动方向的无穷远处 (\(\infty_{\perp 45^\circ}\))。</li>
+        <li>因此主极点 \((0,2)\) 既是"过 \((0,1)\) 垂直于 \(45^\circ\) 方向 (斜率 \(-1\)) 的直线"上的点，又是"过 \((0,3)\) 与 \((2,3)\) 的连线"上的点。两直线不平行，必交于平面内唯一有限点 \((0,2)\)，满足三极点共线条件，体系<b>可动</b>。</li>
+      </ul>
+      <p><b>(III) 位移图：</b> 刚体 1 与 2 同步转过 \(\delta\varphi_1 = \delta\varphi_2\) 并在法向力铰处发生轴向滑移，同时驱动刚体 3 绕 \((0,3)\) 转动 \(\delta\varphi_3\)。</p>
+      <figure class="fig"><img src="exercises/w4-ex5-sol.png" alt="W4 Ex 5 极点图与机动示意图"><figcaption>法向力铰决定 \((0,2)\) 的一条斜率为 \(-1\) 的几何轨迹，体系为单自由度机构</figcaption></figure>
+    </details>
+    <div class="note"><span class="lbl">滑移副极点速记</span>
+      <ul>
+        <li><b>切向力铰 (`||`)</b>：允许垂直于杆轴的横向错动 \(\implies\) 相对极点在沿杆轴无穷远，两极点连线<b>平行于杆轴</b>。</li>
+        <li><b>法向力铰 (`-]-`)</b>：允许沿杆轴的轴向伸缩滑动 \(\implies\) 相对极点在垂直杆轴无穷远，两极点连线<b>垂直于杆轴</b>。</li>
+      </ul>
+    </div>
+  </article>
+</section>

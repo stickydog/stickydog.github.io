@@ -1,0 +1,137 @@
+<section class="set" id="w3" data-short="W3 · 力系平衡与截面法">
+  <h2 class="set-title"><span class="set-num">Central Exercise W3</span>力系平衡与截面法 Equilibrium and Cutting Principle<span class="set-src">CE W3 · Slides 1–12</span></h2>
+  <p class="lead">从汇交力系与无摩擦接触出发，演练截面法 (cutting principle) 的"假想切开—成对标力—分解投影—列平衡方程—校验"五步标准流程，并完成悬臂梁与带铰组合梁的支座反力与内力计算。</p>
+
+  <article class="task" id="w3-1" data-tier="std">
+    <h3><span class="tno">W3 Ex 1</span>双绳悬挂重物 (Cutting Principle 1)</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch2-4">笔记 §2.4</a>
+      <a class="cn-ref" href="course-notes.html#ch4-2">§4.2</a>
+    </div>
+    <div class="q">
+      <p><b>We know:</b> \(\boxed{1}\) and \(\boxed{2}\) are two ropes, and ropes are massless. \(G = 50\;\text{N},\ \alpha = 45^\circ\).</p>
+      <p><b>Calculate:</b> Rope forces \(s_1\) and \(s_2\).</p>
+      <figure class="fig small"><img src="exercises/w3-ex1.png" alt="W3 Ex 1 双绳悬挂重物示意图"><figcaption>原题图 (CE W3 Slide 5)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与验算</summary>
+      <p><b>第 1 步：截面法与受力图。</b> 切断两根无质量绳索，取中间节点为隔离体 II；无质量绳只能受拉，故 \(s_1\) 沿 \(-x\) 方向、\(s_2\) 沿与 \(+x\) 成 \(\alpha = 45^\circ\) 方向，重力 \(G\) 沿 \(-y\) 方向。</p>
+      <p><b>第 2 步：列汇交力系平衡方程。</b></p>
+      \[
+        \sum F_x = 0:\quad -s_1 + s_2 \cos\alpha = 0
+      \]
+      \[
+        \sum F_y = 0:\quad -G + s_2 \sin\alpha = 0
+      \]
+      <p><b>第 3 步：求解。</b></p>
+      \[
+        s_2 = \frac{G}{\sin 45^\circ} = 50\sqrt{2}\;\text{N} \approx 70.71\;\text{N},\qquad
+        s_1 = s_2 \cos 45^\circ = G = 50\;\text{N}
+      \]
+    </details>
+    <div class="note"><span class="lbl">要点提示</span>
+      绳索和理想二力杆只能沿轴线传递拉力 (绳不可受压)，在截面法中可直接沿已知几何方向标出单一未知拉力。
+    </div>
+  </article>
+
+  <article class="task" id="w3-2" data-tier="std">
+    <h3><span class="tno">W3 Ex 2</span>光滑斜面上绳索拉住圆盘 (Cutting Principle 2)</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch2-4">笔记 §2.4</a>
+      <a class="cn-ref" href="course-notes.html#ch4-2">§4.2</a>
+    </div>
+    <div class="q">
+      <p><b>We know:</b> \(\boxed{1}\) is a rope, and rope is massless. No friction at point \(A\). \(L = 2\;\text{m},\ G = 40\;\text{N},\ \alpha = 30^\circ\).</p>
+      <p><b>Calculate:</b> Rope internal force \(s\) and the contact force at point \(A\).</p>
+      <figure class="fig small"><img src="exercises/w3-ex2.png" alt="W3 Ex 2 光滑斜面圆盘平衡示意图"><figcaption>原题图 (CE W3 Slide 7)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与验算</summary>
+      <p><b>第 1 步：隔离圆盘并建立斜面坐标系。</b> 沿斜面向上取 \(+x\) 轴 (绳索拉力 \(s\) 方向)，垂直斜面向上取 \(+y\) 轴 (光滑接触点 \(A\) 处的支座反力 / 接触压力 \(F_A\) 方向，无切向摩擦力)。</p>
+      <p><b>第 2 步：沿斜面坐标系分解重力 \(G\) 并列平衡方程。</b></p>
+      \[
+        \sum F_x = 0:\quad s - G\sin\alpha = 0 \implies s = G\sin 30^\circ = 40 \times 0.5 = 20\;\text{N}
+      \]
+      \[
+        \sum F_y = 0:\quad F_A - G\cos\alpha = 0 \implies F_A = G\cos 30^\circ = 20\sqrt{3}\;\text{N} \approx 34.64\;\text{N}
+      \]
+    </details>
+    <div class="erratum"><b>原课件编号笔误：</b>CE W3 第 7 页幻灯片标题仍印作 <code>Exercise 1: Cutting principle 2</code>，按教学顺序实为第 2 题 (绳长 \(L = 2\;\text{m}\) 为多余已知量，可用于验证所有力均汇交于圆心)。</div>
+  </article>
+
+  <article class="task" id="w3-3" data-tier="std">
+    <h3><span class="tno">W3 Ex 3</span>固定端悬臂梁的支座反力</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch4-5">笔记 §4.5</a>
+      <a class="cn-ref" href="course-notes.html#ch6-1">§6.1</a>
+    </div>
+    <div class="q">
+      <p><b>We know:</b> \(\boxed{1}\) is a beam. External force \(F\), length \(L\), and angle \(\alpha\).</p>
+      <p><b>Calculate:</b> Support reaction on the wall.</p>
+      <figure class="fig small"><img src="exercises/w3-ex3.png" alt="W3 Ex 3 固定端悬臂梁受斜向集中力"><figcaption>原题图 (CE W3 Slide 10)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与验算</summary>
+      <p><b>第 1 步：截面法与支座反力假设。</b> 切离左端固定端 (3 价支座) \(A\)，假设水平反力 \(A_x\) 向右、竖直反力 \(A_y\) 向上、支座反力偶 \(M_A\) 为逆时针。</p>
+      <p><b>第 2 步：外力分解。</b> 梁右端力 \(F\) 沿水平向右与竖直向下倾斜 \(\alpha\) 角，故 \(F_x = +F\cos\alpha\)、\(F_y = -F\sin\alpha\)。</p>
+      <p><b>第 3 步：列平面平衡方程 (逆时针力矩为正)。</b></p>
+      \[
+        \sum F_x = 0:\quad A_x + F\cos\alpha = 0 \implies A_x = -F\cos\alpha
+      \]
+      \[
+        \sum F_y = 0:\quad A_y - F\sin\alpha = 0 \implies A_y = F\sin\alpha
+      \]
+      \[
+        \sum M_A = 0:\quad M_A - L\cdot F\sin\alpha = 0 \implies M_A = F L\sin\alpha
+      \]
+      <p>负号说明 \(A_x\) 实际方向向左，与假设相反。</p>
+    </details>
+  </article>
+
+  <article class="task" id="w3-4" data-tier="core">
+    <h3><span class="tno">W3 Ex 4</span>带铰组合梁的支座反力与中间铰力</h3>
+    <div class="tmeta">
+      <span class="badge official">官方手写校核</span>
+      <a class="cn-ref" href="course-notes.html#ch6-1">笔记 §6.1</a>
+      <a class="cn-ref" href="course-notes.html#ch6-4">§6.4</a>
+    </div>
+    <div class="q">
+      <p><b>We know:</b> \(F,\ M_B,\ \alpha,\) and \(a\).</p>
+      <p><b>Calculate:</b> Joint reactions (all internal forces and support reactions).</p>
+      <figure class="fig small"><img src="exercises/w3-ex4.png" alt="W3 Ex 4 带铰组合梁示意图"><figcaption>原题图 (CE W3 Slide 11)</figcaption></figure>
+    </div>
+    <details class="sol">
+      <summary>查看解答与验算</summary>
+      <p><b>第 1 步：从铰链 \(C\) 处切开分体。</b></p>
+      <ul>
+        <li>体 I (梁段 \(AC\)，长 \(3a\))：左端固定端反力 \(A_x\) (向右)、\(A_y\) (向上)、\(M_A\) (逆时针)；距 \(A\) 为 \(2a\) 处受外力 \(F\) (向左下方成 \(\alpha\) 角)；右端 \(C\) 处铰反力假设为 \(C_x\) (向左)、\(C_y\) (向下)。</li>
+        <li>体 II (梁段 \(CB\)，长 \(2a\))：左端 \(C\) 处依作用力与反作用力标出 \(C_x\) (向右)、\(C_y\) (向上)；右端活动铰 \(B\) 处反力 \(B_y\) (向上) 及顺时针外力偶 \(M_B\)。</li>
+      </ul>
+      <p><b>第 2 步：先解体 II 的 3 个平衡方程。</b></p>
+      \[
+        \sum F_x = 0:\quad C_x = 0
+      \]
+      \[
+        \sum M_C = 0:\quad -M_B + 2a\,B_y = 0 \implies B_y = \frac{M_B}{2a}
+      \]
+      \[
+        \sum F_y = 0:\quad C_y + B_y = 0 \implies C_y = -B_y = -\frac{M_B}{2a}
+      \]
+      <p><b>第 3 步：代回体 I 的 3 个平衡方程。</b></p>
+      \[
+        \sum F_x = 0:\quad A_x - F\cos\alpha - C_x = 0 \implies A_x = F\cos\alpha
+      \]
+      \[
+        \sum F_y = 0:\quad A_y - F\sin\alpha - C_y = 0 \implies A_y = F\sin\alpha + C_y = F\sin\alpha - \frac{M_B}{2a}
+      \]
+      \[
+        \sum M_A = 0:\quad M_A - 2a\,F\sin\alpha - 3a\,C_y = 0 \implies M_A = 2a\,F\sin\alpha + 3a\,C_y = 2a\,F\sin\alpha - \frac{3}{2}M_B
+      \]
+      <p><b>第 4 步：整体平衡校核。</b> 对整梁取力矩 \(\sum M_A = M_A - M_B - 2a\,F\sin\alpha + 5a\,B_y = (2a\,F\sin\alpha - \frac{3}{2}M_B) - M_B - 2a\,F\sin\alpha + \frac{5}{2}M_B = 0\)，完全自洽。</p>
+    </details>
+    <div class="erratum"><b>原手写解答勘误 (Slide 12)：</b>课件先正确求得 \(C_y = -\frac{M_B}{2a}\)，但在最后代回体 I 时漏掉了 \(C_y\) 的负号，误写作 \(A_y = F\sin\alpha + \frac{M_B}{2a}\) 与 \(M_A = 2a\,F\sin\alpha + \frac{3}{2}M_B\)。经整体平衡方程 \(\sum F_y = 0\) 与 \(\sum M_A = 0\) 复核，正确符号均为减号 (\(-\frac{M_B}{2a}\) 与 \(-\frac{3}{2}M_B\))。</div>
+  </article>
+</section>

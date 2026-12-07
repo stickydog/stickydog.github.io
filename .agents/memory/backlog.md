@@ -30,7 +30,7 @@
 
 - `aerodynamics/handwritten/`：手写笔记扫描 PDF (待添加)
 - `mechanics/lectures/`：Lecture 1–17 中缺 Lecture 9、Lecture 12–14
-- `mechanics/exercises/`：Central Exercise 缺 W1–W2、W7；W3–W4 无手写解答
-- `mechanics/exam/`：Test Exam 暂无解答
+- `mechanics/exercises/`：Central Exercise 缺 W1–W2、W7 (W3–W6、W8–W11 均已有手写解答并已整理至 `mechanics/exercises.html`)
+- `mechanics/exam/`：Test Exam 原卷 PDF 无官方解答 (完整自解与验算已整理至 `mechanics/exercises.html#ex`)
 - `structure-material/tutorials/`：缺 Tutorial 5 PDF (习题页包含 Tutorial 1–4、6)
 - `flight-dynamics/handwritten/`：缺 Exercise 12 手写笔记 (已有 Exercise 1–11)
