@@ -2,6 +2,11 @@
 
 > 每次 Agent 完成资料入库、课程新增、故障修复或全站巡检后，在此文件顶部追加一条简洁记录。
 
+## 2026-12-07 · 工程力学：补全 W3/W9/W11 题图条件并修复 9 张配图裁切瑕疵
+
+- **问题排查与修复**：对照全部手写板/filled 版与原版课件逐图核查后，更新 `make_figures.py` 重绘并替换 `mechanics/exercises/` 中 9 张配图：将 `w3-ex1` 至 `w3-ex4` 改从包含完整编号、力、角度与尺寸的 `EM1_CE_W3_slides _new.pdf` 裁剪；将 `w11-ex3.png` 扩大裁切范围至完整右端 `l` 标注与底部重力箭头 `G`，并补绘手写板 `EM1_CE_W11_slides-filled.pdf` p. 13 顶部的活动铰支座 `A` 与固定铰支座 `B` (同步更新 `08-w11.html` 图注)；扩大 `w9-ex2.png` 上边界以完整保留右上角 `a/2` (并遮白左上角页面标题)；微调 `w4-ex3`、`w4-ex4` 与 `w8-ex4-cut3` 裁切边界以去除边缘红框/红点杂色。
+- **构建与校验**：重编 `mechanics/_build/exercises` 后执行 `node scripts/check-site.mjs --check-builds` 通过 (`0` 错误)，并提交推送至 `origin/main`。
+
 ## 2026-12-07 · 工程力学：新增 Central Exercise W3–W11 与 Test Exam 习题网页并整合重点至课程笔记
 
 - **新建习题集源码与构建**：新增 `mechanics/_build/exercises/` (`package.json` 锁定 `katex@0.16.47`、`build.js`、`template.html`、`src/01-w3.html` 至 `src/09-exam.html`)，预渲染生成离线单文件 `mechanics/exercises.html` (1254 个 KaTeX 公式，0 错误，约 2.22 MB)。从高清 PDF 裁剪 37 张原题与官方示意图，并用 Python/Matplotlib 精绘 17 张极点图、N/Q/M 内力图、势能曲线与力法基本体系图至 `mechanics/exercises/` (共 54 张，约 4.14 MB)。
