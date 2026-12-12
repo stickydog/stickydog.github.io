@@ -34,3 +34,4 @@
 - `mechanics/exam/`：Test Exam 原卷 PDF 无官方解答 (完整自解与验算已整理至 `mechanics/exercises.html#ex`)
 - `structure-material/tutorials/`：缺 Tutorial 5 PDF (习题页包含 Tutorial 1–4、6)
 - `flight-dynamics/handwritten/`：缺 Exercise 12 手写笔记 (已有 Exercise 1–11)
+- `project-management-principles/`：2026-12-12 已完成全套入库 (Lecture 1–7、15 组课堂任务与 2 篇延伸阅读共 46 个附件托管于 Google Drive；已构建第 1–7 章 + 附录 A–C 课程笔记)

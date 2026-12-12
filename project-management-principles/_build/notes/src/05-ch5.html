@@ -1,0 +1,53 @@
+<section class="chapter" id="ch5" data-part="part3">
+  <h2 class="ch-title"><span class="ch-num">第 5 章</span>项目执行与团队采购管理<span class="ch-src">Lecture 5</span></h2>
+  <p class="lead">执行阶段将规划转化为实际交付物，同时持续跟踪进展、保障质量、组建并激励高绩效团队、实施采购与维护干系人沟通。本章整理第 5 讲的跟踪看板工具、新七大质量工具、UAT、Tuckman 模型、领导与激励理论及采购协议要点。</p>
+
+  <h3 id="ch5-1"><span class="sec-no">5.1</span> 项目跟踪、状态报告与 PMIS</h3>
+  <p>有效跟踪提供透明度 (集中信息避免遗漏)、及时识别风险并确保团队按时、按范围、按预算推进。三种常用跟踪视图各有所长：<strong>甘特图 (Gantt chart)</strong> 适合多任务、强依赖和大型团队的详细排期；<strong>路线图 (Roadmap)</strong> 适合向高层与干系人展示重大里程碑演进；<strong>燃尽图 (Burndown chart)</strong> 常见于敏捷 Scrum 团队，直观反映剩余工作量与剩余时间以预警范围蔓延。</p>
+  <p><strong>项目状态报告 (Project Status Report)</strong> 的核心要素包括项目名称、报告日期 (构成历史日志)、摘要、基于 <strong>RAG (Red–Amber–Green，红–黄–绿)</strong> 灯号的总体状态、按"关键已完成事项 (key accomplishments)"与"即将到来的里程碑 (upcoming)"整理的进展，以及包含纠偏计划与求助需求的问题清单。所有过程数据的集成与自动化发布依托<strong>项目管理信息系统 (PMIS)</strong> 完成。</p>
+
+  <h3 id="ch5-2"><span class="sec-no">5.2</span> 质量保证工具与用户验收测试 (UAT)</h3>
+  <p>讲义区分了第 4 讲的"七大基本质量工具"与执行质量保证中常用的<strong>新七大质量管理与控制工具</strong> (表 5.1)，并重点强调了交付前的<strong>用户验收测试 (User Acceptance Testing, UAT)</strong>。</p>
+  <div class="table-wrap"><table class="cols-3">
+    <thead><tr><th>质量管理与控制工具</th><th>英文原名</th><th>核心用途</th></tr></thead>
+    <tbody>
+      <tr><td>亲和图</td><td>Affinity Diagram</td><td>归类整理大量散乱想法、需求与定性数据</td></tr>
+      <tr><td>过程决策程序图</td><td>Process Decision Program Chart (PDPC)</td><td>系统预判正在制定的计划中可能出错的环节并设计对策</td></tr>
+      <tr><td>关联图</td><td>Interrelationship Diagram</td><td>理清复杂情境下多因素之间的相互因果关系</td></tr>
+      <tr><td>树形图</td><td>Tree Diagram</td><td>逐层展开实现目标所需的任务与子任务层级结构</td></tr>
+      <tr><td>优先矩阵</td><td>Prioritization Matrix</td><td>依据加权准则对多样化事项或项目请求进行重要性排序</td></tr>
+      <tr><td>活动网络图</td><td>Activity Network Diagram</td><td>以框线箭头表示项目活动间的先后依赖路径</td></tr>
+      <tr><td>矩阵图</td><td>Matrix Diagram</td><td>对比两组或多组要素之间的关联及其强弱程度</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>UAT</strong> 在真实业务场景中检验产品、服务或流程是否按用户预期运行。UAT 的七项最佳实践为：明确写出验收准则、为每项测试编制测试用例、审慎遴选典型用户、基于用户故事编写 UAT 脚本、提前告知用户预期、搭建独立测试环境以及提供分步测试指引。</p>
+
+  <h3 id="ch5-3"><span class="sec-no">5.3</span> 组建、建设与管理项目团队</h3>
+  <p><strong>组建项目团队 (Acquire Project Team)</strong> 使用预先分派 (pre-assignment)、与职能经理谈判、外部招募 (acquisition)、虚拟团队及多准则决策打分 (可用性、成本、经验、能力、知识、技能、态度、跨国因素) 获取人员，形成人员分派表与记录各成员时区、工时、假期及多项目承诺的<strong>资源日历 (resource calendars)</strong>。</p>
+  <p><strong>建设项目团队 (Develop Project Team)</strong> 旨在提升团队凝聚力与协作能力，常用培训、团队建设、制定基本规则 (ground rules，及早明确行为边界以减少误解)、集中办公 (colocation / tight matrix)、认可与无形奖励 (成长与挑战机会往往比金钱更具持续激励力) 及人员测评工具。团队演化遵循经典的 <strong>Tuckman 阶梯模型</strong> (图 5.1)：<strong>形成期 (Forming)</strong> → <strong>震荡期 (Storming)</strong> → <strong>规范期 (Norming)</strong> → <strong>成熟期 (Performing)</strong> → <strong>解散期 (Adjourning)</strong>，且当团队成员变动或面临新挑战时可能退回早期阶段。</p>
+  <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：Tuckman 团队发展五阶段模型" data-full-width="1092" style="--image-width:710px;aspect-ratio:1092 / 701"><img decoding="async" alt="Tuckman 团队发展五阶段模型" loading="lazy" src="images/fig5-1-tuckman-ladder.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 5.1</span>Tuckman 团队发展阶梯模型五阶段与回退路径</figcaption></figure>
+  <p><strong>管理项目团队 (Manage Project Team)</strong> 需通过观察交谈与绩效评估澄清职责、发掘未决问题，并化解源于稀缺资源、进度优先级或工作风格差异的冲突。讲义列出五种<strong>冲突解决策略</strong>、五种<strong>领导风格</strong>、五种<strong>项目经理权力来源</strong>及五大经典<strong>激励理论</strong>，汇总于表 5.2。</p>
+  <div class="table-wrap"><table class="cols-3">
+    <thead><tr><th>管理维度</th><th>具体类型与代表理论</th><th>核心机制与管理启示</th></tr></thead>
+    <tbody>
+      <tr><td>冲突解决五法</td><td>撤退/回避 (Withdraw)、缓和/包容 (Smooth)、妥协/调解 (Compromise)、强迫/命令 (Force，赢–输)、合作/解决问题 (Collaborate)</td><td><strong>合作/解决问题</strong>基于开放对话与多视角整合形成长期共识，效果最佳；强迫仅宜用于紧急情况</td></tr>
+      <tr><td>领导风格</td><td>专制型 (Autocratic)、官僚型 (Bureaucratic)、魅力型 (Charismatic)、民主型 (Democratic)、授权放任型 (Laissez-faire)</td><td>需依据团队成熟度与情境切换；矩阵环境中项目经理尤须依赖影响力 (influencing) 而非纯行政命令</td></tr>
+      <tr><td>五种权力</td><td>正式/法定权力 (Formal)、奖励权力 (Reward)、惩罚/强制权力 (Penalty/Coercive)、专家权力 (Expert)、感召权力 (Referent)</td><td><strong>专家权力与奖励权力</strong>最利于长期正向引导；惩罚权力易损伤团队信任</td></tr>
+      <tr><td>激励理论</td><td>Maslow 需求层次、McGregor X–Y 理论、McClelland 成就/权力/归属需求、Herzberg 双因素理论 (保健 vs 激励)、期望理论 (Expectancy)</td><td>薪资与办公环境属保健因素 (缺之不满，有之未必激励)；认可、成长与成就感才是持续激励源泉</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ch5-4"><span class="sec-no">5.4</span> 项目沟通、实施采购与干系人日志</h3>
+  <p>执行阶段的<strong>绩效报告</strong>按信息粒度分为三类：<strong>状态报告 (Status report)</strong> 详述进度、成本、质量、风险与问题的当前状态；<strong>进展报告 (Progress report)</strong> 高层次概括报告期内已完成的工作；<strong>预测报告 (Forecast report)</strong> 推演未来计划工作走势，常以柱状图、S 曲线、直方图与表格呈现。</p>
+  <p><strong>实施采购 (Conduct Procurement)</strong> 包含投标人会议 (bidder conference，须确保所有潜在卖方对任何问答享有完全同等的信息透明度)、按加权评分的建议书评估、独立成本估算 (若内外部估算差异过大，往往说明 SOW 存在歧义)、过往业绩分析与采购谈判。双方达成一致后签署具有法律约束力的<strong>协议/合同 (Agreement)</strong>，涵盖工作说明书、进度基线、履约期、交付地、付款条件、验收准则、质保保险、履约保函、责任限制、奖惩、变更处理与终止条款 (参见课堂任务 <code>Task SOW</code>)。</p>
+  <p>在<strong>管理干系人参与</strong>过程中，所有变更请求 (含被拒绝的变更请求) 及时间/成本/风险影响均记入<strong>变更日志 (change log)</strong>，而阻碍项目推进的现实问题则通过<strong>问题日志 (issue log)</strong> 明确编号、类别、影响、紧迫性、责任方、行动计划与截止日期 (参见课堂任务 <code>Task Project Status Report</code>)。</p>
+
+  <div class="keypoints">
+    <p class="kp-title">本章要点</p>
+    <ul>
+      <li>甘特图、路线图与燃尽图服务于不同颗粒度的跟踪需求，RAG 状态报告须同时说明偏差原因与恢复至绿灯的行动方案。</li>
+      <li>团队建设沿 Tuckman 五阶段推进，管理冲突首选合作/解决问题 (Collaborate)，并以专家权力和内在激励提升团队效能。</li>
+      <li>实施采购需保障投标人会议的公平透明，并用变更日志与问题日志闭环跟踪干系人诉求与执行障碍。</li>
+    </ul>
+  </div>
+</section>

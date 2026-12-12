@@ -1,0 +1,69 @@
+<section class="chapter" id="ch6" data-part="part3">
+  <h2 class="ch-title"><span class="ch-num">第 6 章</span>项目监控与挣值管理<span class="ch-src">Lecture 6 · Task SPI/CPI</span></h2>
+  <p class="lead">监控过程组持续测量实际绩效并与基准对比，及时识别偏差、审批变更并预测完工走势。本章系统整理范围/进度/成本控制要点、挣值管理 (EVM) 完整公式体系与四阶段软件项目算例，以及 ROAM 问题处置框架。</p>
+
+  <h3 id="ch6-1"><span class="sec-no">6.1</span> 综合变更控制与范围管控</h3>
+  <p><strong>监控项目工作</strong>追踪、评审并报告项目进展，避免演变为危机管理；其中的<strong>实施综合变更控制 (perform integrated change control)</strong> 负责评审、审批并统筹管理所有变更请求 (使用标准化的变更请求表 Change Request Form，评估对范围、成本、风险、质量、资源与工期的综合影响)。</p>
+  <p>范围管控包含两个互补过程：<strong>确认范围 (Validate Scope)</strong> 使已完成的可交付物获得客户正式验收，增强最终验收的客观性；<strong>控制范围 (Control Scope)</strong> 则监督项目与产品范围状态并管理范围基准变更，重点防范两类失控行为：</p>
+  <ul>
+    <li><strong>范围蔓延 (scope creep)</strong>：未经正式变更控制而随意向项目范围添加新需求或工作。</li>
+    <li><strong>镀金 (gold plating)</strong>：团队成员擅自交付超出原定需求或规格的额外功能。</li>
+  </ul>
+
+  <h3 id="ch6-2"><span class="sec-no">6.2</span> 挣值管理 (EVM) 指标体系与 S 曲线</h3>
+  <p><strong>挣值管理 (Earned Value Management, EVM)</strong> 将范围、进度与成本三大基线整合在同一货币尺度下进行客观评估。(注：原讲义第 6 讲 p. 13–14 及 <code>06.d2</code> 第 2 页标题误拼为 "EMV"，此处实指挣值管理 EVM；第 4 章的 EMV 为预期货币价值。) 三个基础输入量为：</p>
+  <ul>
+    <li><strong>完工预算 (Budget at Completion, BAC)</strong>：项目的总计划价值 (经批准的成本基准总和)。</li>
+    <li><strong>计划价值 (Planned Value, PV)</strong>：截至数据日期计划应完成工作的预算价值，\(\text{PV} = \text{BAC} \times \text{计划完成百分比}\)。</li>
+    <li><strong>挣值 (Earned Value, EV)</strong>：截至数据日期实际已完成工作的预算价值，\(\text{EV} = \text{BAC} \times \text{实际完成百分比}\)。</li>
+    <li><strong>实际成本 (Actual Cost, AC)</strong>：截至数据日期为完成相应工作实际发生的全部成本支出。</li>
+  </ul>
+  <p>表 6.1 汇总了 EVM 的偏差、绩效指数与完工预测公式，图 6.1 展示了各项指标在累积成本 S 曲线 (S-Curve) 上的几何对应关系。</p>
+  <div class="table-wrap"><table class="cols-3">
+    <thead><tr><th>指标名称与缩写</th><th>计算公式</th><th>判据与适用条件说明</th></tr></thead>
+    <tbody>
+      <tr><td>成本偏差 (CV)</td><td>\( \text{CV} = \text{EV} - \text{AC} \)</td><td>\(> 0\) 低于预算 (节支)；\(= 0\) 符合预算；\(< 0\) 超出预算</td></tr>
+      <tr><td>进度偏差 (SV)</td><td>\( \text{SV} = \text{EV} - \text{PV} \)</td><td>\(> 0\) 超前进度；\(= 0\) 按时；\(< 0\) 落后进度</td></tr>
+      <tr><td>成本绩效指数 (CPI)</td><td>\( \text{CPI} = \dfrac{\text{EV}}{\text{AC}} \)</td><td>\(> 1\) 成本效率高 (每花 1 元创造超过 1 元价值)；\(< 1\) 超支</td></tr>
+      <tr><td>进度绩效指数 (SPI)</td><td>\( \text{SPI} = \dfrac{\text{EV}}{\text{PV}} \)</td><td>\(> 1\) 进度超前；\(< 1\) 进度滞后</td></tr>
+      <tr><td>完工估算 (EAC) — 重估</td><td>\( \text{EAC} = \text{AC} + \text{自下而上 ETC} \)</td><td>原预算假设不再有效，需对剩余工作重新自下而上估算</td></tr>
+      <tr><td>完工估算 (EAC) — 典型 CPI</td><td>\( \text{EAC} = \dfrac{\text{BAC}}{\text{CPI}} \)</td><td>假定项目剩余阶段仍保持当前 CPI 绩效水平 (最常用)</td></tr>
+      <tr><td>完工估算 (EAC) — 非典型偏差</td><td>\( \text{EAC} = \text{AC} + (\text{BAC} - \text{EV}) \)</td><td>当前偏差属一次性异常，剩余工作按原计划单价执行</td></tr>
+      <tr><td>完工估算 (EAC) — CPI 与 SPI 共同作用</td><td>\( \text{EAC} = \text{AC} + \dfrac{\text{BAC} - \text{EV}}{\text{CPI} \times \text{SPI}} \)</td><td>进度与成本相互制约，后续工作同时受 CPI 与 SPI 影响</td></tr>
+      <tr><td>完工尚需估算 (ETC)</td><td>\( \text{ETC} = \text{EAC} - \text{AC} \)</td><td>完成全部剩余工作预计还需投入的资金</td></tr>
+      <tr><td>完工偏差 (VAC)</td><td>\( \text{VAC} = \text{BAC} - \text{EAC} \)</td><td>预计项目结束时的总预算结余 (&gt; 0) 或赤字 (&lt; 0)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><strong>原课件勘误</strong>：第 6 讲 p. 18 绩效状态对照表中将 "CPI = 1 预算内" 的偏差条件误印为 <code>SV = 0</code> (应为 \(\text{CV} = 0\))，并将 "CPI &gt; 1 低于预算" 误印为 <code>CV &gt; 1</code> (应为 \(\text{CV} > 0\))；阅读原课件时应予留意。</p>
+  <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：挣值管理 EVM S 曲线图" data-full-width="1214" style="--image-width:720px;aspect-ratio:1214 / 600"><img decoding="async" alt="挣值管理 EVM S 曲线图" loading="lazy" src="images/fig6-1-evm-scurve.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 6.1</span>挣值管理 (EVM) S 曲线：PV、EV、AC 与 ETC、BAC、EAC 及管理储备关系</figcaption></figure>
+
+  <h3 id="ch6-3"><span class="sec-no">6.3</span> 课堂算例：四阶段软件项目 EVM 核算</h3>
+  <blockquote><strong>例 6.1 (Lecture 6 p. 16–17 &amp; Task SPI/CPI)</strong>：某软件开发项目共分 4 个顺序进行的阶段，计划每阶段耗时 1 个月、预算 \(10{,}000\) 美元 (故 \(\text{BAC} = 40{,}000\) 美元)。现处于第 3 个月末，各阶段实际进展为：阶段 1 (需求定义) 已完成、实际花费 \(10{,}000\) 美元；阶段 2 (架构与设计) 已完成、实际花费 \(12{,}000\) 美元；阶段 3 (开发与单元测试) 仅完成 \(50\%\)、实际花费 \(9{,}000\) 美元；阶段 4 (系统测试与上线) 尚未开始。计算 \(\text{PV}, \text{EV}, \text{AC}, \text{CV}, \text{SV}, \text{CPI}, \text{SPI}\)。</blockquote>
+  <p><strong>逐步求解 (对照 <code>06.d3 Task SPI CPI (Answer)</code>)</strong>：</p>
+  <ul>
+    <li><strong>计划价值</strong>：第 3 个月末按计划前 3 阶段均应完成，\(\text{PV} = 10{,}000 + 10{,}000 + 10{,}000 = 30{,}000\) 美元。</li>
+    <li><strong>挣值</strong>：前 2 阶段 \(100\%\) 完成，第 3 阶段完成 \(50\%\)，\(\text{EV} = 10{,}000 + 10{,}000 + 0.5 \times 10{,}000 = 25{,}000\) 美元。</li>
+    <li><strong>实际成本</strong>：\(\text{AC} = 10{,}000 + 12{,}000 + 9{,}000 = 31{,}000\) 美元。</li>
+    <li><strong>成本与进度偏差</strong>：\(\text{CV} = 25{,}000 - 31{,}000 = -6{,}000\) 美元 (超支)；\(\text{SV} = 25{,}000 - 30{,}000 = -5{,}000\) 美元 (落后)。</li>
+    <li><strong>绩效指数</strong>：\(\text{CPI} = 25{,}000 / 31{,}000 \approx 0.806\) (原解答表保留截断值 \(0.80\)，即每花 1 美元仅产出约 0.81 美元价值)；\(\text{SPI} = 25{,}000 / 30{,}000 \approx 0.833\) (原解答取 \(0.83\)，即仅按原计划速率的 \(83\%\) 推进)。</li>
+    <li><strong>延伸预测</strong>：若按当前 CPI 延续，\(\text{EAC} = 40{,}000 / 0.80645 \approx 49{,}600\) 美元 (若按课件截断 \(\text{CPI} = 0.80\) 则为 \(50{,}000\) 美元)，预计完工赤字约 \(9{,}600\text{–}10{,}000\) 美元。</li>
+  </ul>
+
+  <h3 id="ch6-4"><span class="sec-no">6.4</span> 质量、沟通、采购控制与 ROAM 问题处置</h3>
+  <p>除进度与成本控制外，监控过程组还包括四项专项控制与敏捷看板实践：</p>
+  <ul>
+    <li><strong>控制质量</strong>：采用七大基本质量工具、统计抽样与检查 (inspections / 同行评审 / 审计 / 走查) 验证可交付物与已批准变更的落实。</li>
+    <li><strong>控制沟通与控制干系人</strong>：依托信息管理系统与问题日志追踪干系人诉求解决时效，随环境演变动态调整参与策略。</li>
+    <li><strong>控制采购</strong>：将指导与管理项目工作、控制质量、综合变更控制与控制风险四大过程贯通至合同履约，开展采购绩效评审、检查审计与索赔管理；并使用<strong>记录管理系统 (Record Management System, RMS)</strong> 归档合同文档与<strong>工作绩效信息 (WPI)</strong>，为潜在争议与后续采购提供依据。</li>
+    <li><strong>课堂任务补充 (<code>Task Gantt+Cost</code>、<code>Task KANBAN</code> 与 <code>Task ROAM Analysis</code>)</strong>：跟踪实际周进度与成本实现 (Realization 01–05)，并用 <strong>ROAM 分析</strong>把已转化成现实问题的风险归入四类：<strong>已解决 (Resolved)</strong>、<strong>已指派负责人 (Owned)</strong>、<strong>已接受 (Accepted)</strong> 与<strong>已减轻 (Mitigated)</strong>。</li>
+  </ul>
+
+  <div class="keypoints">
+    <p class="kp-title">本章要点</p>
+    <ul>
+      <li>范围控制须同时防范未经审批的"范围蔓延"与团队擅自加码的"镀金"；综合变更控制是所有基准变更的唯一出口。</li>
+      <li>EVM 以 PV、EV、AC 为基石，通过 CV/SV 衡量绝对偏差、CPI/SPI 衡量效率，并区分四种情景计算 EAC 完工估算。</li>
+      <li>\( \text{CPI} < 1 \) 或 \( \text{CV} < 0 \) 表示成本超支；\( \text{SPI} < 1 \) 或 \( \text{SV} < 0 \) 表示进度落后；ROAM 为已发生问题提供简洁的闭环归类框架。</li>
+    </ul>
+  </div>
+</section>

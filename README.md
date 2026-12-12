@@ -68,6 +68,10 @@ introduction-to-aeronautics/  Introduction to Aeronautics (航空概论)
   exercises/             习题网页用到的示意图与对比曲线
   _build/exercises/      习题网页的源文件：改 src/*.html 后在该目录运行 npm install && npm run build
   lectures/              课件 Lecture 1–7 (PDF)
+project-management-principles/  Project Management Principles (项目管理原理)
+  index.html             该课程的资料目录 (课件、课堂任务与延伸阅读均托管于 Drive)
+  course-notes.html      课程笔记 (由 _build/notes/ 预渲染生成)
+  _build/notes/          课程笔记源码、图解与 course.json，使用 scripts/build-notes.mjs 构建
 ```
 
 ## 添加资料

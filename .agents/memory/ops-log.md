@@ -2,6 +2,14 @@
 
 > 每次 Agent 完成资料入库、课程新增、故障修复或全站巡检后，在此文件顶部追加一条简洁记录。
 
+## 2026-12-12 · 新增课程 Project Management Principles 项目管理原理并入库 46 份资料
+
+- **三方待办巡检**：检查本地 `_inbox/project-management-principal/` (46 份课程资料 + `todo.txt`)、Google Drive `_inbox` (空) 与 GitHub `agent-todo` Issues (0 个开放)。按讲义首页正式课程名规范化目录 slug 为 `project-management-principles`。
+- **Google Drive 分流托管**：在 `stickydog-study-notes/courses/project-management-principles/` 下创建 `lectures/`、`tasks/`、`readings/` 子目录，将全部 46 份 PDF / DOCX / XLSX 资料规范化重命名为小写连字符格式后上传 (继承 `anyoneWithLink` 只读权限)，并登记至 `.agents/memory/drive-manifest.json` (全站累计 24 个目录、141 份文件)。
+- **课程脚手架与笔记构建**：通过 `scripts/new-course.mjs` 初始化 `project-management-principles/`，从 Lecture 1–7 裁剪 20 幅核心图解至 `project-management-principles/_build/notes/images/`，编写 `01-ch1.html`–`07-ch7.html` 及附录 `90-appA.html`–`92-appC.html` (含价值交付系统、12 项原则、8 大绩效域、NPV/IRR/ROI 算例、WBS/PDM/CPM/PERT、质量与风险工具、合同类型、Tuckman 模型、EVM S 曲线与 4 阶段软件项目计算、ROAM 分析及 MCA / Spotify 延伸阅读，并随文标注第 6 讲 p. 13–14 `"EMV"` 与 p. 18 `"SV = 0"` / `"CV > 1"` 课件笔误)，经 `node scripts/build-notes.mjs project-management-principles` 生成单文件 `project-management-principles/course-notes.html` (186 个 KaTeX 公式，0 错误)。
+- **全站登记与验收**：更新 `project-management-principles/index.html`、`index.html`、`AGENTS.md`、`README.md` 与 `.agents/memory/backlog.md`；浏览器实地验收桌面端 (`1280×800`) 与移动端 (`375×812`) 布局及交互 (修复第 3 章例 3.1 行间公式缺少 `.eq` 包裹导致的移动端横向溢出后复测通过，0 控制台报错)；将 `_inbox/project-management-principal/` 归档至 `.agents/runtime/inbox-archive/`。
+- **质检门禁**：运行 `node scripts/check-site.mjs --check-builds` 通过 (`0` 错误)。
+
 ## 2026-12-08 · 工程力学：交叉比对 Lecture 1–17 补全课程笔记缺失推导、例题与小测
 
 - **逐页核查与勘误**：逐页比对全部 13 份讲义 (`lecture_1`–`8, 10, 11, 15, 16, 17.pdf`) 与 `mechanics/course-notes.html`，修正第 11 章 §11.1 将"承受竖直向下均布载荷 $q$ 的左侧水平悬臂段 3"误述为"带水平线载荷立柱"的错误，并随文勘误 Lecture 10 p. 11 与 Lecture 15 p. 20 原课件印刷笔误。

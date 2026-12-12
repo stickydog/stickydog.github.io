@@ -1,0 +1,43 @@
+{
+  "slug": "project-management-principles",
+  "englishName": "Project Management Principles",
+  "chineseName": "项目管理原理",
+  "kicker": "Project Management Principles · Lecture 1–7 & Readings",
+  "heroTitle": "项目管理原理 课程笔记",
+  "heroLead": "以 Dr.-Ing. Ali Bawono (PMP, TUM Asia, 2026) 课程讲义为主线，结合 PMBOK 第六版过程组与第七版原则及绩效域体系整理，涵盖价值交付、启动评估、全过程规划、执行与团队领导、挣值监控 (EVM)、项目收尾及延伸阅读 (MCA 与 Spotify 模型)。全书共 7 章与 3 个附录，附 20 幅讲义核心图解。",
+  "description": "项目管理原理 (Project Management Principles) 课程笔记：12 项原则、8 大绩效域、NPV/IRR/ROI 评估、WBS/CPM/PERT、风险与采购、挣值管理 (EVM)、项目收尾及复习附录。",
+  "defaultTbTitle": "项目管理原理 课程笔记 · 课程总览",
+  "footerSource": "内容整理自 Dr.-Ing. Ali Bawono, PMP (TUM Asia, 2026) Project Management Principles 讲义与课堂任务",
+  "updatedDate": "2026-12-12",
+  "parts": [
+    {
+      "id": "part1",
+      "no": "第一部分",
+      "name": "原理与绩效域",
+      "range": "第 1–2 章",
+      "chapters": ["ch1", "ch2"]
+    },
+    {
+      "id": "part2",
+      "no": "第二部分",
+      "name": "启动与规划",
+      "range": "第 3–4 章",
+      "chapters": ["ch3", "ch4"]
+    },
+    {
+      "id": "part3",
+      "no": "第三部分",
+      "name": "执行、监控与收尾",
+      "range": "第 5–7 章",
+      "chapters": ["ch5", "ch6", "ch7"]
+    },
+    {
+      "id": "partA",
+      "no": "附录",
+      "name": "复习工具",
+      "range": "附录 A–C",
+      "isAppendix": true,
+      "chapters": ["appA", "appB", "appC"]
+    }
+  ]
+}

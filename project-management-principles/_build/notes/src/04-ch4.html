@@ -1,0 +1,95 @@
+<section class="chapter" id="ch4" data-part="part2">
+  <h2 class="ch-title"><span class="ch-num">第 4 章</span>项目规划全过程<span class="ch-src">Lecture 4</span></h2>
+  <p class="lead">规划阶段把已批准的项目章程转化为可执行的基准计划，贯穿范围、进度、成本、质量、资源、沟通、风险、采购与干系人九大知识领域。本章完整梳理第 4 讲的规划流程、核心模型、定量公式与 12 幅讲义图解。</p>
+
+  <h3 id="ch4-1"><span class="sec-no">4.1</span> 项目管理计划与范围基准 (WBS)</h3>
+  <p>在获得项目章程批准与主要干系人签字确认后，团队通过头脑风暴、冲突解决、问题求解与会议管理等引导技术 (facilitation techniques) 制定<strong>项目管理计划 (Project Management Plan)</strong>。它由<strong>项目基准 (三大基准：范围基准、进度基准、成本基准)</strong> 与 <strong>13 项子管理计划</strong>组成：需求、范围、进度、成本、质量、过程改进、人力资源、沟通、采购、干系人、风险、变更及配置管理计划。</p>
+  <p><strong>项目范围管理 (project scope management)</strong> 确保项目包含且仅包含成功交付所需的全部工作，并区分<strong>产品范围</strong> (产品或服务的特性与功能) 与<strong>项目范围</strong> (为交付产品而必须完成的工作)。关键过程如下：</p>
+  <ul>
+    <li><strong>收集需求</strong>：常用焦点小组、引导式研讨会、群体创新技术 (头脑风暴、名义小组技术、思维导图、亲和图、多准则决策分析)、群体决策方法 (一致同意、大多数、相对多数、独裁) 及<strong>Delphi 技术</strong> (向地理分散的专家多轮匿名问卷征询并由引导者汇总，避免权威效应)。需求文档需配套<strong>上下文图 (context diagram)</strong> 与<strong>需求跟踪矩阵 (RTM)</strong> 以建立业务目标到测试用例的可追溯链路。</li>
+    <li><strong>定义范围</strong>：运用产品分析 (产品分解、系统工程、价值工程/价值分析) 与备选方案生成输出<strong>项目范围说明书 (Project Scope Statement)</strong>，明确产品范围描述、验收准则、可交付物、<strong>项目除外责任 (exclusions)</strong>、约束与假设。</li>
+    <li><strong>创建工作分解结构 (WBS)</strong>：遵循 <strong>100% 规则</strong> (底层工作汇总必须严格等于上层全部工作，既不遗漏也不额外增加)，逐层分解至既不可再合理细分、又可准确估算成本与工期的最底层单元——<strong>工作包 (work package)</strong>。管理层用于实施挣值分析与绩效控制的层级称为<strong>控制账户 (control account)</strong>。<strong>范围基准 (scope baseline)</strong> 由项目范围说明书、WBS 与 WBS 词典三部分构成。</li>
+  </ul>
+  <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：WBS 分解结构示例" data-full-width="1236" style="--image-width:720px;aspect-ratio:1236 / 567"><img decoding="async" alt="WBS 分解结构示例" loading="lazy" src="images/fig4-1-wbs-decomposition.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 4.1</span>工作分解结构 (WBS) 分层分解示意图 (引自 Elite Minds Learning)</figcaption></figure>
+
+  <h3 id="ch4-2"><span class="sec-no">4.2</span> 进度规划：PDM、三点估算与关键路径法</h3>
+  <p>进度管理计划规定进度模型方法、准确度、度量单位与报告格式。定义活动时，对于远期细节尚不清晰的项目可采用<strong>滚动式规划 (rolling wave planning)</strong>——近期工作详尽规划、远期工作保留高层级概貌。活动工作量分为三类：<strong>离散型投入 (Discrete Effort, DE)</strong> 直接产出可衡量成果 (如软件模块)；<strong>分摊型投入 (Apportioned Effort, AE)</strong> 按比例依附于离散活动且不易单独拆分 (如测试、检验与验证)；<strong>投入水平型 (Level of Effort, LOE)</strong> 不产生独立可交付物而随时间持续消耗 (如每日站会、预算核算、客户联络)。</p>
+  <p>排列活动顺序使用<strong>紧前关系绘图法 (Precedence Diagramming Method, PDM / 节点法 AON)</strong>，包含四种依赖关系与提前/滞后量 (图 4.2–4.3)：完成到开始 (FS)、开始到开始 (SS)、完成到完成 (FF) 与开始到完成 (SF)。其中<strong>提前量 (lead)</strong> 仅用于 FS 关系 (允许后继活动提前并行)，而<strong>滞后量 (lag)</strong> 可用于所有四种关系 (如 FS + 15 表示等待 15 天固化)。</p>
+  <div class="fig-row" style="--n:2">
+    <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：PDM 四种逻辑依赖关系" data-full-width="904" style="--image-width:588px;aspect-ratio:904 / 528"><img decoding="async" alt="PDM 四种逻辑依赖关系" loading="lazy" src="images/fig4-2-pdm-relationships.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 4.2</span>紧前关系绘图法 (PDM/AON) 四种活动依赖关系 (引自 PMI)</figcaption></figure>
+    <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：包含提前与滞后量的进度网络图" data-full-width="932" style="--image-width:606px;aspect-ratio:932 / 566"><img decoding="async" alt="包含提前与滞后量的进度网络图" loading="lazy" src="images/fig4-3-schedule-network.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 4.3</span>含 SS、FF 及 FS+15 滞后量的项目进度网络图 (引自 PMI)</figcaption></figure>
+  </div>
+  <p>估算活动持续时间与成本常结合<strong>类比估算 (analogous)</strong> (借鉴历史相似项目，快但粗略)、<strong>参数估算 (parametric)</strong> (利用历史参数模型，如每小时敷设 \(25\text{ m}\) 电缆，\(1000\text{ m}\) 需 \(40\text{ h}\))、<strong>自下而上估算 (bottom-up)</strong> 与<strong>三点估算 (three-point estimating)</strong>。设乐观值 \(t_O\)、最可能值 \(t_M\)、悲观值 \(t_P\)，两种常用分布的期望值公式为：</p>
+  <div class="eq">\[ t_E^{\text{Tri}} = \frac{t_O + t_M + t_P}{3} \quad (\text{三角分布}), \qquad t_E^{\text{PERT}} = \frac{t_O + 4 t_M + t_P}{6} \quad (\text{Beta / PERT 分布}) \]</div>
+  <p>在储备分析中，<strong>应急储备 (contingency reserve)</strong> 包含在进度与成本基准内，用于应对已识别的"已知–未知"风险；<strong>管理储备 (management reserve)</strong> 不计入基准，但属于总体项目工期与预算需求，用于应对"未知–未知"突发事件。</p>
+  <p>制定进度计划的核心算法是<strong>关键路径法 (Critical Path Method, CPM)</strong>：通过正推计算各活动的最早开始 (\(\text{ES}\)) 与最早完成 (\(\text{EF}\))，通过逆推计算最晚开始 (\(\text{LS}\)) 与最晚完成 (\(\text{LF}\))。网络中持续时间最长的路径即为<strong>关键路径 (critical path)</strong>，决定项目最短可能总工期。<strong>总浮动时间 (total float)</strong> 为不延误项目完工日期的活动最大机动时间 \(\text{TF} = \text{LS} - \text{ES} = \text{LF} - \text{EF}\)；<strong>自由浮动时间 (free float)</strong> 为不延误任何紧后活动最早开始时间的机动时间。图 4.4 示出了经典算例：路径 A–B–D 工期为 25 (B 有 5 天总浮动时间)，而关键路径 A–C–D 工期为 30 (总浮动时间为 0)。</p>
+  <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：关键路径法 CPM 正逆推示例" data-full-width="1355" style="--image-width:720px;aspect-ratio:1355 / 738"><img decoding="async" alt="关键路径法 CPM 正逆推示例" loading="lazy" src="images/fig4-4-cpm-critical-path.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 4.4</span>关键路径法 (CPM) 节点正推/逆推与总浮动时间计算示例 (引自 PMI)</figcaption></figure>
+  <p>除 CPM 外，讲义还对比了以下进度优化与展示技术：</p>
+  <ul>
+    <li><strong>关键链法 (Critical Chain Method, CCM)</strong>：考虑资源约束并在关键链末端及汇入分支设置缓冲 (buffers)。</li>
+    <li><strong>资源优化</strong>：<strong>资源平衡 (resource leveling)</strong> 根据资源可用上限调整活动时间，<strong>往往会改变原有关键路径</strong>；<strong>资源平滑 (resource smoothing)</strong> 仅在活动总/自由浮动时间内微调资源峰值，<strong>不改变关键路径</strong>。</li>
+    <li><strong>进度压缩 (schedule compression)</strong> (图 4.5)：<strong>快速跟进 (fast tracking)</strong> 将原串行活动改为并行交叉，不直接加人但<strong>增加返工与风险</strong>；<strong>赶工 (crashing)</strong> 通过增加资源压缩关键路径活动工期，<strong>增加成本</strong>。</li>
+    <li><strong>进度展示</strong>：甘特图 (Gantt chart)、里程碑图 (milestone 持续时间为零)、进度网络图及跨多工作包/里程碑的<strong>吊床活动 (hammock activity)</strong>。</li>
+  </ul>
+  <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：进度压缩两种方法对比" data-full-width="952" style="--image-width:619px;aspect-ratio:952 / 588"><img decoding="async" alt="进度压缩两种方法对比" loading="lazy" src="images/fig4-5-schedule-compression.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 4.5</span>进度压缩对比：快速跟进 (Fast Tracked) 增加风险，赶工 (Crashed) 增加成本 (引自 GetX Institute)</figcaption></figure>
+
+  <h3 id="ch4-3"><span class="sec-no">4.3</span> 成本基准与质量规划工具</h3>
+  <p>成本规划关注<strong>全生命周期成本 (life cycle costing)</strong> (包含投产后的运维费用) 与<strong>价值工程/价值分析</strong> (在不缩减范围的前提下寻找更低成本的实现方式)。估算精度按阶段演进：启动阶段使用<strong>粗略量级估算 (ROM)</strong>，偏差区间为 \(-25\%\) 至 \(+75\%\)；后期使用<strong>确定性估算 (definitive estimate)</strong>，偏差收敛至 \(-5\%\) 至 \(+10\%\)。通过自下而上将活动成本汇总为工作包成本估算，叠加活动及工作包应急储备并归集至控制账户，形成经批准按时间分摊的<strong>成本基准 (cost baseline)</strong>；成本基准再叠加管理储备即构成<strong>项目总预算与资金需求</strong> (图 4.6)。</p>
+  <div class="fig-row" style="--n:2">
+    <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：项目成本基准与管理储备构成" data-full-width="1075" style="--image-width:699px;aspect-ratio:1075 / 515"><img decoding="async" alt="项目成本基准与管理储备构成" loading="lazy" src="images/fig4-6-cost-baseline.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 4.6</span>项目预算自下而上汇总：成本基准与管理储备组成关系 (引自 Google PM)</figcaption></figure>
+    <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：质量成本分类" data-full-width="1320" style="--image-width:720px;aspect-ratio:1320 / 478"><img decoding="async" alt="质量成本分类" loading="lazy" src="images/fig4-7-cost-of-quality.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 4.7</span>质量成本 (COQ)：一致性成本 (预防/评估) vs 非一致性成本 (内/外部失败)</figcaption></figure>
+  </div>
+  <p>质量规划必须严格区分<strong>质量 (quality)</strong> 与<strong>等级 (grade)</strong>：质量是"满足需求与适用性"的纵向好坏度量 (低质量永远不可接受)；等级是对相同功能用途但技术特性不同的产品所作的横向分级 (基础版 vs 旗舰版)。例如低等级高质量的 Spotify 免费版或经济型旅馆 (功能简朴但稳定可靠)，优于高等级低质量但崩溃频发的昂贵专业软件或疏于清洁的豪华套房。</p>
+  <p>同样须区分<strong>准确度 (accuracy，与真值的偏离)</strong> 与<strong>精确度 (precision，重复预测的聚集度)</strong>：若预算目标为 \(500{,}000\) 美元，四次预测均在 \(434{,}500\text{–}435{,}500\) 美元之间则"精确但不准确" (存在系统性漏项，最为危险)；而在 \(499{,}500\text{–}500{,}500\) 美元之间则"既准确又精确"。</p>
+  <p>持续改进依托 Shewhart 提出、Deming 发展的 <strong>PDCA (Plan–Do–Check–Act)</strong> 循环、TQM、Six Sigma / Lean Six Sigma 以及 OPM3、CMMI 等成熟度模型。质量控制与问题定位采用<strong>七大基本质量工具</strong>：</p>
+  <ul>
+    <li><strong>因果图 (Cause-and-Effect / Fishbone / Ishikawa diagram)</strong>：追溯缺陷根本原因。</li>
+    <li><strong>流程图 (Flowchart)</strong>：识别流程冗余与瓶颈，辅助估算质量成本。</li>
+    <li><strong>核查表 (Check sheet / Tally sheet)</strong>：结构化收集与统计缺陷频次数据。</li>
+    <li><strong>帕累托图 (Pareto diagram)</strong>：依据 80/20 法则对问题原因按频率排序，聚焦关键少数。</li>
+    <li><strong>直方图 (Histogram)</strong>：Karl Pearson 引入，展示数据分布密度与高频特征。</li>
+    <li><strong>控制图 (Control chart / Shewhart chart)</strong> (图 4.8)：监测过程在上下控制限 (UCL/LCL) 之间是否受控且稳定；超出控制限或呈现非随机趋势即指示特殊原因变异 (special cause)。</li>
+    <li><strong>散点图 (Scatter diagram)</strong>：检验两变量之间的相关性与因果线索。</li>
+  </ul>
+  <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：Shewhart 控制图示例" data-full-width="718" style="--image-width:467px;aspect-ratio:718 / 458"><img decoding="async" alt="Shewhart 控制图示例" loading="lazy" src="images/fig4-8-control-chart.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 4.8</span>控制图 (Shewhart Chart)：利用 UCL/LCL 识别正常波动与失控异常点</figcaption></figure>
+
+  <h3 id="ch4-4"><span class="sec-no">4.4</span> 团队职责、沟通渠道与风险分析</h3>
+  <p>人力资源规划通过组织结构图与 RAM (如 RACI) 明确角色与人员配备计划，并区分<strong>职能经理</strong> (拥有并管理部门资源，通常是该专业领域专家) 与<strong>项目经理</strong> (对项目质量与成败负责，但不一定直接拥有资源，需与职能经理协商调配资源；项目失败由项目经理担责，成功归于全团队)。</p>
+  <p>项目经理约 90% 的时间用于沟通。沟通规划需兼顾有效性与高效率 (只传递所需信息)，涵盖内外部、正式/非正式、垂直/水平、书面/口头及非语言等维度，并依据紧迫性、技术可用性、易用性与保密性选择<strong>交互式 (interactive)</strong>、<strong>推式 (push)</strong> 或<strong>拉式 (pull)</strong> 沟通方法。对于 \(n\) 名干系人，潜在双向沟通渠道总数为：</p>
+  <div class="eq">\[ N_{\text{channels}} = \frac{n(n - 1)}{2} \]</div>
+  <p>项目干系人规模每增加数人，沟通复杂度即呈二次方增长，因此必须在沟通管理计划中写明受众、内容、频率、发布授权人、升级路径与资源预算。</p>
+  <p><strong>规划风险管理</strong>首先界定组织的<strong>风险偏好</strong>、<strong>风险容忍度 (risk tolerance)</strong> 与<strong>风险临界值</strong> (低于临界值可接受，高于临界值不可容忍)。识别风险采用头脑风暴、Delphi、访谈、根本原因分析与 <strong>SWOT 分析</strong> (内部优势 Strengths/劣势 Weaknesses 与外部机会 Opportunities/威胁 Threats，图 4.9)，成果写入<strong>风险登记册 (risk register)</strong>。</p>
+  <div class="fig-row" style="--n:2">
+    <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：SWOT 四象限分析" data-full-width="688" style="--image-width:447px;aspect-ratio:688 / 637"><img decoding="async" alt="SWOT 四象限分析" loading="lazy" src="images/fig4-9-swot-analysis.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 4.9</span>SWOT 分析：识别内部起源 (S/W) 与外部环境起源 (O/T) 的风险因素</figcaption></figure>
+    <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：概率与影响矩阵" data-full-width="1225" style="--image-width:720px;aspect-ratio:1225 / 722"><img decoding="async" alt="概率与影响矩阵" loading="lazy" src="images/fig4-10-risk-matrix.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 4.10</span>定性风险分析：威胁与机会双侧概率–影响评级矩阵</figcaption></figure>
+  </div>
+  <p><strong>定性风险分析</strong>通过概率与影响评估、概率/影响矩阵 (图 4.10)、风险分解结构 (RBS) 分类及紧迫性评估排出风险优先级。对于高复杂度高金额项目，进一步开展<strong>定量风险分析</strong>：包括<strong>敏感性分析</strong> (龙卷风图 tornado diagram)、<strong>预期货币价值 (Expected Monetary Value, EMV)</strong> 与<strong>蒙特卡洛模拟 (Monte Carlo simulation)</strong>。其中 EMV 计算各情景收益与发生概率乘积之和，常结合决策树 (图 4.11) 比较方案期望净值：</p>
+  <div class="eq">\[ \text{EMV} = \sum_{k} P_k \cdot V_k \]</div>
+  <blockquote><strong>例 4.1 (图 4.11 决策树算例)</strong>：新建工厂需投资 \(120\text{ M}\) 美元，若强需求 (\(60\%\)) 回报 \(200\text{ M}\) (净路径值 \(+80\text{ M}\))，弱需求 (\(40\%\)) 回报 \(90\text{ M}\) (净路径值 \(-30\text{ M}\))，期望值 \(\text{EMV} = 0.6 \times 80 + 0.4 \times (-30) = 36\text{ M}\) 美元；改建工厂投资 \(50\text{ M}\) 美元，强/弱需求回报分别为 \(120\text{ M}\) (净 \(+70\text{ M}\)) 与 \(60\text{ M}\) (净 \(+10\text{ M}\))，期望值 \(\text{EMV} = 0.6 \times 70 + 0.4 \times 10 = 46\text{ M}\) 美元。故决策节点优选"改建工厂" (\(\text{EMV} = 46\text{ M}\) 美元)。</blockquote>
+  <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：决策树与 EMV 分析" data-full-width="1247" style="--image-width:720px;aspect-ratio:1247 / 790"><img decoding="async" alt="决策树与 EMV 分析" loading="lazy" src="images/fig4-11-decision-tree-emv.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 4.11</span>定量风险分析中的决策树与预期货币价值 (EMV) 计算示意图</figcaption></figure>
+  <p>随后通过规划风险应对将资源和活动嵌入进度与预算基线 (威胁五法：规避/转移/减轻/接受/上报；机会五法：开拓/分享/提高/接受/上报)，并通过<strong>风险审计 (risk audits)</strong> 检验风险应对措施及流程本身的有效性。</p>
+
+  <h3 id="ch4-5"><span class="sec-no">4.5</span> 采购合同类型与干系人参与规划</h3>
+  <p><strong>规划采购管理</strong>决定自制或外购、采购内容与时机，受市场条件、卖方声誉等事业环境因素 (EEF) 及组织采购政策等组织过程资产 (OPA) 影响。合法合同分为三大类，其对买卖双方风险的分配呈反向光谱 (图 4.12 与表 4.1)。</p>
+  <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：合同类型对买卖双方风险的影响" data-full-width="1054" style="--image-width:685px;aspect-ratio:1054 / 479"><img decoding="async" alt="合同类型对买卖双方风险的影响" loading="lazy" src="images/fig4-12-contract-risk.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 4.12</span>不同合同类型下买方风险与卖方风险的对称分布光谱</figcaption></figure>
+  <div class="table-wrap"><table class="cols-3">
+    <thead><tr><th>合同大类与细分类型</th><th>计价与激励机制</th><th>适用场景与风险特征</th></tr></thead>
+    <tbody>
+      <tr><td><strong>固定总价 (Fixed Price)</strong><br>FFP / FPIF / FP-EPA</td><td>FFP 锁定总价；FPIF 设绩效奖励与最高限价 (ceiling)；FP-EPA 允许多年长约按通胀/经济指数调价</td><td>买方须明确范围；买方成本风险最低、卖方承担主要超支风险</td></tr>
+      <tr><td><strong>成本补偿 (Cost Reimbursable)</strong><br>CPFF / CPIF / CPAF</td><td>报销实际合法成本并加付费用：CPFF 为固定费率百分比；CPIF 按绩效共享节超；CPAF 依主观综合评价发放奖励费</td><td>范围尚未完全明确或研发不确定性高；买方承担较高成本风险</td></tr>
+      <tr><td><strong>工料合同 (Time &amp; Materials, T&amp;M)</strong></td><td>兼具固定单价与按实计工时的混合合同</td><td>常用于短期增补人力；若不设封顶金额 (NTE, total not-to-exceed)，买方风险极高</td></tr>
+    </tbody>
+  </table></div>
+  <p>采购文件依据选商侧重点不同而命名：仅比价常使用标书/报价单 (<strong>IFB / RFQ</strong>)，若需综合评估技术能力与方案则使用建议书 (<strong>RFP</strong>) 或信息征询书 (<strong>RFI</strong>)，均须附带清晰的<strong>采购工作说明书 (Procurement SOW)</strong> 与供方选择标准 (需求理解、全生命周期成本、技术能力、风险、财务与过往业绩等)。</p>
+  <p>最后，<strong>规划干系人管理</strong>利用<strong>干系人参与度评估矩阵</strong>将干系人当前状态与期望状态分为五级：<strong>不知晓 (Unaware)</strong>、<strong>抵制 (Resistant)</strong>、<strong>中立 (Neutral)</strong>、<strong>支持 (Supportive)</strong> 与<strong>领导 (Leading)</strong>，据此制定缩小差距的互动方案。</p>
+
+  <div class="keypoints">
+    <p class="kp-title">本章要点</p>
+    <ul>
+      <li>范围基准 = 范围说明书 + WBS + WBS 词典；WBS 遵循 100% 规则分解至可估算的工作包，并设控制账户实施绩效控制。</li>
+      <li>进度规划整合 PDM/AON 四种逻辑关系、PERT 三点估算 \(t_E = (t_O + 4 t_M + t_P)/6\)、CPM 关键路径与浮动时间、资源平衡/平滑及快跟/赶工权衡。</li>
+      <li>质量规划区分质量与等级、准确度与精确度，依托 PDCA、COQ 与七大基本工具控制过程变异。</li>
+      <li>\(n\) 个干系人对应 \(n(n-1)/2\) 条沟通渠道；风险分析结合定性矩阵与定量 EMV 决策树，采购通过 FFP/成本补偿/T&amp;M 分配买卖双方风险。</li>
+    </ul>
+  </div>
+</section>

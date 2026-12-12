@@ -13,12 +13,13 @@
 
 - **性质**：航空航天工程课程学习笔记，个人使用；GitHub Pages 从 `main` 分支根目录直接发布 (`.nojekyll`，无 Jekyll 处理)。推送后约 1 分钟生效。
 - **禁止搜索引擎收录**：`robots.txt` 保持 `Disallow: /`；每个 HTML 页面的 `<head>` 都要有 `<meta name="robots" content="noindex, nofollow">`。
-- **五门课** (目录名 · 显示名)：
+- **六门课** (目录名 · 显示名)：
   - `aerodynamics/` · Aerodynamics 空气动力学
   - `structure-material/` · Structure and Material 结构与材料
   - `flight-dynamics/` · Flight Dynamics 飞行力学
   - `mechanics/` · Engineering Mechanics I 工程力学
   - `introduction-to-aeronautics/` · Introduction to Aeronautics 航空概论
+  - `project-management-principles/` · Project Management Principles 项目管理原理
 - **页面类型与适用规则**：
 
 | 页面 | 来源 | 适用规则 |

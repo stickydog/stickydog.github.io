@@ -1,0 +1,46 @@
+<div class="part-banner" id="part-app"><span class="pb-no">附录</span><span class="pb-name">复习工具</span><span class="pb-range">附录 A–C</span></div>
+<section class="chapter appendix" id="appA" data-part="partA">
+  <h2 class="ch-title"><span class="ch-num">附录 A</span>公式速查<span class="ch-src">Formula Sheet</span></h2>
+  <p class="lead">汇总课程全部定量评估、进度网络、沟通复杂度、风险决策与挣值管理 (EVM) 核心公式。</p>
+
+  <h3 id="appA-1"><span class="sec-no">A.1</span> 项目选择与财务评估</h3>
+  <div class="table-wrap"><table class="formula cols-3">
+    <thead><tr><th>名称</th><th>公式</th><th>适用条件与判据</th></tr></thead>
+    <tbody>
+      <tr><td>现值 (PV)</td><td>\( \text{PV}_n = \dfrac{\text{FV}_n}{(1 + i)^n} \)</td><td>\( i \) 为折现率，\( n \) 为期数</td></tr>
+      <tr><td>净现值 (NPV)</td><td>\( \text{NPV} = \displaystyle\sum_{n=1}^{N} \dfrac{\text{FV}_n}{(1 + i)^n} - I_0 \)</td><td>\( \text{NPV} > 0 \) 可接受；\( \text{NPV} = 0 \) 对应 \( i = \text{IRR} \)</td></tr>
+      <tr><td>内部收益率 (IRR)</td><td>\( \displaystyle\sum_{n=1}^{N} \dfrac{\text{FV}_n}{(1 + \text{IRR})^n} - I_0 = 0 \)</td><td>\( \text{IRR} > i \) 接受；\( \text{IRR} < i \) 拒绝</td></tr>
+      <tr><td>效益成本比 (BCR)</td><td>\( \text{BCR} = \dfrac{\text{PV}(\text{Benefits})}{\text{PV}(\text{Costs})} \)</td><td>\( \text{BCR} > 1 \) 表示收益大于成本</td></tr>
+      <tr><td>投资回报率 (ROI)</td><td>\( \text{ROI} = \dfrac{G - C}{C} \)</td><td>\( G \) 为预期财务收益，\( C \) 为总投入成本</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="appA-2"><span class="sec-no">A.2</span> 进度估算、沟通与风险期望</h3>
+  <div class="table-wrap"><table class="formula cols-3">
+    <thead><tr><th>名称</th><th>公式</th><th>适用条件与判据</th></tr></thead>
+    <tbody>
+      <tr><td>三点估算 (三角分布)</td><td>\( t_E = \dfrac{t_O + t_M + t_P}{3} \)</td><td>等权平均乐观 \( t_O \)、最可能 \( t_M \)、悲观 \( t_P \)</td></tr>
+      <tr><td>三点估算 (Beta / PERT)</td><td>\( t_E = \dfrac{t_O + 4 t_M + t_P}{6} \)</td><td>传统 PERT 加权估算 (最可能值权重为 4)</td></tr>
+      <tr><td>总浮动时间 (Total Float)</td><td>\( \text{TF} = \text{LS} - \text{ES} = \text{LF} - \text{EF} \)</td><td>关键路径上活动 \( \text{TF} = 0 \)</td></tr>
+      <tr><td>潜在沟通渠道数</td><td>\( N_{\text{channels}} = \dfrac{n(n - 1)}{2} \)</td><td>\( n \) 为干系人总数</td></tr>
+      <tr><td>预期货币价值 (EMV)</td><td>\( \text{EMV} = \displaystyle\sum_{k} P_k \cdot V_k \)</td><td>用于决策树评估各备选方案净路径期望值</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="appA-3"><span class="sec-no">A.3</span> 挣值管理 (EVM) 与完工预测</h3>
+  <div class="table-wrap"><table class="formula cols-3">
+    <thead><tr><th>名称</th><th>公式</th><th>适用条件与判据</th></tr></thead>
+    <tbody>
+      <tr><td>计划价值 (PV)</td><td>\( \text{PV} = \text{BAC} \times \text{计划完成\%} \)</td><td>数据日期前计划完成工作的预算价值</td></tr>
+      <tr><td>挣值 (EV)</td><td>\( \text{EV} = \text{BAC} \times \text{实际完成\%} \)</td><td>数据日期前实际完成工作的预算价值</td></tr>
+      <tr><td>成本偏差 (CV)</td><td>\( \text{CV} = \text{EV} - \text{AC} \)</td><td>\( \text{CV} > 0 \) 低于预算；\( \text{CV} < 0 \) 超支</td></tr>
+      <tr><td>进度偏差 (SV)</td><td>\( \text{SV} = \text{EV} - \text{PV} \)</td><td>\( \text{SV} > 0 \) 超前；\( \text{SV} < 0 \) 落后</td></tr>
+      <tr><td>成本绩效指数 (CPI)</td><td>\( \text{CPI} = \dfrac{\text{EV}}{\text{AC}} \)</td><td>\( \text{CPI} > 1 \) 节支；\( \text{CPI} < 1 \) 超支</td></tr>
+      <tr><td>进度绩效指数 (SPI)</td><td>\( \text{SPI} = \dfrac{\text{EV}}{\text{PV}} \)</td><td>\( \text{SPI} > 1 \) 超前；\( \text{SPI} < 1 \) 滞后</td></tr>
+      <tr><td>完工估算 (EAC · 典型)</td><td>\( \text{EAC} = \dfrac{\text{BAC}}{\text{CPI}} \)</td><td>假定剩余工作维持当前成本效率</td></tr>
+      <tr><td>完工估算 (EAC · 非典型)</td><td>\( \text{EAC} = \text{AC} + (\text{BAC} - \text{EV}) \)</td><td>当前偏差属偶发异常，后续按原预算单价执行</td></tr>
+      <tr><td>完工估算 (EAC · 综合)</td><td>\( \text{EAC} = \text{AC} + \dfrac{\text{BAC} - \text{EV}}{\text{CPI} \times \text{SPI}} \)</td><td>同时考虑成本效率与进度拖延对后续成本的影响</td></tr>
+      <tr><td>完工尚需 / 偏差 (ETC / VAC)</td><td>\( \text{ETC} = \text{EAC} - \text{AC},\quad \text{VAC} = \text{BAC} - \text{EAC} \)</td><td>\( \text{VAC} > 0 \) 预计结余；\( \text{VAC} < 0 \) 预计超支</td></tr>
+    </tbody>
+  </table></div>
+</section>

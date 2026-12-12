@@ -35,7 +35,11 @@
     "structure-material/exam": "178t2CCJEgL0yySDF38GKROyxf0zCQCDf",
     "structure-material/handwritten": "10Aw3Kv_w9lY-lXTrZGxVaIos5CpYykh2",
     "structure-material/homework": "1iVimAIEsoWHzMFKGwR6AnqqQ8cOyZ9oO",
-    "structure-material/tutorials": "1s-jcQ96t22-FqV5bRUNMJR3RmyPTNfel"
+    "structure-material/tutorials": "1s-jcQ96t22-FqV5bRUNMJR3RmyPTNfel",
+    "project-management-principles": "1tsY53kF0kp63MOOvtsEhl7CVrsqzYf_T",
+    "project-management-principles/lectures": "1laWebKxGjqE2_dIWZ_K2_83m9Q3jUmob",
+    "project-management-principles/tasks": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq",
+    "project-management-principles/readings": "1db_8TodIhVbshOMxqNp6u8dPfGv8PM04"
   },
   "files": {
     "aerodynamics/tutorials/tutorial-1.pdf": {
@@ -702,6 +706,328 @@
       "size": 3207773,
       "url": "https://drive.google.com/file/d/1qeGebi_BIMHx-Wfy6KwsKu-tHqaQ4MH6/view?usp=sharing",
       "folderId": "1vGsB_5Y3g0mv0tNcaaDK007JJyEWra6m"
+    },
+    "project-management-principles/lectures/lecture-01-project-performance-principles.pdf": {
+      "id": "1ClWpHlzmSqtzJ8kX9b9Cbjx3RW4aT00g",
+      "name": "lecture-01-project-performance-principles.pdf",
+      "size": 3694336,
+      "url": "https://drive.google.com/file/d/1ClWpHlzmSqtzJ8kX9b9Cbjx3RW4aT00g/view?usp=sharing",
+      "folderId": "1laWebKxGjqE2_dIWZ_K2_83m9Q3jUmob"
+    },
+    "project-management-principles/lectures/lecture-02-project-performance-domains.pdf": {
+      "id": "1nhABallSfhphYMNR8d9grarm7PdEZb8L",
+      "name": "lecture-02-project-performance-domains.pdf",
+      "size": 3055127,
+      "url": "https://drive.google.com/file/d/1nhABallSfhphYMNR8d9grarm7PdEZb8L/view?usp=sharing",
+      "folderId": "1laWebKxGjqE2_dIWZ_K2_83m9Q3jUmob"
+    },
+    "project-management-principles/lectures/lecture-03-project-initiation.pdf": {
+      "id": "1eQG5MuM7rVzFvy-oaF-mfxLYS4bj5DbS",
+      "name": "lecture-03-project-initiation.pdf",
+      "size": 1352708,
+      "url": "https://drive.google.com/file/d/1eQG5MuM7rVzFvy-oaF-mfxLYS4bj5DbS/view?usp=sharing",
+      "folderId": "1laWebKxGjqE2_dIWZ_K2_83m9Q3jUmob"
+    },
+    "project-management-principles/lectures/lecture-04-project-planning.pdf": {
+      "id": "1B-cQVq96JYjtgyLlA20RPRZgVIaSq1X0",
+      "name": "lecture-04-project-planning.pdf",
+      "size": 3878708,
+      "url": "https://drive.google.com/file/d/1B-cQVq96JYjtgyLlA20RPRZgVIaSq1X0/view?usp=sharing",
+      "folderId": "1laWebKxGjqE2_dIWZ_K2_83m9Q3jUmob"
+    },
+    "project-management-principles/lectures/lecture-05-project-execution.pdf": {
+      "id": "1UKxrXTRK4Nc3l8B4verRQ9VEQgL6QyDb",
+      "name": "lecture-05-project-execution.pdf",
+      "size": 2917511,
+      "url": "https://drive.google.com/file/d/1UKxrXTRK4Nc3l8B4verRQ9VEQgL6QyDb/view?usp=sharing",
+      "folderId": "1laWebKxGjqE2_dIWZ_K2_83m9Q3jUmob"
+    },
+    "project-management-principles/lectures/lecture-06-project-monitoring.pdf": {
+      "id": "1CCsg90ADrYvJrpXqR1HDbderqzct96ko",
+      "name": "lecture-06-project-monitoring.pdf",
+      "size": 689335,
+      "url": "https://drive.google.com/file/d/1CCsg90ADrYvJrpXqR1HDbderqzct96ko/view?usp=sharing",
+      "folderId": "1laWebKxGjqE2_dIWZ_K2_83m9Q3jUmob"
+    },
+    "project-management-principles/lectures/lecture-07-project-closing.pdf": {
+      "id": "1VwGwsI2n8_O88ATu1WQfi_3xeK8xPDHQ",
+      "name": "lecture-07-project-closing.pdf",
+      "size": 581708,
+      "url": "https://drive.google.com/file/d/1VwGwsI2n8_O88ATu1WQfi_3xeK8xPDHQ/view?usp=sharing",
+      "folderId": "1laWebKxGjqE2_dIWZ_K2_83m9Q3jUmob"
+    },
+    "project-management-principles/readings/reading-01-mca-concrete-pavement.pdf": {
+      "id": "1gMROVmQtW-2F6_RgaZ3NXZQKUOVA1pFG",
+      "name": "reading-01-mca-concrete-pavement.pdf",
+      "size": 243600,
+      "url": "https://drive.google.com/file/d/1gMROVmQtW-2F6_RgaZ3NXZQKUOVA1pFG/view?usp=sharing",
+      "folderId": "1db_8TodIhVbshOMxqNp6u8dPfGv8PM04"
+    },
+    "project-management-principles/readings/reading-02-the-spotify-model.pdf": {
+      "id": "118vLdWWHQzH7PQtrg1476MBHWsIeP8D9",
+      "name": "reading-02-the-spotify-model.pdf",
+      "size": 201784,
+      "url": "https://drive.google.com/file/d/118vLdWWHQzH7PQtrg1476MBHWsIeP8D9/view?usp=sharing",
+      "folderId": "1db_8TodIhVbshOMxqNp6u8dPfGv8PM04"
+    },
+    "project-management-principles/tasks/task-02a1-identify-stakeholders-scenario.pdf": {
+      "id": "1l4Py9V5_mxGHFEtbsRSSFMutDVMM0C9i",
+      "name": "task-02a1-identify-stakeholders-scenario.pdf",
+      "size": 186552,
+      "url": "https://drive.google.com/file/d/1l4Py9V5_mxGHFEtbsRSSFMutDVMM0C9i/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-02a2-identify-stakeholders-template.xlsx": {
+      "id": "1RIM15k_krJYzOTtAyZhIKZn7F5-_h1qb",
+      "name": "task-02a2-identify-stakeholders-template.xlsx",
+      "size": 15586,
+      "url": "https://drive.google.com/file/d/1RIM15k_krJYzOTtAyZhIKZn7F5-_h1qb/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-02b1-smart-goals-scenario.pdf": {
+      "id": "17DoNDbAeUiQJVm4iJQpXKYQybm_6-zCs",
+      "name": "task-02b1-smart-goals-scenario.pdf",
+      "size": 170979,
+      "url": "https://drive.google.com/file/d/17DoNDbAeUiQJVm4iJQpXKYQybm_6-zCs/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-02b2-smart-goals-template.docx": {
+      "id": "1ufwgNOjBYVxbasXgHX8UZVXUeuh5nTkC",
+      "name": "task-02b2-smart-goals-template.docx",
+      "size": 21748,
+      "url": "https://drive.google.com/file/d/1ufwgNOjBYVxbasXgHX8UZVXUeuh5nTkC/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-03a1-okr-scenario-wonder-city.pdf": {
+      "id": "18y-dVO4VU0CwAjMynvd22ih_TwTqUuTo",
+      "name": "task-03a1-okr-scenario-wonder-city.pdf",
+      "size": 153138,
+      "url": "https://drive.google.com/file/d/18y-dVO4VU0CwAjMynvd22ih_TwTqUuTo/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-03a2-okr-template.docx": {
+      "id": "19_124CCrwcUFUC0zODeSuuHIUzFLIqaa",
+      "name": "task-03a2-okr-template.docx",
+      "size": 20344,
+      "url": "https://drive.google.com/file/d/19_124CCrwcUFUC0zODeSuuHIUzFLIqaa/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-03b1-raci-scenario-civil.pdf": {
+      "id": "1m7qgafly05kX7aOaGq-kENtqrJQNTKUr",
+      "name": "task-03b1-raci-scenario-civil.pdf",
+      "size": 230417,
+      "url": "https://drive.google.com/file/d/1m7qgafly05kX7aOaGq-kENtqrJQNTKUr/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-03b1-raci-scenario-it.pdf": {
+      "id": "1h-D2dwtZJym5CZZbs5leeufAprGtwgnc",
+      "name": "task-03b1-raci-scenario-it.pdf",
+      "size": 150155,
+      "url": "https://drive.google.com/file/d/1h-D2dwtZJym5CZZbs5leeufAprGtwgnc/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-03b2-raci-template.xlsx": {
+      "id": "1VM44tXL2WjyvI5Cm8MJo8V8JJskhbUYG",
+      "name": "task-03b2-raci-template.xlsx",
+      "size": 21449,
+      "url": "https://drive.google.com/file/d/1VM44tXL2WjyvI5Cm8MJo8V8JJskhbUYG/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-04a1-wbs-brainstorm-scenario.pdf": {
+      "id": "1WmQJjLAp-G6RVfvEfwUAAdUb1s6B3vai",
+      "name": "task-04a1-wbs-brainstorm-scenario.pdf",
+      "size": 142420,
+      "url": "https://drive.google.com/file/d/1WmQJjLAp-G6RVfvEfwUAAdUb1s6B3vai/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-04a2-wbs-brainstorm-template.xlsx": {
+      "id": "1SeKv_3097cWFixqP6mPTr0yg9uSXGJn4",
+      "name": "task-04a2-wbs-brainstorm-template.xlsx",
+      "size": 172373,
+      "url": "https://drive.google.com/file/d/1SeKv_3097cWFixqP6mPTr0yg9uSXGJn4/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-04b1-wbs-milestones-scenario.docx": {
+      "id": "1ij2xnUyVD1zoBwP1V_wRu4Ql-R_a-CHP",
+      "name": "task-04b1-wbs-milestones-scenario.docx",
+      "size": 22205,
+      "url": "https://drive.google.com/file/d/1ij2xnUyVD1zoBwP1V_wRu4Ql-R_a-CHP/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-04b2-wbs-milestones-template.xlsx": {
+      "id": "1mWt8kfpmgsNIFfU5aKMBZSMIDKMCo1d8",
+      "name": "task-04b2-wbs-milestones-template.xlsx",
+      "size": 172794,
+      "url": "https://drive.google.com/file/d/1mWt8kfpmgsNIFfU5aKMBZSMIDKMCo1d8/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-04c1-gantt-chart-scenario.pdf": {
+      "id": "1zkp1VyTWgaj0gckRWWBhIXdePhmLypQU",
+      "name": "task-04c1-gantt-chart-scenario.pdf",
+      "size": 160016,
+      "url": "https://drive.google.com/file/d/1zkp1VyTWgaj0gckRWWBhIXdePhmLypQU/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-04c2-gantt-chart-template.xlsx": {
+      "id": "1R-wHmz3CkMealuucDFHvFZekFmeMtCKi",
+      "name": "task-04c2-gantt-chart-template.xlsx",
+      "size": 172262,
+      "url": "https://drive.google.com/file/d/1R-wHmz3CkMealuucDFHvFZekFmeMtCKi/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-04d1-communication-plan-scenario.pdf": {
+      "id": "18oJk9pehEiQFUFlbFDDNdmDDECFXW_Ij",
+      "name": "task-04d1-communication-plan-scenario.pdf",
+      "size": 176538,
+      "url": "https://drive.google.com/file/d/18oJk9pehEiQFUFlbFDDNdmDDECFXW_Ij/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-04d2-communication-plan-template.xlsx": {
+      "id": "1-ObvC6JUXSUToj0pgAEyWsrHaffCXV53",
+      "name": "task-04d2-communication-plan-template.xlsx",
+      "size": 177222,
+      "url": "https://drive.google.com/file/d/1-ObvC6JUXSUToj0pgAEyWsrHaffCXV53/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-04e1-risk-management-scenario.pdf": {
+      "id": "1DyPRQVI2LAFlhSeDifEuzwnfmEymFKDC",
+      "name": "task-04e1-risk-management-scenario.pdf",
+      "size": 163081,
+      "url": "https://drive.google.com/file/d/1DyPRQVI2LAFlhSeDifEuzwnfmEymFKDC/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-04e2-risk-management-template.xlsx": {
+      "id": "1vdGmoHeGmepuu82i78SF5CJ-EcrvudJY",
+      "name": "task-04e2-risk-management-template.xlsx",
+      "size": 192307,
+      "url": "https://drive.google.com/file/d/1vdGmoHeGmepuu82i78SF5CJ-EcrvudJY/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-05a1-status-report-scenario.pdf": {
+      "id": "1Vz7t01YX0iIltMWrq4XgU5XLvwiOvmjb",
+      "name": "task-05a1-status-report-scenario.pdf",
+      "size": 156027,
+      "url": "https://drive.google.com/file/d/1Vz7t01YX0iIltMWrq4XgU5XLvwiOvmjb/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-05a2-status-report-template.xlsx": {
+      "id": "1XXJskL_Fo-m6mktKK7V0x1v9Zq_wobq6",
+      "name": "task-05a2-status-report-template.xlsx",
+      "size": 192540,
+      "url": "https://drive.google.com/file/d/1XXJskL_Fo-m6mktKK7V0x1v9Zq_wobq6/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-05b1-sow-scenario.pdf": {
+      "id": "1N-q6XBzW9Z37rD8ivcSBsq-kHawFHZyh",
+      "name": "task-05b1-sow-scenario.pdf",
+      "size": 156584,
+      "url": "https://drive.google.com/file/d/1N-q6XBzW9Z37rD8ivcSBsq-kHawFHZyh/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-05b2-sow-template.xlsx": {
+      "id": "1dGwnunsIBU7oq8sERDr7YwLgV52-Sc7w",
+      "name": "task-05b2-sow-template.xlsx",
+      "size": 193685,
+      "url": "https://drive.google.com/file/d/1dGwnunsIBU7oq8sERDr7YwLgV52-Sc7w/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-06a1-gantt-cost-realization-01.pdf": {
+      "id": "1Jj3E3q1bbqOm-MAU_rhBeEqD3lQCkJZd",
+      "name": "task-06a1-gantt-cost-realization-01.pdf",
+      "size": 117211,
+      "url": "https://drive.google.com/file/d/1Jj3E3q1bbqOm-MAU_rhBeEqD3lQCkJZd/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-06a1-gantt-cost-realization-02.pdf": {
+      "id": "1puW3tCprlIw75nYeHyslk1AHNLJQb7vn",
+      "name": "task-06a1-gantt-cost-realization-02.pdf",
+      "size": 117328,
+      "url": "https://drive.google.com/file/d/1puW3tCprlIw75nYeHyslk1AHNLJQb7vn/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-06a1-gantt-cost-realization-03.pdf": {
+      "id": "1AAlifys28mHnEj5aBzoD-UoyVD19VIfc",
+      "name": "task-06a1-gantt-cost-realization-03.pdf",
+      "size": 117269,
+      "url": "https://drive.google.com/file/d/1AAlifys28mHnEj5aBzoD-UoyVD19VIfc/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-06a1-gantt-cost-realization-04.pdf": {
+      "id": "1pgenMLYT5URtX0B0ODuAxoJiz_SBIgFZ",
+      "name": "task-06a1-gantt-cost-realization-04.pdf",
+      "size": 117237,
+      "url": "https://drive.google.com/file/d/1pgenMLYT5URtX0B0ODuAxoJiz_SBIgFZ/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-06a1-gantt-cost-realization-05.pdf": {
+      "id": "1P6TSanX09njqBtbKY8BhME2CcLx4EQGi",
+      "name": "task-06a1-gantt-cost-realization-05.pdf",
+      "size": 117211,
+      "url": "https://drive.google.com/file/d/1P6TSanX09njqBtbKY8BhME2CcLx4EQGi/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-06a1-gantt-cost-scenario.pdf": {
+      "id": "1FNL4X6vs6hLn3n-fHJSkQmw6DCU_l4QO",
+      "name": "task-06a1-gantt-cost-scenario.pdf",
+      "size": 261878,
+      "url": "https://drive.google.com/file/d/1FNL4X6vs6hLn3n-fHJSkQmw6DCU_l4QO/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-06a2-gantt-cost-01-template.xlsx": {
+      "id": "16mikScZrIJlSp9uMpzN5Inhk_6ju9tsb",
+      "name": "task-06a2-gantt-cost-01-template.xlsx",
+      "size": 186052,
+      "url": "https://drive.google.com/file/d/16mikScZrIJlSp9uMpzN5Inhk_6ju9tsb/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-06a2-gantt-cost-02-template.xlsx": {
+      "id": "1pONjcdSngE1MK_qmgTsMwRpQ4xF4V9Ui",
+      "name": "task-06a2-gantt-cost-02-template.xlsx",
+      "size": 183844,
+      "url": "https://drive.google.com/file/d/1pONjcdSngE1MK_qmgTsMwRpQ4xF4V9Ui/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-06c1-roam-analysis-scenario.pdf": {
+      "id": "1QlfKYwT-D9q3VYS4xJ2VnlRKXufiI2AW",
+      "name": "task-06c1-roam-analysis-scenario.pdf",
+      "size": 132496,
+      "url": "https://drive.google.com/file/d/1QlfKYwT-D9q3VYS4xJ2VnlRKXufiI2AW/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-06c2-roam-analysis-template.xlsx": {
+      "id": "1fNn0QByvnld7Pk8fnggbOKkiy72Kdvwy",
+      "name": "task-06c2-roam-analysis-template.xlsx",
+      "size": 191918,
+      "url": "https://drive.google.com/file/d/1fNn0QByvnld7Pk8fnggbOKkiy72Kdvwy/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-06d2-spi-cpi-template.pdf": {
+      "id": "10-oeoBfBYCKUkK7BJP9xcwy6Vl-cwCs2",
+      "name": "task-06d2-spi-cpi-template.pdf",
+      "size": 135266,
+      "url": "https://drive.google.com/file/d/10-oeoBfBYCKUkK7BJP9xcwy6Vl-cwCs2/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-06d3-spi-cpi-answer.pdf": {
+      "id": "1doyBpb1Npp5kT09QMC7zixuHgiFhXdLd",
+      "name": "task-06d3-spi-cpi-answer.pdf",
+      "size": 105326,
+      "url": "https://drive.google.com/file/d/1doyBpb1Npp5kT09QMC7zixuHgiFhXdLd/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-07a1-closeout-report-scenario.pdf": {
+      "id": "1UbPr0cNY5wQYefOGNKakKzpg9DAyj7Ng",
+      "name": "task-07a1-closeout-report-scenario.pdf",
+      "size": 135146,
+      "url": "https://drive.google.com/file/d/1UbPr0cNY5wQYefOGNKakKzpg9DAyj7Ng/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
+    },
+    "project-management-principles/tasks/task-07a2-closeout-report-template.pdf": {
+      "id": "1pO3hOM8w7PWMkZUxWAZUvbmY3XkEgSoC",
+      "name": "task-07a2-closeout-report-template.pdf",
+      "size": 139414,
+      "url": "https://drive.google.com/file/d/1pO3hOM8w7PWMkZUxWAZUvbmY3XkEgSoC/view?usp=sharing",
+      "folderId": "1AAwpHfY0IVwSggceeIIS0h5CXnWTQlKq"
     }
   }
 }

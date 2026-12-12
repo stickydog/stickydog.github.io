@@ -1,0 +1,60 @@
+<section class="chapter" id="ch3" data-part="part2">
+  <h2 class="ch-title"><span class="ch-num">第 3 章</span>项目启动与干系人分析<span class="ch-src">Lecture 3</span></h2>
+  <p class="lead">启动阶段旨在明确项目边界、验证经济可行性、设定可衡量的目标并获得正式授权。本章整理成本效益分析、财务项目选择模型、SMART/OKR 目标框架、项目章程、干系人分类及 RACI 责任矩阵。</p>
+
+  <h3 id="ch3-1"><span class="sec-no">3.1</span> 启动的重要性与成本效益分析</h3>
+  <p>项目启动阶段解决四个关键问题：固化项目范围边界、充分理解目标以避免低估资源与工期、与干系人对齐成功标准防止认知偏差、以及确保预期收益大于总成本。为此须开展<strong>成本效益分析 (cost-benefit analysis)</strong>：</p>
+  <ul>
+    <li><strong>收益识别</strong>：项目创造的价值、节省的资金与工时、来自现有客户的增量收入及客户体验改善；同时不可忽视<strong>无形收益 (intangible benefits)</strong>，如客户留存率提升、员工满意度与离职率下降、加班减少及品牌感知与竞争优势增强。</li>
+    <li><strong>成本识别</strong>：人力工时成本、一次性初始投入 (one-time costs)、持续运维成本 (ongoing costs) 与长期成本。</li>
+  </ul>
+
+  <h3 id="ch3-2"><span class="sec-no">3.2</span> 项目选择财务指标与数值例题</h3>
+  <p>讲义介绍了六类常用项目财务评估方法，核心公式与判据如下：</p>
+  <ol>
+    <li><strong>现值 (Present Value, PV) 与净现值 (Net Present Value, NPV)</strong>：将未来第 \(n\) 期的现金流入 \(\text{FV}_n\) 按折现率 \(i\) 折算至当前时点，再减去初始投资 \(I_0\)：
+      <div class="eq">\[ \text{PV}_n = \frac{\text{FV}_n}{(1 + i)^n}, \qquad \text{NPV} = \sum_{n=1}^{N} \frac{\text{FV}_n}{(1 + i)^n} - I_0 \]</div>
+      当 \(\text{NPV} > 0\) 时项目在给定折现率下具有净收益。
+    </li>
+    <li><strong>内部收益率 (Internal Rate of Return, IRR)</strong>：使项目净现值 \(\text{NPV} = 0\) 时的折现率。决策准则：当 \(\text{IRR} > i\) (资金成本/基准利率) 时接受项目；当 \(\text{IRR} < i\) 时拒绝项目。</li>
+    <li><strong>投资回收期 (Payback Period)</strong>：收回初始投资所需的时间周期，越短越具吸引力，但缺点是忽略了货币时间价值 (time value of money)。</li>
+    <li><strong>效益成本比 (Benefit Cost Ratio, BCR)</strong>：收益现值与成本现值之比 \(\text{BCR} = \text{PV}(\text{Benefits}) / \text{PV}(\text{Costs})\)；\(\text{BCR} > 1\) 表示收益大于成本。</li>
+    <li><strong>投资回报率 (Return on Investment, ROI)</strong>：收益净增量相对于总成本的比率：
+      <div class="eq">\[ \text{ROI} = \frac{G - C}{C} \]</div>
+      其中 \(G\) 为预期财务收益，\(C\) 为前期与持续总成本。
+    </li>
+  </ol>
+  <blockquote><strong>例 3.1 (NPV 计算)</strong>：某项目初始投资 \(I_0 = 500{,}000\) 美元，第 1–3 年预期现金流入分别为 \(200{,}000\)、\(300{,}000\)、\(100{,}000\) 美元，折现率 \(i = 5\%\)。各年现值分别为：
+  <div class="eq">\[\text{PV}_1 = \frac{200{,}000}{1.05} \approx 190{,}476, \quad \text{PV}_2 = \frac{300{,}000}{1.05^2} \approx 272{,}109, \quad \text{PV}_3 = \frac{100{,}000}{1.05^3} \approx 86{,}384\]</div>
+  总现值约 \(548{,}969\) 美元，故 \(\text{NPV} = 548{,}969 - 500{,}000 = 48{,}969\) 美元 &gt; 0 (原讲义逐项截断至整数美元得 \(190{,}476 + 272{,}108 + 86{,}383 = 548{,}969\)，结果一致)。</blockquote>
+  <blockquote><strong>例 3.2 (IRR 试算与 ROI 示例)</strong>：(1) 初始投资 \(2{,}000\) 美元，第 1–3 年每年收到 \(100\) 美元，第 3 年末额外收回 \(2{,}500\) 美元。试算 \(i = 10\%\) 得 \(\text{NPV} = +126.97\) 美元；\(i = 12\%\) 得 \(\text{NPV} = +19.64\) 美元；\(i = 12.4\%\) 得 \(\text{NPV} = -0.94\) 美元，故 \(\text{IRR} \approx 12.38\%\)。(2) 若项目初期投入 \(6{,}000\) 美元，随后 12 个月每月维护 \(25\) 美元 (总成本 \(C = 6{,}300\) 美元)，全年营收 \(G = 10{,}000\) 美元，则 \(\text{ROI} = (10{,}000 - 6{,}300)/6{,}300 \approx 58.7\%\) (讲义取 \(58\%\))。</blockquote>
+
+  <h3 id="ch3-3"><span class="sec-no">3.3</span> 目标设定 (SMART 与 OKR) 与项目章程</h3>
+  <p>为避免团队对目标产生歧义，目标应满足 <strong>SMART</strong> 原则：<strong>具体 (Specific)</strong>、<strong>可衡量 (Measurable)</strong>、<strong>可实现 (Attainable)</strong>、<strong>相关性 (Relevant，契合组织战略与章程)</strong> 与<strong>有时限 (Time-bound)</strong>。在此基础上，<strong>目标与关键结果 (Objectives and Key Results, OKR)</strong> 将定性愿景与定量结果结合：<strong>目标 (O)</strong> 定义期望达成的方向，须具备鼓舞性、战略一致性、行动导向、具体且影响显著；<strong>关键结果 (KR)</strong> 则是客观判断目标是否达成的可衡量指标，须以结果而非任务为导向、可核查、具体有时限且兼具挑战性与可行性。配套课堂练习包括 <code>Task SMART Goals</code> (Trees Company Ltd 的 Plant Pals 品牌认知与客户留存率) 与 <code>Task OKR</code> (Wonder City Transport 的 Project Move It 五条公交线路建设)。</p>
+  <p><strong>项目章程 (Project Charter)</strong> 是正式确认项目存在并授予项目经理动用组织资源权力的纲领性文件，通常由项目发起人 (sponsor) 签署。其核心内容包括：项目简介/摘要、目标与 OKR、商业论证 (收益与成本)、项目团队、范围与成功准则、主要需求与可交付物、预算、里程碑进度、约束与假设、初步风险、审批栏以及发起人姓名与授权。</p>
+
+  <h3 id="ch3-4"><span class="sec-no">3.4</span> 项目角色、干系人分类模型与 RACI 矩阵</h3>
+  <p>启动阶段须明确四大核心角色：<strong>项目经理 (Project Manager)</strong> 负责整合计划、指导工作、控制变更与平衡范围/进度/成本约束；<strong>干系人 (Stakeholders)</strong> 分为直接受结果影响的<strong>主要干系人 (primary stakeholders)</strong> 与间接受影响的<strong>次要干系人 (secondary stakeholders)</strong>；<strong>项目团队成员 (Project Team Members)</strong> 承担具体交付工作；<strong>项目发起人 (Sponsor)</strong> 提出商业论证、签署章程并释放资源。</p>
+  <p>干系人分析常用四种分类模型：<strong>权力/利益方格 (Power/Interest Grid)</strong>、<strong>权力/影响方格 (Power/Influence Grid)</strong>、<strong>影响/作用方格 (Influence/Impact Grid)</strong> 以及基于权力 (power)、紧迫性 (urgency) 和合法性 (legitimacy) 的<strong>显著性模型 (Salience Model)</strong>。图 3.1 展示了权力/利益方格的四象限应对策略：高权力高利益者需"重点管理 (Manage closely)"，高权力低利益者需"令其满意 (Keep satisfied)"，低权力高利益者需"随时告知 (Keep informed)"，低权力低利益者仅需"监督 (Monitor)"。</p>
+  <figure><span class="image-viewport" data-color-treatment="diagram" role="button" tabindex="0" title="点击放大图片" aria-label="放大：干系人权力与利益方格" data-full-width="942" style="--image-width:612px;aspect-ratio:942 / 612"><img decoding="async" alt="干系人权力与利益方格" loading="lazy" src="images/fig3-1-power-interest-grid.png" style="width:100%;left:0%;top:0%;"/></span><figcaption><span class="fig-no">图 3.1</span>干系人分析经典工具：权力/利益四象限管理策略</figcaption></figure>
+  <p><strong>RACI 矩阵</strong> (又称责任分配矩阵 RAM) 用于消除职责模糊，表 3.1 总结了四个字母的严格定义与配置规则。讲义配套提供两套实战场景：<code>IT Software</code> (Plant Pals 着陆页开发) 与 <code>Civil Infrastructure</code> (新加坡智能城市公共交通基础设施 LTA/MOT/URA/NEA/PUB 协同)。</p>
+  <div class="table-wrap"><table class="cols-3">
+    <thead><tr><th>角色代码</th><th>英文全称与中文含义</th><th>关键配置规则</th></tr></thead>
+    <tbody>
+      <tr><td><strong>R</strong></td><td>Responsible (执行人)</td><td>实际完成任务的人员/部门；每项任务<strong>至少有 1 个 R</strong>，且宜控制人数避免推诿</td></tr>
+      <tr><td><strong>A</strong></td><td>Accountable (最终负责人)</td><td>对任务结果和交付审批负最终责任；每项任务<strong>必须且只能有 1 个 A</strong></td></tr>
+      <tr><td><strong>C</strong></td><td>Consulted (被咨询人)</td><td>提供专业输入或双向反馈的 SME 与受影响方；人数无固定上下限但须有明确理由</td></tr>
+      <tr><td><strong>I</strong></td><td>Informed (被告知人)</td><td>单向接收最终决策或完成状态的人员；不征求反馈意见</td></tr>
+    </tbody>
+  </table></div>
+  <p>本章最后警示启动阶段的四大常见失败诱因：<strong>不切实际的期望</strong> (未理清需求即盲目承诺压缩工期，导致质量滑坡)、<strong>沟通失误</strong> (未及时向正确干系人传递风险与变更)、<strong>资源估算不足</strong> (忽略团队多任务并行或漏算运输安装等附加费用) 以及<strong>范围蔓延 (scope creep)</strong> (未受控的范围扩张)。</p>
+
+  <div class="keypoints">
+    <p class="kp-title">本章要点</p>
+    <ul>
+      <li>项目选择须结合成本效益分析、无形收益及 NPV (&gt; 0)、IRR (&gt; 基准利率)、回收期、BCR (&gt; 1) 与 ROI 等定量指标。</li>
+      <li>SMART 与 OKR 将组织战略转化为可核查的项目关键结果，并由发起人通过项目章程正式授权启动。</li>
+      <li>权力/利益方格决定干系人沟通策略，RACI 矩阵则确保每项任务"唯一 A、至少一 R"，防范启动期职责不清与范围蔓延。</li>
+    </ul>
+  </div>
+</section>
