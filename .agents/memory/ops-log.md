@@ -2,6 +2,13 @@
 
 > 每次 Agent 完成资料入库、课程新增、故障修复或全站巡检后，在此文件顶部追加一条简洁记录。
 
+## 2026-12-13 · 空气动力学新增数学预习笔记网页 (math-preview.html)
+
+- **三方待办巡检**：处理本地 `_inbox/aerodynamics/` (`Aerodynamics_数学预习笔记.md`、`todo.txt`)，顺带检查 Google Drive `_inbox` (空) 与 GitHub `agent-todo` Issues (0 个开放)。
+- **内容整理与预渲染构建**：复用 `_templates/course-notes/` 样式与脚本体系，基于 `katex@0.16.47` 将 `Aerodynamics_数学预习笔记.md` 整理并预渲染为离线单文件 [aerodynamics/math-preview.html](aerodynamics/math-preview.html) (共 114 个 KaTeX 公式、8 个正文小节与参考资料，约 717 KB)，涵盖先修主题与 Anderson 第 6/7 版页码对照、直角/极/柱坐标转换与链式法则偏导推导、矢量代数与矢量场、Del 算子 (梯度/散度/旋度/Laplacian)、Laplace 方程与势流、Taylor 展开与物质导数、向量积分 (Gauss 散度定理与 Stokes 定理) 及阅读顺序自测；同步按 `AGENTS.md` 规范修正半角括号、直引号与术语 (`矢量场`、`环量`)。
+- **全站登记与归档**：更新 `aerodynamics/index.html`、`index.html` 与 `README.md`；将已处理的 `_inbox/aerodynamics/` 文件归档至 `.agents/runtime/inbox-archive/2026-12-13-aerodynamics/`。
+- **质检与验收**：运行 `node scripts/check-site.mjs --check-builds` 通过 (`0` 错误)，并额外校验 `math-preview.html` 无 `katex-error`、未渲染公式与 JS 语法错误；内置浏览器因当前会话未在 Hub 窗口打开而未能执行在线截屏，已直接提交并推送 `origin/main`。
+
 ## 2026-12-12 · 新增课程 Project Management Principles 项目管理原理并入库 46 份资料
 
 - **三方待办巡检**：检查本地 `_inbox/project-management-principal/` (46 份课程资料 + `todo.txt`)、Google Drive `_inbox` (空) 与 GitHub `agent-todo` Issues (0 个开放)。按讲义首页正式课程名规范化目录 slug 为 `project-management-principles`。

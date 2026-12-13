@@ -27,6 +27,7 @@ docs/ops-manual.html     Agent 自动运营完整操作手册 (离线单文件 H
 aerodynamics/            每门课一个文件夹
   index.html             该课程的资料目录
   course-notes.html      课程笔记
+  math-preview.html      数学预习笔记 (坐标变换、矢量代数、Del 算子、Laplace 方程、Taylor 展开与物质导数)
   handwritten/           手写笔记扫描 (PDF，待添加)
   tutorials/             Tutorial 习题解答 (PDF)
   code/                  MATLAB 编程作业 (填空版 / 答案版，my-work/ 为自己的作答)
