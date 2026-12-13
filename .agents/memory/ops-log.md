@@ -2,6 +2,13 @@
 
 > 每次 Agent 完成资料入库、课程新增、故障修复或全站巡检后，在此文件顶部追加一条简洁记录。
 
+## 2026-12-13 · 空气动力学：将数学预习笔记整合为课程笔记第 0 章 (`#ch0`)
+
+- **用户收敛指令执行**：按用户要求取消独立页面与独立卡片，删除临时新建的 `aerodynamics/math-preview.html`，移除首页与 `aerodynamics/index.html` 中的单独卡片，并将归档自 `_inbox/aerodynamics/Aerodynamics_数学预习笔记.md` 的全部内容以 **第 0 章 · 数学预习 (`#ch0`、`0.1`–`0.8`)** 直接整合至 `aerodynamics/course-notes.html` 顶部 (第 1–15 章及附录 A–C 编号与外部锚点保持不变)。
+- **内容与规范对齐**：完整保留 Anderson 第 6/7 版页码对照、直角/极/柱坐标与偏导数链式法则、矢量代数、Del 算子、Laplace 方程与势流、Taylor 展开与物质导数、向量积分、建议阅读顺序、参考资料与最后自测；基于 `katex@0.16.47` 预渲染 120 个 KaTeX 公式 (含 hero 卡片 1 个)，同步修正半角括号、直引号与全站统一术语 (`矢量场`、`环量积分`)，并建立至正文章节 `§1.2`/`§1.5`/`§1.6`/`§2.1`/`§2.3`/`§3.1`/`§3.6` 的 `.xref` 交叉引用。
+- **入口与文档同步**：更新 `aerodynamics/index.html`、`index.html` (卡片标签统一为 `第 0–15 章`) 与 `README.md`。
+- **质检与验收**：运行 `node scripts/check-site.mjs --check-builds` 通过 (`0` 错误)，并专项校验 `#part0`/`#ch0`/`#ch0-1`–`#ch0-8` 唯一存在、无行内 `style=`、无 `katex-error`；本地浏览器实测桌面端 (`1280×800`) 与移动端 (`375×812`) 均 `0` 控制台报错、无横向溢出，侧栏目录展开/跳转、本页搜索 (`Laplace` / `Taylor`) 及 `.eq` / `.table-wrap` 容器滚动均正常，已直接推送 `origin/main`。
+
 ## 2026-12-13 · 空气动力学新增数学预习笔记网页 (math-preview.html)
 
 - **三方待办巡检**：处理本地 `_inbox/aerodynamics/` (`Aerodynamics_数学预习笔记.md`、`todo.txt`)，顺带检查 Google Drive `_inbox` (空) 与 GitHub `agent-todo` Issues (0 个开放)。
