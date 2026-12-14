@@ -1,0 +1,24 @@
+<section class="chapter" data-part="part2" id="ch7">
+<h2 class="ch-title"><span class="ch-num">第 7 章</span>升力线与给定环量分布<span class="ch-src">Tutorial 3</span></h2>
+<p class="lead">看到展向函数先积分求升力，再求导得到尾涡强度，最后求下洗和诱导阻力。</p>
+<h3 id="ch7-1"><span class="sec-no">7.1</span> 从涡丝到升力线</h3>
+<p>Biot–Savart 定律中，\(d\vec l\) 按右手正向涡丝取向，\(\vec r\) 从涡元指向观察点。无限直涡丝在距离 \(h\) 处诱导速度大小为 \(|\Gamma|/(2\pi h)\)，从垂足开始的半无限涡丝取一半。圆环中心各段同向，积分得 \(|\Gamma|/(2R)\)。</p>
+<div class="eq">\[d\vec V=\frac{\Gamma}{4\pi}\frac{d\vec l\times\vec r}{r^3}\]</div>
+<p>设平直大展弦比机翼、小诱导角、定常不可压缩。记翼展为 \(b\)，向上速度为正。尾涡强度按下游方向取 \(-d\Gamma/dy\)。Prandtl 升力线理论 (lifting line theory) 给出</p>
+<div class="eq">\[w(y_0)=-\frac1{4\pi}\operatorname{PV}\!\int_{-b/2}^{b/2}\frac{\Gamma'(y)}{y_0-y}\,dy,\quad\alpha_i\simeq-w/U\]</div>
+<div class="eq">\[\alpha(y)=\alpha_{L=0}(y)+\frac{2\Gamma(y)}{Ua_0c(y)}+\alpha_i(y)\]</div>
+<div class="eq">\[L=\rho U\int\Gamma\,dy,\qquad D_i\simeq-\rho\int\Gamma w\,dy\]</div>
+<p>积分覆盖全翼展。PV 表示 Cauchy 主值。课程脚本把向下的量记为正，使用 \(w_{\rm down}=-w\)，不要将两个负号重复计入。</p>
+<h3 id="ch7-2"><span class="sec-no">7.2</span> 例题 · 抛物线载荷的翼根下洗</h3>
+<p>给 \(\Gamma(y)=\Gamma_0(1-4y^2/b^2)\)。求总升力、翼根诱导迎角并列出阻力积分。设 \(\Gamma_0=6\,\mathrm{m^2/s}\)，\(b=12\,\mathrm m\)，\(U=30\,\mathrm{m/s}\)，\(\rho=1.2\,\mathrm{kg/m^3}\)。</p>
+<details><summary>展开推导 · 翼根处先消去共同因子</summary>
+<p>利用对称性积分，求导得 \(\Gamma'=-8\Gamma_0 y/b^2\)。在翼根 \(y_0=0\)，消去可去奇点后核函数为常数。</p>
+<div class="eq">\[L=\frac23\rho U b\Gamma_0,\quad w(0)=-\frac{1}{4\pi}\int_{-b/2}^{b/2}\frac{8\Gamma_0}{b^2}\,dy=-\frac{2\Gamma_0}{\pi b}\]</div>
+<div class="eq">\[\alpha_i(0)\simeq\frac{2\Gamma_0}{\pi bU},\quad D_i=-\rho\Gamma_0\int_{-b/2}^{b/2}(1-4y^2/b^2)w(y)\,dy\]</div>
+<p>代入得 \(L=1728\,\mathrm N\)，\(w(0)=-0.318\,\mathrm{m/s}\)，\(\alpha_i(0)=0.608^\circ\)。本题下洗随展向变化，不能把翼根值移出阻力积分。</p>
+</details>
+<h3 id="ch7-3"><span class="sec-no">7.3</span> 变式 · 一般载荷</h3>
+<p>若 \(\Gamma=2bU\sum A_n\sin(n\theta)\)，\(y=-(b/2)\cos\theta\)，则 \(C_L=\pi AR\,A_1\)，\(1/e_w=1+\sum_{n\ge2}n(A_n/A_1)^2\)。固定首项，高阶项只会增加诱导阻力。仅保留首项时，\(\Gamma=\Gamma_0\sqrt{1-(2y/b)^2}\)，\(w=-\Gamma_0/(2b)\) 在展向恒定。</p>
+<p class="note"><a href="course-notes.html#ch12-1">笔记 §12.1</a> · <a href="course-notes.html#ch12-3">笔记 §12.3</a> · <a href="course-notes.html#ch13-1">笔记 §13.1</a> · <a href="exercises.html#prob-5-1">Prob. 5.1</a> · <a href="exercises.html#prob-5-3">Prob. 5.3</a> · <a href="https://drive.google.com/file/d/1tnp3Tts7a8jVGpPL-SK3QsbMfGjJyE7r/view?usp=sharing">Tutorial 3 手写解答</a> · <a href="code/lifting_line_theory_solution.m">升力线脚本</a></p>
+<div class="keypoints"><p class="kp-title">本章要点</p><ul><li>先检查两翼尖环量为零，再检查下洗符号和阻力为正。</li><li>给载荷反求扭转时，用当地几何迎角减翼根几何迎角。</li></ul></div>
+</section>

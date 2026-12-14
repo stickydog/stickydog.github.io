@@ -1,0 +1,25 @@
+<div class="part-banner" data-part="part2" id="part2"><span class="pb-no">第二部分</span><span class="pb-name">计算题 · 先符号后数值</span><span class="pb-range">第 4–9 章</span></div>
+<section class="chapter" data-part="part2" id="ch4">
+<h2 class="ch-title"><span class="ch-num">第 4 章</span>速度场、流线与环量<span class="ch-src">Tutorial 1</span></h2>
+<p class="lead">题干给出速度分量时，先检查散度和旋度，再决定能否积分出两个标量函数。</p>
+<h3 id="ch4-1"><span class="sec-no">4.1</span> 坐标与算子速查</h3>
+<p>在直角坐标系 (Cartesian coordinates) 中，\(\vec V=u\vec i+v\vec j+w\vec k\)。点积给投影，叉积按右手定则定向。\(\nabla f\) 指向标量增加最快的方向，\(\nabla^2 f=\nabla\cdot\nabla f\)。二维取 \(w=0\) 且不随 \(z\) 变。</p>
+<div class="eq">\[\nabla\cdot\vec V=u_x+v_y,\quad \xi_z=v_x-u_y,\quad \omega_z=\xi_z/2\]</div>
+<p>极坐标 (polar coordinates) 下 \(x=r\cos\theta,\ y=r\sin\theta\)，基矢量随角度变化。柱坐标还须在梯度加上轴向项 \(\vec k\,\partial_z f\)，散度加 \(\partial_z w\)。</p>
+<div class="eq">\[\nabla f=\vec e_r f_r+\vec e_\theta f_\theta/r,\quad \nabla^2 f=\frac{(rf_r)_r}{r}+\frac{f_{\theta\theta}}{r^2}\]</div>
+<div class="eq">\[\nabla\cdot\vec V=\frac{\partial_r(rV_r)+\partial_\theta V_\theta}{r},\quad \xi_z=\frac{\partial_r(rV_\theta)-\partial_\theta V_r}{r}\]</div>
+<div class="eq">\[u=\psi_y=\phi_x,\quad v=-\psi_x=\phi_y,\quad V_r=\psi_\theta/r=\phi_r,\quad V_\theta=-\psi_r=\phi_\theta/r\]</div>
+<p>分别在相应函数存在时使用。两条流线间 \(|\Delta\psi|\) 为单位展长体积流量。</p>
+<p>质量守恒给 \(D\rho/Dt=-\rho\nabla\cdot\vec V\)。定常一进一出、截面速度均匀时 \(\rho_1U_1S_1=\rho_2U_2S_2\)。忽略黏性、只受重力的 Euler 方程为 \(\rho D\vec V/Dt=-\nabla p+\rho\vec g\)。沿定常流线积分并取密度常数即可恢复 Bernoulli 关系。</p>
+<h3 id="ch4-2"><span class="sec-no">4.2</span> 例题 · 驻点流中一个微团如何运动？</h3>
+<p>给定 \(u=ax,\ v=-ay\)，初始点 \((x_0,y_0)=(2,1)\,\mathrm m\)，\(a=3\,\mathrm{s^{-1}}\)。求流线、势函数和初始加速度。</p>
+<details><summary>展开推导 · 积分后记得补另一变量的函数</summary>
+<p>设二维、定常、区域单连通。散度 \(a-a=0\)，涡量为零。用 \(dy/dx=-y/x\) 得 \(xy=x_0y_0\)，坐标轴另行检查。由 \(\psi_y=ax\) 得 \(\psi=axy+f(x)\)，代入 \(-\psi_x=-ay\) 得 \(f'=0\)。对速度势同理，得</p>
+<div class="eq">\[\psi=axy,\quad \phi=\tfrac a2(x^2-y^2),\quad \vec a=(a^2x,a^2y)\]</div>
+<p>最后代入得 \(xy=2\,\mathrm{m^2}\)，初始加速度 \((18,9)\,\mathrm{m/s^2}\)。沿轨迹 \(x=x_0e^{at},\ y=y_0e^{-at}\)，乘积确实不变。</p>
+</details>
+<h3 id="ch4-3"><span class="sec-no">4.3</span> 变式 · 同一圆周上的两种涡</h3>
+<p>沿半径 \(R\) 的圆逆时针积分。刚体旋转 \(V_\theta=\Omega r\) 时 \(\Gamma=-2\pi\Omega R^2\)，也等于 \(-2\Omega\) 乘圆面积。点涡 \(V_\theta=-K/r\) 时 \(\Gamma=2\pi K\)，与半径无关。两者都能有圆形流线。</p>
+<p class="note"><a href="course-notes.html#ch0-2">笔记 §0.2</a> · <a href="course-notes.html#ch2-4">笔记 §2.4</a> · <a href="exercises.html#prob-2-3">Prob. 2.3</a> · <a href="exercises.html#prob-2-4">Prob. 2.4</a> · <a href="exercises.html#prob-2-11">Prob. 2.11</a> · <a href="exercises.html#prob-2-17">Prob. 2.17</a> · <a href="https://drive.google.com/file/d/1BEolSmOjmZU8--ePk1csfJWsj2zcvBiD/view?usp=sharing">Tutorial 1 手写解答</a></p>
+<div class="keypoints"><p class="kp-title">本章要点</p><ul><li>流线先固定时刻，迹线解随时间变化的微分方程。</li><li>用偏导反算速度，用面积积分检查环量符号。</li></ul></div>
+</section>

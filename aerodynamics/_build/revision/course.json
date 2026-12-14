@@ -1,0 +1,60 @@
+{
+  "englishName": "Aerodynamics",
+  "chineseName": "空气动力学",
+  "kicker": "Aerodynamics · Exam Revision",
+  "heroTitle": "空气动力学考试复习",
+  "defaultTbTitle": "空气动力学考试复习 · 总览",
+  "description": "Moodle 考试说明、核心理论、典型题、风洞数据复算、模拟题与双面 A4 手抄参考。",
+  "updatedDate": "2026-12-14",
+  "parts": [
+    {
+      "id": "part1",
+      "no": "第一部分",
+      "name": "概念题 · 无资料",
+      "range": "第 1–3 章",
+      "chapters": [
+        "ch1",
+        "ch2",
+        "ch3"
+      ]
+    },
+    {
+      "id": "part2",
+      "no": "第二部分",
+      "name": "计算题 · 先符号后数值",
+      "range": "第 4–9 章",
+      "chapters": [
+        "ch4",
+        "ch5",
+        "ch6",
+        "ch7",
+        "ch8",
+        "ch9"
+      ]
+    },
+    {
+      "id": "part3",
+      "no": "第三部分",
+      "name": "实验与限时自测",
+      "range": "第 10–12 章",
+      "chapters": [
+        "ch10",
+        "ch11",
+        "ch12"
+      ]
+    },
+    {
+      "id": "part-app",
+      "no": "附录",
+      "name": "手抄稿与索引",
+      "range": "附录 A–B",
+      "chapters": [
+        "appA",
+        "appB"
+      ],
+      "isAppendix": true
+    }
+  ],
+  "heroLead": "<b>第一部分 · 30 分钟</b>　概念题，不可使用公式纸。先口答第 1–3 章，再展开核对。<br><b>第二部分 · 60 分钟</b>　计算题，带计算器。仅可用一张双面手写 A4。写明假设，展示计算，先用变量求解，最后代入数值并标单位。<br>在给定区域作答。若计算过长，先检查方法。卡住就跳题，最后再回来。前一步算错而后续沿用且方法正确，同一错误只扣一次。<br><a href=\"#ch11\">开始限时自测</a> · <a href=\"#appA\">双面手抄参考</a> · <a href=\"#appB\">中英题型索引</a> · <a href=\"exercises.html\">103 道配套习题</a><br><span class=\"note\">考试规则来自 Moodle。主题清单是课程概览，未指定分值或逐题范围。例题与模拟卷为自编，复习顺序依据 Tutorial、课程笔记与项目，未统计考频。</span>",
+  "footerSource": "依据 Moodle 说明、站内 Lecture 1–15 笔记、Anderson 第 7 版配套习题、课程代码及实验数据整理。"
+}

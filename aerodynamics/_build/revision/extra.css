@@ -1,0 +1,52 @@
+.chapter details {margin:1em 0;border:1px solid var(--line);border-radius:9px;padding:.65em 1em}
+.chapter summary {color:var(--accent);cursor:pointer;font-weight:600}
+.chapter details[open] summary {border-bottom:1px solid var(--line);padding-bottom:.5em}
+.chapter details > p:last-child {margin-bottom:.2em}
+.chapter .note a,.hero-lead a {color:var(--accent);text-underline-offset:.16em}
+#appA table.formula td:last-child {font-size:.9em}
+#appA table.formula td:nth-child(2) {min-width:12em}
+#appB table.glossary td {overflow-wrap:anywhere}
+#part-app {background:var(--accent)}
+@media print {
+  @page {size:A4;margin:14mm 14mm 16mm}
+  body,main {font-size:10.8pt;line-height:1.55}
+  * {print-color-adjust:exact}
+  .hero,.chapter,.part-banner + .chapter {padding:0;margin:0}
+  .part-banner {display:none}
+  .chapter,.part-banner + .chapter,#appA-2 {break-before:page}
+  .ch-title {font-size:18pt}
+  .lead,.keypoints {padding:6pt 9pt;margin:7pt 0}
+  .kp-title,.keypoints ul {margin:0}
+  p,.chapter p,.chapter details {margin:5pt 0}
+  .chapter details {border:0;padding:0}
+  .chapter details[open] summary {border:0;padding:0;list-style:none}
+  details::details-content {content-visibility:visible}
+  h3 {font-size:13pt;margin:10pt 0 5pt}
+  .eq,.eq .katex-display {margin:2pt 0;padding:0;overflow:visible}
+  .eq .katex {font-size:1.06em}
+  .table-wrap {overflow:visible;margin:6pt 0}
+  #appA table,#appB table {width:100%;min-width:0;font-size:10pt;line-height:1.4}
+  #appA table.formula td,#appB table.glossary td,th {padding:5pt 6pt}
+  #appA table.formula td:nth-child(2) {min-width:0}
+  #appA .katex {font-size:1.08em}
+  .cards {grid-template-columns:repeat(3,1fr)}
+  .card {font-size:10pt}
+  .card-keys {line-height:1.4}
+  #ch10 figure {margin:5pt auto;width:84%}
+  #ch10,#ch12 {font-size:10pt;line-height:1.48}
+  .foot {margin:10pt 0;padding:4pt 0}
+}
+.lift-plot {--image-width:900px;aspect-ratio:900/242}
+.lift-plot img {inset:0;width:100%}
+@media print {
+  #ch1,#appB {font-size:10pt;line-height:1.43}
+  #appB table.glossary td {padding:4pt 5pt}
+  #appB .gl-hidden {display:revert}
+  #appB .table-wrap {display:block}
+}
+@media print {
+  #ch4,#ch7,#ch11 {font-size:10.2pt;line-height:1.45}
+  #ch12 {font-size:9.6pt;line-height:1.38}
+  #ch12 p,#appB p {margin:3pt 0}
+  #appB table.glossary td {padding:3pt 5pt}
+}

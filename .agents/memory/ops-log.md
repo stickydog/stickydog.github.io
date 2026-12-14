@@ -2,6 +2,12 @@
 
 > 每次 Agent 完成资料入库、课程新增、故障修复或全站巡检后，在此文件顶部追加一条简洁记录。
 
+## 2026-12-14 · 空气动力学考试复习
+
+- 根据用户提供的 Moodle 说明，新增 30 分钟概念题与 60 分钟计算题的复习页、原创模拟卷、双面 A4 手抄参考与术语索引。链接站内笔记、Anderson 习题、Tutorial 和项目，按实验说明的 0.17 m 弦长复算 NACA 0021 数据。
+- 新增 `aerodynamics/_build/revision/` 源码和 `aerodynamics/exam-revision.html`，同步首页、课程目录及 README。原始资料和个人脚本保留原样。
+- 本地检查包括 `node scripts/check-site.mjs --check-builds`、复习页重建比对与桌面及窄屏阅读测试。按用户后续要求发布至 main。
+
 ## 2026-12-13 · 空气动力学：将数学预习笔记整合为课程笔记第 0 章 (`#ch0`)
 
 - **用户收敛指令执行**：按用户要求取消独立页面与独立卡片，删除临时新建的 `aerodynamics/math-preview.html`，移除首页与 `aerodynamics/index.html` 中的单独卡片，并将归档自 `_inbox/aerodynamics/Aerodynamics_数学预习笔记.md` 的全部内容以 **第 0 章 · 数学预习 (`#ch0`、`0.1`–`0.8`)** 直接整合至 `aerodynamics/course-notes.html` 顶部 (第 1–15 章及附录 A–C 编号与外部锚点保持不变)。

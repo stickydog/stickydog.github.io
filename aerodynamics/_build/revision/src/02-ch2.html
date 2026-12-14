@@ -1,0 +1,26 @@
+<section class="chapter" data-part="part1" id="ch2">
+<h2 class="ch-title"><span class="ch-num">第 2 章</span>升力如何产生与选定<span class="ch-src">Lecture 5–8</span></h2>
+<p class="lead">从无穿透到后缘条件，再解释启动涡、薄翼理论和面元法。</p>
+<h3 id="ch2-1"><span class="sec-no">2.1</span> 从边界条件解释环量</h3>
+<details><summary>同一个翼型、同一迎角，为何势流解还不唯一？</summary>
+<p>固壁无穿透 \(\vec V\cdot\hat n=0\) 只限制法向速度。可叠加沿物面相切的环流。对尖后缘，Kutta 条件要求流动以有限速度平滑离开后缘，选出物理环量。尖点后缘上下两侧速度一致，有限夹角的尖后缘在理想模型中为驻点。</p>
+<p><b>English</b> · Flow tangency alone leaves the circulation undetermined. Smooth departure at the sharp trailing edge selects the circulation.</p>
+</details>
+<details><summary>Kelvin 定理与一开始静止的翼型产生升力矛盾吗？</summary>
+<p>Kelvin 环量定理 (circulation theorem) 说，在无黏、正压流体和保守体力条件下，随流体运动的闭合物质线环量守恒。真实启动时，后缘附近黏性使涡量脱落。束缚环量与起动涡环量符号相反，包住两者的远处物质线总环量可保持为零。固定围线与物质线须区分。</p>
+</details>
+<h3 id="ch2-2"><span class="sec-no">2.2</span> 从压力差解释翼型载荷</h3>
+<details><summary>上表面气流为何不需要和下表面同时到达后缘？</summary>
+<p>没有同时到达的守恒律。几何、迎角和环量共同决定外部速度场，沿流线用 Bernoulli 关系求压力，再沿翼面求合力。二维无黏不可压缩定常外流的 Kutta–Joukowski 定理给出 \(L'=\rho_\infty V_\infty\Gamma\)。无环量圆柱上下对称，净升力为零。</p>
+</details>
+<details><summary>同样的升力，改变弯度与改变迎角有什么不同？</summary>
+<p>NACA 2412 的最大弯度为弦长的 2%，位置在 40% 弦长处，最大厚度为 12%。薄翼理论中正弯度通常使零升迎角变负，改变四分之一弦点力矩。对称翼型增加迎角也可得到相同升力，但该力矩仍为零。厚度没有进入一阶薄翼公式。</p>
+</details>
+<h3 id="ch2-3"><span class="sec-no">2.3</span> 从连续涡面到离散面元</h3>
+<details><summary>常值面元和线性面元分别有几个未知数？</summary>
+<p>涡面 (vortex sheet) 的强度是两侧切向速度的有符号跳跃，沿弧长积分得环量。课程常值解用 \(N\) 个强度，替换一条相切方程加入 Kutta 条件。线性解用 \(N+1\) 个端点强度、\(N\) 条相切方程，再加 \(\gamma_1+\gamma_{N+1}=0\) (按脚本方向)。解出强度后以切向速度求压力系数。</p>
+<p>常值解的压力可能锯齿振荡。加密不能给无黏模型补上边界层分离机制。</p>
+</details>
+<p class="note"><a href="course-notes.html#ch6-5">笔记 §6.5</a> · <a href="course-notes.html#ch7-1">笔记 §7.1</a> · <a href="course-notes.html#ch8-4">笔记 §8.4</a> · <a href="exercises.html#prob-3-20">Prob. 3.20</a> · <a href="exercises.html#prob-4-3">Prob. 4.3</a> · <a href="code/vortex_panel_method_solution.m">涡面元法答案脚本</a></p>
+<div class="keypoints"><p class="kp-title">本章要点</p><ul><li>无穿透约束法向速度，Kutta 条件选定环量，Kutta–Joukowski 定理把环量换成升力。</li><li>比较两种翼型时，同时比较零升迎角、斜率和力矩。</li></ul></div>
+</section>

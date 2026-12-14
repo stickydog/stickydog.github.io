@@ -1,0 +1,19 @@
+<div class="part-banner" data-part="part3" id="part3"><span class="pb-no">第三部分</span><span class="pb-name">实验与限时自测</span><span class="pb-range">第 10–12 章</span></div>
+<section class="chapter" data-part="part3" id="ch10">
+<h2 class="ch-title"><span class="ch-num">第 10 章</span>从风洞读数到失速判断<span class="ch-src">Airfoil Lab · XFOIL</span></h2>
+<p class="lead">用 NACA 0021 的三组实测数据复算。先区分天平总力与中部截面压力积分。</p>
+<h3 id="ch10-1"><span class="sec-no">10.1</span> 如何选取参考量？</h3>
+<p>以实验说明及 Analysis.m 为准，弦长 \(c=0.17\,\mathrm m\)、展长 \(s=0.255\,\mathrm m\)。个人脚本 Renoyd.m 使用 \(0.14\,\mathrm m\)，会使相同状态的 Reynolds 数低约 17.6%。采用该脚本的恒定黏度假设 \(\mu=1.81\times10^{-5}\,\mathrm{Pa\,s}\)，逐行算再平均。</p>
+<div class="eq">\[Re_c=\rho Uc/\mu,\quad q=\rho U^2/2,\quad C_{L,\rm bal}=L/(qcs),\quad c_{l,p}=-\frac{\sum_j\Delta p_j n_{y,j}}{qc}\]</div>
+<p>airfoil_normals.m 的法向分量已包含对应弧长且已转到来流坐标系。压力孔读数按课程代码作相对压力处理。第 1–3 组平均 Reynolds 数依次约为 \(3.50\times10^6\)、\(4.66\times10^6\)、\(5.84\times10^6\)。</p>
+<h3 id="ch10-2"><span class="sec-no">10.2</span> 例题 · 第 3 组在 10° 时两种方法相同吗？</h3>
+<details><summary>展开实测验算与解释</summary>
+<p>代入 \(U=4.3198\,\mathrm{m/s},\ \rho=144.92\,\mathrm{kg/m^3},\ L=41.377\,\mathrm N\) 得 \(q=1352.15\,\mathrm{Pa}\)。天平给 \(C_L=0.706\)，32 孔积分给 \(c_{l,p}=0.691\)。压力法没有计入壁面摩擦，只采样中部截面。天平测整个装置，还受端部和支撑影响。比较阻力时尤其要留意这些差别。</p>
+</details>
+<figure><span class="image-viewport lift-plot" role="button" tabindex="0" aria-label="放大升力曲线" data-full-width="900"><img loading="lazy" decoding="async" alt="三组天平升力系数在 24 至 26 度依次达到采样峰值，随后下降" src="images/lift.svg"></span><figcaption><span class="fig-no">图 10.1</span>由 data_Re1–3.txt 重算的天平升力系数，圆点标出各组采样峰值。</figcaption></figure>
+<p>第 3 组从 26° 到 27°，\(C_L\) 从 1.764 降到 0.955，孔位最小 \(C_p\) 从 −6.77 回升至 −3.41。吸力减弱支持失速判断。离散测点只给出突降区间。XFOIL 比较先固定翼型和迎角，切换黏性，再固定 Reynolds 数比较 0021 和 4421。</p>
+<h3 id="ch10-3"><span class="sec-no">10.3</span> 平板摩擦题的面积陷阱</h3>
+<p>光滑平板、零压梯度，单面平均摩擦系数全层流用 \(1.328/\sqrt{Re_c}\)，从前缘全湍流近似用 \(0.074/Re_c^{1/5}\)。\(D_f=qS_{\rm wet}\bar C_f\)，双面薄板湿面积约 \(2cs\)。当地切应力 \(\tau_w=\mu(\partial u/\partial y)_w\)，不可直接当平均值。</p>
+<p class="note"><a href="course-notes.html#ch9-5">笔记 §9.5</a> · <a href="exercises.html#prob-19-1">Prob. 19.1</a> · <a href="lab/Analysis.m">实验代码</a> · <a href="lab/data_Re3.txt">第 3 组</a> · <a href="code/xfoil_assignment_solution.m">XFOIL</a></p>
+<div class="keypoints"><p class="kp-title">本章要点</p><ul><li>曲线比较先统一几何和归一化。峰值附近同时检查压力和升力。</li></ul></div>
+</section>

@@ -1,0 +1,23 @@
+<section class="chapter" data-part="part2" id="ch6">
+<h2 class="ch-title"><span class="ch-num">第 6 章</span>翼型力矩与薄翼积分<span class="ch-src">Lecture 5–8</span></h2>
+<p class="lead">先看参考点和力的方向。给中弧线就积分，给载荷数据就换轴、移矩。</p>
+<h3 id="ch6-1"><span class="sec-no">6.1</span> 力轴、力矩和压力中心</h3>
+<p>二维单位展长用 \(q_\infty c\) 归一化力，用 \(q_\infty c^2\) 归一化力矩。法向力向上、轴向力向后、抬头力矩为正，\(x\) 自前缘向后。</p>
+<div class="eq">\[c_l=c_n\cos\alpha-c_a\sin\alpha,\quad c_d=c_n\sin\alpha+c_a\cos\alpha\]</div>
+<div class="eq">\[c_{m,x}=c_{m,\mathrm{LE}}+\frac{x}{c}c_n,\qquad \frac{x_{cp}}{c}=-\frac{c_{m,\mathrm{LE}}}{c_n}\]</div>
+<p>压力中心 (center of pressure) 处力矩为零，\(c_n=0\) 时上述比值失效。气动中心 (aerodynamic center) 处力矩对迎角一阶不变。两组线性区数据给 \(x_{ac}/c=x_r/c-\Delta c_{m,r}/\Delta c_n\)。小迎角且阻力小时可用 \(c_l\approx c_n\)。</p>
+<h3 id="ch6-2"><span class="sec-no">6.2</span> 从中弧线到升力和四分之一弦点力矩</h3>
+<p>薄翼理论 (thin airfoil theory) 假设二维、薄、小迎角、小弯度、附着、不可压缩无黏外流。将涡面置于弦线上，满足中弧线相切和后缘条件。令 \(x/c=(1-\cos\theta)/2\)，\(f=dz/dx\)，分段时先把断点转为 \(\theta\)。</p>
+<div class="eq">\[\alpha_{L=0}=\frac1\pi\int_0^\pi f(1-\cos\theta)\,d\theta,\quad A_n=\frac2\pi\int_0^\pi f\cos(n\theta)\,d\theta\quad(n\ge1)\]</div>
+<div class="eq">\[c_l=2\pi(\alpha-\alpha_{L=0}),\quad c_{m,c/4}=\frac{\pi}{4}(A_2-A_1),\quad c_{m,\mathrm{LE}}\simeq c_{m,c/4}-c_l/4\]</div>
+<h3 id="ch6-3"><span class="sec-no">6.3</span> 例题 · 抛物线中弧线</h3>
+<p>令 \(z/c=4m(x/c)(1-x/c)\)，\(m=0.02\)，\(\alpha=3^\circ\)。求零升迎角、升力系数、力矩和压力中心。</p>
+<details><summary>展开推导 · 注意斜率和正交性</summary>
+<p>沿用薄翼假设。求导并换元得 \(f=4m\cos\theta\)。利用 \(\int_0^\pi\cos\theta\,d\theta=0\)、\(\int_0^\pi\cos^2\theta\,d\theta=\pi/2\) 和不同阶余弦的正交性，得到</p>
+<div class="eq">\[\alpha_{L=0}=-2m,\quad A_1=4m,\quad A_2=0,\quad c_l=2\pi(\alpha+2m)\]</div>
+<div class="eq">\[c_{m,c/4}=-\pi m,\quad x_{cp}/c\simeq 1/4+\pi m/c_l\]</div>
+<p>最后代入 \(\alpha=3\pi/180\)，依次得 \(-2.29^\circ\)、\(c_l=0.580\)、\(c_{m,c/4}=-0.0628\)、\(x_{cp}/c=0.358\)。若 \(m=0\) 且升力非零，压力中心回到四分之一弦点。</p>
+</details>
+<p class="note"><a href="course-notes.html#ch6-2">笔记 §6.2</a> · <a href="course-notes.html#ch8-2">笔记 §8.2</a> · <a href="exercises.html#prob-1-5">Prob. 1.5</a> · <a href="exercises.html#prob-4-5">Prob. 4.5</a> · <a href="exercises.html#prob-4-6">Prob. 4.6</a> · <a href="exercises.html#prob-4-7">Prob. 4.7</a> · <a href="exercises.html#prob-4-10">Prob. 4.10</a></p>
+<div class="keypoints"><p class="kp-title">本章要点</p><ul><li>斜率用每弧度时，角度统一转弧度。</li><li>零升时弯翼仍可有力矩，气动中心与压力中心不能互换。</li></ul></div>
+</section>

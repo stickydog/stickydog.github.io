@@ -1,0 +1,24 @@
+<section class="chapter" data-part="part2" id="ch5">
+<h2 class="ch-title"><span class="ch-num">第 5 章</span>势流叠加与圆柱绕流<span class="ch-src">Tutorial 2</span></h2>
+<p class="lead">先叠加速度矢量，再算速度大小、驻点、压力和单位展长升力。</p>
+<h3 id="ch5-1"><span class="sec-no">5.1</span> 从基本解搭出流场</h3>
+<p>设二维、定常、不可压缩、无黏，远场沿 \(+x\)。源 (source) 强度 \(\Lambda>0\)，汇 (sink) 取负。对位于 \((x_j,y_j)\) 的源及顺时针正点涡，记 \(X=x-x_j,\ Y=y-y_j\)。</p>
+<div class="eq">\[(u,v)=(U,0)+\sum_j\frac{(\Lambda_j X+\Gamma_j Y,\ \Lambda_j Y-\Gamma_j X)}{2\pi(X^2+Y^2)}\]</div>
+<p>单源与均匀流的驻点在源上游 \(\Lambda/(2\pi U)\) 处。让等强源汇间距趋零、强度与间距乘积保持为 \(\kappa\)，得到偶极子 (doublet)。取 \(\kappa=2\pi UR^2\)，再加环量得</p>
+<div class="eq">\[\psi=U(r-R^2/r)\sin\theta+\frac{\Gamma}{2\pi}\ln\frac rR\]</div>
+<div class="eq">\[V_r=U(1-R^2/r^2)\cos\theta,\quad V_\theta=-U(1+R^2/r^2)\sin\theta-\frac{\Gamma}{2\pi r}\]</div>
+<p>\(r=R\) 是流线，满足无穿透。压力系数 (pressure coefficient) 在同高且共用 Bernoulli 常数时为</p>
+<div class="eq">\[C_p=\frac{p-p_\infty}{q_\infty}=1-\frac{V_r^2+V_\theta^2}{U^2},\qquad q_\infty=\tfrac12\rho U^2\]</div>
+<h3 id="ch5-2"><span class="sec-no">5.2</span> 例题 · 给升力反求环量与上表面压力</h3>
+<p>圆柱 \(R=0.20\,\mathrm m\)，\(U=10\,\mathrm{m/s}\)，\(\rho=1.2\,\mathrm{kg/m^3}\)，向上 \(L'=24\,\mathrm{N/m}\)。求环量、顶部压力系数及表面驻点条件。</p>
+<details><summary>展开推导 · 在表面同时检查两个速度分量</summary>
+<p>采用上节假设和顺时针正环量。由 Kutta–Joukowski 定理和表面切向速度得</p>
+<div class="eq">\[\Gamma=\frac{L'}{\rho U},\quad C_{p,\mathrm{top}}=1-\left(2+\frac{L'}{2\pi\rho U^2R}\right)^2\]</div>
+<div class="eq">\[\sin\theta_s=-\frac{\Gamma}{4\pi UR},\qquad |\Gamma|\le 4\pi UR\]</div>
+<p>代入得 \(\Gamma=2.00\,\mathrm{m^2/s}\)，\(C_{p,\mathrm{top}}\approx-3.662\)，\(\sin\theta_s\approx-0.0796\)，两驻点在下半圆。等号时两点合并。</p>
+</details>
+<h3 id="ch5-3"><span class="sec-no">5.3</span> 变式 · 来流速度加倍</h3>
+<p>固定半径，比较 \(\psi/(UR)\)。无环量时几何流线形状不变，动压变为四倍。若固定非零环量，\(\Gamma/(UR)\) 减半，驻点移动，升力变为两倍。若保持该比值不变，流线形状恢复相似。</p>
+<p class="note"><a href="course-notes.html#ch3-5">笔记 §3.5</a> · <a href="course-notes.html#ch4-7">笔记 §4.7</a> · <a href="exercises.html#prob-3-12">Prob. 3.12</a> · <a href="exercises.html#prob-3-15">Prob. 3.15</a> · <a href="exercises.html#prob-3-16">Prob. 3.16</a> · <a href="exercises.html#prob-3-17">Prob. 3.17</a> · <a href="exercises.html#prob-3-18">Prob. 3.18</a> · <a href="https://drive.google.com/file/d/1PNIgsjZrbwtL8Th-iFKPkGTXDhtbXKnU/view?usp=sharing">Tutorial 2 手写解答</a></p>
+<div class="keypoints"><p class="kp-title">本章要点</p><ul><li>先加速度分量再平方。驻点处低速不可压缩模型给出压力系数 1。</li><li>保持几何半径不变时，偶极子强度随来流速度一起变。</li></ul></div>
+</section>

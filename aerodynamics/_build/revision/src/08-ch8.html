@@ -1,0 +1,22 @@
+<section class="chapter" data-part="part2" id="ch8">
+<h2 class="ch-title"><span class="ch-num">第 8 章</span>有限翼斜率与全机性能<span class="ch-src">Tutorial 4</span></h2>
+<p class="lead">区分翼型、机翼和全机。已知重量与速度时，先由平飞条件求所需升力系数。</p>
+<h3 id="ch8-1"><span class="sec-no">8.1</span> 从二维斜率到三维迎角</h3>
+<p>定常平飞、推力水平、忽略其他升力贡献，\(L=W\)。展弦比 (aspect ratio) \(AR=b^2/S\)。二维斜率 \(a_0\) 以每弧度计。椭圆载荷时 \(\alpha_i=C_L/(\pi AR)\)，代入 \(C_L=a_0(\alpha-\alpha_i-\alpha_{L=0})\)。更一般的平直翼可用课程斜率修正量 \(\tau\)。</p>
+<div class="eq">\[a=\frac{a_0}{1+a_0(1+\tau)/(\pi AR)},\quad \alpha=\alpha_{L=0}+C_L/a,\quad C_{D,i}=\frac{C_L^2}{\pi e_w AR}\]</div>
+<p>椭圆载荷取 \(\tau=0,\ e_w=1\)。矩形翼若给出 \(\tau\) 就按题给值计算。展向效率 \(e_w\) 用于机翼诱导阻力，全机 Oswald 因子 \(e_a\) 用于极曲线，两者不要随意互换。</p>
+<h3 id="ch8-2"><span class="sec-no">8.2</span> 例题 · 最大升阻比对应什么速度？</h3>
+<p>全机抛物线极曲线 (drag polar) 的 \(C_{D,0}=0.020,\ e_a=0.80\)。已知 \(AR=8,\ S=16\,\mathrm{m^2},\ W=9600\,\mathrm N,\ \rho=1.2\,\mathrm{kg/m^3},\ C_{L,\max}=1.60\)。求最佳升力系数、最大升阻比、对应速度和阻力，并检查能否平飞。</p>
+<details><summary>展开推导 · 先极值，再用平飞约束</summary>
+<p>设密度、重量和极曲线参数不变。令 \(k=1/(\pi e_a AR)\)，则</p>
+<div class="eq">\[C_D=C_{D,0}+kC_L^2,\quad \frac{d(C_L/C_D)}{dC_L}=\frac{C_{D,0}-kC_L^2}{(C_{D,0}+kC_L^2)^2}\]</div>
+<p>取正根，最优时两项阻力系数相等。记最优值为星号。</p>
+<div class="eq">\[C_L^*=\sqrt{C_{D,0}/k},\quad (L/D)_{\max}=\frac{1}{2\sqrt{kC_{D,0}}}\]</div>
+<div class="eq">\[U_*=\sqrt{\frac{2W}{\rho S C_L^*}},\quad D_*=\frac W{(L/D)_{\max}},\quad U_s=\sqrt{\frac{2W}{\rho S C_{L,\max}}}\]</div>
+<p>代入得 \(k=0.04974\)，\(C_L^*=0.634\)，最大升阻比 \(15.85\)，\(U_*=39.7\,\mathrm{m/s}\)，\(D_*=606\,\mathrm N\)。\(U_s=25.0\,\mathrm{m/s}\)，故该最优点在失速限制之上。</p>
+</details>
+<h3 id="ch8-3"><span class="sec-no">8.3</span> 变式 · 为什么阻力随速度先降后升？</h3>
+<p>代入 \(C_L=W/(q_\infty S)\) 后 \(D=q_\infty SC_{D,0}+kW^2/(q_\infty S)\)。速度加倍时两项分别乘 4 和 1/4。最低阻力与最低所需功率 \(DU\) 对应不同速度。</p>
+<p class="note"><a href="course-notes.html#ch10-3">笔记 §10.3</a> · <a href="course-notes.html#ch13-2">笔记 §13.2</a> · <a href="course-notes.html#ch13-4">笔记 §13.4</a> · <a href="exercises.html#prob-5-4">Prob. 5.4</a> · <a href="exercises.html#prob-5-9">Prob. 5.9</a> · <a href="exercises.html#prob-1-15">Prob. 1.15</a> · <a href="https://drive.google.com/file/d/1YkyujD0V2WxuYZ9Q6PHqSWJlyx--Vs_M/view?usp=sharing">Tutorial 4 手写解答</a></p>
+<div class="keypoints"><p class="kp-title">本章要点</p><ul><li>升力系数既可由迎角得到，也可由平飞约束得到，选已知量多的一条。</li><li>若最优升力系数超过最大升力系数，理论最佳点不可达。</li></ul></div>
+</section>

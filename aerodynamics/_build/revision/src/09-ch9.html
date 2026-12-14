@@ -1,0 +1,23 @@
+<section class="chapter" data-part="part2" id="ch9">
+<h2 class="ch-title"><span class="ch-num">第 9 章</span>测速与可压缩流入门<span class="ch-src">Lecture 3 · 14–15</span></h2>
+<p class="lead">先区分静压、总压与动压。Moodle 将本主题列为简要介绍，临界点迭代放在最后练。</p>
+<h3 id="ch9-1"><span class="sec-no">9.1</span> 例题 · 同一个 Pitot 管读数该用哪个模型？</h3>
+<p>给定静温 \(T=288\,\mathrm K\) 和总静压比 \(p_0/p=1.27550\)。空气取 \(\gamma=1.4,\ R=287\,\mathrm{J/(kg\,K)}\)。求 Mach 数与速度。</p>
+<details><summary>展开推导 · 用等熵关系反解</summary>
+<p>设量热完全气体，亚声速，沿滞止流线绝热、可逆、无激波。由等熵关系和声速 (speed of sound) 得</p>
+<div class="eq">\[\frac{T_0}{T}=1+\frac{\gamma-1}{2}M^2,\quad \frac{p_0}p=\left(\frac{T_0}{T}\right)^{\gamma/(\gamma-1)}\]</div>
+<div class="eq">\[M=\sqrt{\frac2{\gamma-1}\left[(p_0/p)^{(\gamma-1)/\gamma}-1\right]},\quad U=M\sqrt{\gamma RT}\]</div>
+<p>代入得 \(M=0.600\)，\(a=340.2\,\mathrm{m/s}\)，\(U=204\,\mathrm{m/s}\)。本题 \(q/p=\gamma M^2/2=0.252\)，而 \(p_0/p-1=0.2755\)。把压差当动压会高估速度。</p>
+</details>
+<p>低速且密度变化可忽略时 (常以 \(M\lesssim0.3\) 初筛)，同高测点可用 \(U=\sqrt{2(p_0-p)/\rho}\)。压比用绝对压力，温度用 K。</p>
+<h3 id="ch9-2"><span class="sec-no">9.2</span> 变式 · 由局部静压反求压力系数</h3>
+<p>由 \(p=\rho RT\) 与 \(a^2=\gamma RT\) 消掉密度，得 \(q_\infty=\gamma p_\infty M_\infty^2/2\)。若来流与局部共享总压，取两地等熵压比之商。</p>
+<div class="eq">\[C_p=\frac{2}{\gamma M_\infty^2}\left(\frac{p}{p_\infty}-1\right),\quad\frac{p}{p_\infty}=\left(\frac{1+(\gamma-1)M_\infty^2/2}{1+(\gamma-1)M^2/2}\right)^{\gamma/(\gamma-1)}\]</div>
+<h3 id="ch9-3"><span class="sec-no">9.3</span> 加练 · 临界 Mach 数</h3>
+<p>亚声速小扰动的 Prandtl–Glauert 修正给出 \(C_p\simeq C_{p,0}/\sqrt{1-M_\infty^2}\)，下标 0 在这里表示不可压缩基准。将上式局部 \(M\) 置为 1 得到声速点压力系数 \(C_{p,*}\)。</p>
+<details><summary>若低速最小压力系数为 −0.50，怎样用计算器试根？</summary>
+<p>设 \(F(m)=C_{p,0,\min}/\sqrt{1-m^2}-C_{p,*}(m)\)，其中 \(m\) 是来流 Mach 数。求 \(F=0\)。代入空气参数后，\(F(0.70)=0.0789\)，\(F(0.72)=-0.0209\)。对半缩小区间得 \(M_{\rm cr}\approx0.716\)。这是线性理论的估算，接近跨声速时精度受限。</p>
+</details>
+<p class="note"><a href="course-notes.html#ch3-4">笔记 §3.4</a> · <a href="course-notes.html#ch14-7">笔记 §14.7</a> · <a href="course-notes.html#ch15-4">笔记 §15.4</a> · <a href="exercises.html#prob-3-6">Prob. 3.6</a> · <a href="exercises.html#prob-8-11">Prob. 8.11</a> · <a href="exercises.html#prob-11-4">Prob. 11.4</a></p>
+<div class="keypoints"><p class="kp-title">本章要点</p><ul><li>只有低速不可压缩近似才直接用总静压差代替动压。</li><li>临界条件是局部声速，求解对象是来流 Mach 数。</li></ul></div>
+</section>

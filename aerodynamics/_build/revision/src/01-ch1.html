@@ -1,0 +1,30 @@
+<div class="part-banner" data-part="part1" id="part1"><span class="pb-no">第一部分</span><span class="pb-name">概念题 · 无资料</span><span class="pb-range">第 1–3 章</span></div>
+<section class="chapter" data-part="part1" id="ch1">
+<h2 class="ch-title"><span class="ch-num">第 1 章</span>看懂流场与守恒条件<span class="ch-src">Lecture 1–4</span></h2>
+<p class="lead">能用一句话定义，再用反例说明条件。先口答，展开后对照英文关键词。</p>
+<h3 id="ch1-1"><span class="sec-no">1.1</span> 同一张流动照片能说明什么？</h3>
+<details><summary>流线、迹线、脉线分别固定了什么？</summary>
+<p>流线 (streamline) 固定时刻，曲线处处与瞬时速度相切。迹线 (pathline) 固定一个微团，跟踪其运动。脉线 (streakline) 固定释放点，观察此刻所有曾经过该点的微团。连续注入染料得到脉线，长曝光跟拍一粒示踪粒子得到迹线。</p>
+<p><b>English</b> · In steady flow the three curves coincide for the same release point. In unsteady flow they can differ.</p>
+</details>
+<details><summary>定常流的加速度一定为零吗？</summary>
+<p>定常只消去局部变化项。微团流经收缩段时仍可加速。沿轨迹对速度作一阶 Taylor 展开，代入 \(d\vec x=\vec V\,dt\)，再除以 \(dt\) 取极限。</p>
+<div class="eq">\[\frac{D\vec V}{Dt}=\frac{\partial\vec V}{\partial t}+(\vec V\cdot\nabla)\vec V\]</div>
+<p>定常一维情形即 \(u\,du/dx\)。</p>
+</details>
+<h3 id="ch1-2"><span class="sec-no">1.2</span> 散度、涡量和环量分别测什么？</h3>
+<details><summary>不可压缩与无旋能否相互推出？</summary>
+<p>散度 (divergence) 衡量体积相对变化率，涡量 (vorticity) 是速度的旋度，为微团角速度的两倍。\((u,v)=(-\Omega y,\Omega x)\) 散度为零却有 \(\xi_z=2\Omega\)。反之，\((ax,ay)\) 无旋而散度为 \(2a\)。</p>
+<p>二维不可压缩流局部可写流函数 (stream function)，无旋流局部可写速度势 (velocity potential)。两条件同时满足时，\(\nabla^2\phi=0\)。在速度非零处，等势线垂直于流线。</p>
+</details>
+<details><summary>微团绕圈就有涡量吗？点涡外部为何有环量？</summary>
+<p>理想点涡外的微团可绕中心公转而无自转。按本课约定，沿逆时针围线积分再取负，顺时针环量 (circulation) 为正。Stokes 定理要求跨越曲面的场光滑，不能把穿过奇点的圆盘直接代入。绕孔一周速度势可能多值。</p>
+<p><b>English</b> · Local rotation and circulation around a contour are different. A contour enclosing a singularity need not have zero circulation.</p>
+</details>
+<h3 id="ch1-3"><span class="sec-no">1.3</span> 何时可以比较两点的压力？</h3>
+<details><summary>Bernoulli 方程能否跨流线用？</summary>
+<p>定常、无黏、不可压缩且仅受重力时，\(p+\rho V^2/2+\rho gz\) 沿一条流线不变。若连通区域还无旋，各流线共用常数。穿过黏性尾迹或有能量输入时须重新判断。Pitot 管在低速同高条件下将来流减速至驻点，总压与静压之差才可直接当作动压。</p>
+</details>
+<p class="note"><a href="course-notes.html#ch0-4">笔记 §0.4</a> · <a href="course-notes.html#ch1-5">笔记 §1.5</a> · <a href="course-notes.html#ch1-7">笔记 §1.7</a> · <a href="course-notes.html#ch2-3">笔记 §2.3</a> · <a href="course-notes.html#ch3-3">笔记 §3.3</a> · <a href="exercises.html#prob-2-8">Prob. 2.8</a> · <a href="exercises.html#prob-3-1">Prob. 3.1</a></p>
+<div class="keypoints"><p class="kp-title">本章要点</p><ul><li>看流场先分清固定点、固定时刻和固定微团。</li><li>先说明区域有没有奇点，再把局部导数和闭合积分联系起来。</li></ul></div>
+</section>

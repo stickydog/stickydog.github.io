@@ -1,0 +1,50 @@
+<div class="part-banner" id="part-app"><span class="pb-no">附录</span><span class="pb-name">手抄稿与索引</span><span class="pb-range">附录 A–B</span></div>
+<section class="chapter appendix" data-part="partA" id="appA">
+<h2 class="ch-title"><span class="ch-num">附录 A</span>公式速查 · A4 手抄参考<span class="ch-src">Part II · A4</span></h2>
+<p class="lead">只供练习和誊写。考试须本人手写一张 A4，可写正反两面，仅第二部分可用。建议按个人易错点取舍。</p>
+<h3 id="appA-1"><span class="sec-no">A.1</span> 正面 · 流场、圆柱与翼型</h3>
+<div class="table-wrap"><table class="cols-3 formula"><tr><th>关系式</th><th>条件与检查</th><th>回看</th></tr>
+<tr><td>\(D/Dt=\partial_t+\vec V\cdot\nabla\)</td><td>定常仍有对流项</td><td><a class="xref" href="#ch1-1">§1.1</a></td></tr>
+<tr><td>\(\nabla\cdot\vec V=u_x+v_y,\ \xi_z=v_x-u_y=2\omega_z\)</td><td>二维。散度零与无旋分开判</td><td><a class="xref" href="#ch4-1">§4.1</a></td></tr>
+<tr><td>\(\Gamma=-\oint_{\rm CCW}\vec V\cdot d\vec s=-\iint\xi_z\,dA\)</td><td>顺时针正，面积内须光滑</td><td><a class="xref" href="#ch1-2">§1.2</a></td></tr>
+<tr><td>\(dy/dx=v/u,\ d\psi=u\,dy-v\,dx\)</td><td>二维不可压缩，流线上常数</td><td><a class="xref" href="#ch4-2">§4.2</a></td></tr>
+<tr><td>\(d\phi=u\,dx+v\,dy,\ \nabla^2\phi=0\)</td><td>无旋，后式还需不可压缩</td><td><a class="xref" href="#ch1-2">§1.2</a></td></tr>
+<tr><td>\(V_r=\psi_\theta/r=\phi_r,\ V_\theta=-\psi_r=\phi_\theta/r\)</td><td>极坐标，角度用弧度</td><td><a class="xref" href="#ch4-1">§4.1</a></td></tr>
+<tr><td>\(\psi=Ur\sin\theta+\Lambda\theta/(2\pi)\)</td><td>均匀流加源，汇取负</td><td><a class="xref" href="#ch5-1">§5.1</a></td></tr>
+<tr><td>\(\psi_D=-\kappa\sin\theta/(2\pi r),\ R^2=\kappa/(2\pi U)\)</td><td>偶极子配均匀流生成圆柱</td><td><a class="xref" href="#ch5-1">§5.1</a></td></tr>
+<tr><td>\(\psi_v=\Gamma\ln(r/R)/(2\pi)\)</td><td>涡心不在流体域内</td><td><a class="xref" href="#ch5-1">§5.1</a></td></tr>
+<tr><td>\(q=\rho U^2/2,\ p+\rho V^2/2+\rho gz=\mathrm{const}\)</td><td>定常、无黏、不可压缩，沿流线</td><td><a class="xref" href="#ch1-3">§1.3</a></td></tr>
+<tr><td>\(C_p=(p-p_\infty)/q=1-(V/U)^2\)</td><td>右式同高且共用常数</td><td><a class="xref" href="#ch5-1">§5.1</a></td></tr>
+<tr><td>\(V_{\theta,R}=-2U\sin\theta-\Gamma/(2\pi R)\)</td><td>圆柱表面，驻点令其为零</td><td><a class="xref" href="#ch5-2">§5.2</a></td></tr>
+<tr><td>\(L'=\rho U\Gamma,\ c_l=L'/(qc)=2\Gamma/(Uc)\)</td><td>单位展长，升力单位 N/m</td><td><a class="xref" href="#ch5-2">§5.2</a></td></tr>
+<tr><td>\(c_l=c_n\cos\alpha-c_a\sin\alpha\)</td><td>轴向向后，法向向上</td><td><a class="xref" href="#ch6-1">§6.1</a></td></tr>
+<tr><td>\(c_d=c_n\sin\alpha+c_a\cos\alpha\)</td><td>力轴变换保长度</td><td><a class="xref" href="#ch6-1">§6.1</a></td></tr>
+<tr><td>\(c_{m,x}=c_{m,\rm LE}+c_n x/c,\ x_{cp}/c=-c_{m,\rm LE}/c_n\)</td><td>抬头正，分母不能为零</td><td><a class="xref" href="#ch6-1">§6.1</a></td></tr>
+<tr><td>\(x/c=(1-\cos\theta)/2,\ f=dz/dx\)</td><td>中弧线断点先换元</td><td><a class="xref" href="#ch6-2">§6.2</a></td></tr>
+<tr><td>\(\alpha_{L=0}=\pi^{-1}\int_0^\pi f(1-\cos\theta)\,d\theta\)</td><td>\(c_l=2\pi(\alpha-\alpha_{L=0})\)</td><td><a class="xref" href="#ch6-2">§6.2</a></td></tr>
+<tr><td>\(A_n=(2/\pi)\int_0^\pi f\cos(n\theta)\,d\theta\)</td><td>\(c_{m,c/4}=\pi(A_2-A_1)/4\)</td><td><a class="xref" href="#ch6-2">§6.2</a></td></tr>
+</table></div>
+<h3 id="appA-2"><span class="sec-no">A.2</span> 反面 · 有限翼、性能、黏性与可压缩流</h3>
+<div class="table-wrap"><table class="cols-3 formula"><tr><th>关系式</th><th>条件与检查</th><th>回看</th></tr>
+<tr><td>\(d\vec V=\Gamma(d\vec l\times\vec r)/(4\pi r^3)\)</td><td>涡元指向场点，右手定向</td><td><a class="xref" href="#ch7-1">§7.1</a></td></tr>
+<tr><td>\(V_{\rm line}=\Gamma/(2\pi h),\ V_{\rm ring}=\Gamma/(2R)\)</td><td>无限直线与圆环中心，取大小</td><td><a class="xref" href="#ch7-1">§7.1</a></td></tr>
+<tr><td>\(w=-\frac1{4\pi}\operatorname{PV}\int_{-b/2}^{b/2}\frac{\Gamma'(y)}{y_0-y}\,dy\)</td><td>竖直向上正，下洗为负</td><td><a class="xref" href="#ch7-1">§7.1</a></td></tr>
+<tr><td>\(\alpha_i\simeq-w/U,\ \alpha_{\rm eff}=\alpha-\alpha_i\)</td><td>小角度，弧度</td><td><a class="xref" href="#ch7-1">§7.1</a></td></tr>
+<tr><td>\(\alpha=\alpha_{L=0}+2\Gamma/(Ua_0 c)+\alpha_i\)</td><td>当地几何迎角，反推扭转</td><td><a class="xref" href="#ch7-1">§7.1</a></td></tr>
+<tr><td>\(L=\rho U\int\Gamma\,dy,\ D_i=-\rho\int\Gamma w\,dy\)</td><td>全翼展，阻力应为正</td><td><a class="xref" href="#ch7-2">§7.2</a></td></tr>
+<tr><td>\(AR=b^2/S,\ C_{D,i}=C_L^2/(\pi e_w AR)\)</td><td>机翼展向效率</td><td><a class="xref" href="#ch8-1">§8.1</a></td></tr>
+<tr><td>\(\Gamma=\Gamma_0\sqrt{1-(2y/b)^2},\ w=-\Gamma_0/(2b)\)</td><td>椭圆载荷，\(e_w=1\)</td><td><a class="xref" href="#ch7-3">§7.3</a></td></tr>
+<tr><td>\(a=a_0/[1+a_0(1+\tau)/(\pi AR)]\)</td><td>椭圆取 \(\tau=0\)，每弧度</td><td><a class="xref" href="#ch8-1">§8.1</a></td></tr>
+<tr><td>\(C_L=a(\alpha-\alpha_{L=0})=W/(qS)\)</td><td>线性区，右式限平飞等条件</td><td><a class="xref" href="#ch8-1">§8.1</a></td></tr>
+<tr><td>\(C_D=C_{D,0}+kC_L^2,\ k=1/(\pi e_a AR)\)</td><td>全机 Oswald 因子</td><td><a class="xref" href="#ch8-2">§8.2</a></td></tr>
+<tr><td>\(D=qSC_{D,0}+kW^2/(qS)\)</td><td>第一项随速度平方增大</td><td><a class="xref" href="#ch8-3">§8.3</a></td></tr>
+<tr><td>\(C_L^*=\sqrt{C_{D,0}/k},\ E_{\max}=1/(2\sqrt{kC_{D,0}})\)</td><td>两项相等，\(D_{\min}=W/E_{\max}\)</td><td><a class="xref" href="#ch8-2">§8.2</a></td></tr>
+<tr><td>\(U=\sqrt{2W/(\rho SC_L)}\)</td><td>代最大升力系数求失速速度</td><td><a class="xref" href="#ch8-2">§8.2</a></td></tr>
+<tr><td>\(Re_x=\rho Ux/\mu,\ \tau_w=\mu(\partial_y u)_w\)</td><td>壁面法向朝流体</td><td><a class="xref" href="#ch10-3">§10.3</a></td></tr>
+<tr><td>\(\bar C_f=1.328/\sqrt{Re_c}\) 或 \(0.074/Re_c^{1/5}\)</td><td>全层流或全湍流，乘动压与湿面积</td><td><a class="xref" href="#ch10-3">§10.3</a></td></tr>
+<tr><td>\(a=\sqrt{\gamma RT},\ M=U/a,\ q=\gamma pM^2/2\)</td><td>静温 K，绝对静压 Pa</td><td><a class="xref" href="#ch9-1">§9.1</a></td></tr>
+<tr><td>\(p_0/p=[1+(\gamma-1)M^2/2]^{\gamma/(\gamma-1)}\)</td><td>等熵，低速 \(p_0-p\simeq q\)</td><td><a class="xref" href="#ch9-1">§9.1</a></td></tr>
+<tr><td>\(C_p\simeq C_{p,0}/\sqrt{1-M_\infty^2}\)</td><td>小扰动亚声速，临界时局部 \(M=1\)</td><td><a class="xref" href="#ch9-3">§9.3</a></td></tr>
+</table></div>
+<div class="keypoints"><p class="kp-title">本章要点</p><ul><li>写假设 → 列符号式 → 最后代数值 → 标单位。核对角度模式、参考面积和正方向。</li></ul></div>
+</section>
