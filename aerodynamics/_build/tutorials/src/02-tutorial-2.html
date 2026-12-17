@@ -1,0 +1,153 @@
+<section class="set" id="tutorial-2" data-short="Tutorial 2 · 基本势流、翼型与边界层" data-meta="5 题 + 3 例题 · 手稿 15 页">
+<h2 class="set-title"><span class="set-num">Tutorial 2</span>基本势流、翼型与边界层<span class="set-src"><a href="https://drive.google.com/file/d/1PNIgsjZrbwtL8Th-iFKPkGTXDhtbXKnU/view?usp=sharing" target="_blank" rel="noopener">手写原稿 PDF (15 页) ↗</a></span></h2>
+<p class="lead">覆盖基本势流叠加与二维翼型 / 边界层计算：均匀流与点源点汇叠加、无升力与有升力圆柱绕流流线变化、四分之一弦力矩与压力中心、NACA 23012 薄翼积分，以及全层流、全湍流与转捩边界层例 4.8–4.10。</p>
+
+<article class="task" id="t2-q1">
+<h3><span class="tno">第 1 题</span>均匀来流中的点源和点汇</h3>
+<div class="tmeta">
+  <span class="badge">手稿第 1–2 页</span>
+  <a class="cn-ref" href="course-notes.html#ch4-1">笔记 §4.1 源与汇 →</a>
+</div>
+<div class="q">
+<p>均匀来流以速度 \(U_{\infty}\) 沿正 \(x\) 方向流动。点源位于 \((-1.5,0)\)，强度为 \(40~\mathrm{m}^{2}\mathrm{/s}\)；点汇位于 \((1.5,0)\)，吸入流量为 \(20~\mathrm{m}^{2}\mathrm{/s}\)。点 \(P=(0,2)\) 到源、汇的距离均为 \(2.5~\mathrm{m}\)，坐标以米计。求 \(P\) 点的速度分量。手稿题头像是问 \(u\)，末行框出的是 \(v\)。</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>对每个奇点，取位移矢量 \(\mathbf{r}_{i}\) 从奇点指向 \(P\)。源强度取正，汇强度取负，两者诱导的速度与来流相加：</p>
+\[\mathbf{V}(P)=U_{\infty}\mathbf{i}+\sum_{i}\frac{\Lambda_{i}}{2\pi |\mathbf{r}_{i}{|}^{2}}\mathbf{r}_{i}.\]
+<p>水平分量都向右。竖直分量一个向上、一个向下，所以分别得到</p>
+\[u=U_{\infty}+\frac{40(1.5)+(-20)(-1.5)}{2\pi (2.5)^{2}}=U_{\infty}+2.292~\mathrm{m/s},\]
+
+\[v=\frac{40(2)+(-20)(2)}{2\pi (2.5)^{2}}=1.019~\mathrm{m/s.}\]
+</details>
+</article>
+
+<article class="task" id="t2-q2">
+<h3><span class="tno">第 2 题</span>无升力圆柱的来流速度加倍</h3>
+<div class="tmeta">
+  <span class="badge">手稿第 3 页</span>
+  <a class="cn-ref" href="course-notes.html#ch4-5">笔记 §4.5 无升力绕圆柱流动 →</a>
+</div>
+<div class="q">
+<p>半径固定的圆柱处于无升力势流中。若来流速度从 \(20~\mathrm{ft/s}\) 增至 \(40~\mathrm{ft/s}\)，流线的形状会改变吗？解释原因。</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>流线形状不变。将均匀流和偶极子叠加，半径为 \(R\) 的圆柱外部流函数为</p>
+\[\psi =U_{\infty}\left( r-\frac{R^{2}}{r} \right)sin\theta .\]
+<p>给定位置上的速度处处加倍，方向保持不变。穿过同一点的流线仍走原来的路径，只是这条流线的 \(\psi\) 值变为原来的两倍。</p>
+<div class="note"><span class="lbl">简答速背</span><p>速度加倍，方向不变，所以流线形状不变。 / The speed doubles, but the flow direction stays the same. The streamlines keep their shape.</p></div>
+</details>
+</article>
+
+<article class="task" id="t2-q3">
+<h3><span class="tno">第 3 题</span>有升力圆柱的来流速度加倍</h3>
+<div class="tmeta">
+  <span class="badge">手稿第 4–5 页</span>
+  <a class="cn-ref" href="course-notes.html#ch4-7">笔记 §4.7 有升力绕圆柱流动 →</a>
+</div>
+<div class="q">
+<p>圆柱的半径和非零环量 \(\Gamma\) 均保持不变。若来流速度加倍，圆柱周围的流线形状会改变吗？解释原因。</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>会改变。以顺时针环量为正，在无升力圆柱的流函数上加一个点涡项：</p>
+\[\frac{\psi}{U_{\infty}R}=\left( \frac{r}{R}-\frac{R}{r} \right)sin\theta +\frac{\Gamma}{2\pi U_{\infty}R}ln\frac{r}{R}.\]
+<p>来流加倍时，无量纲环量 \(\Gamma /(U_{\infty}R)\) 减半。涡产生的速度在总速度中所占的比例变了，合速度的方向也随之改变。例如，若驻点在圆柱表面，其位置满足 \(sin\theta_{s}=-\Gamma /(4\pi U_{\infty}R)\)。</p>
+<div class="note"><span class="lbl">简答速背</span><p>环量不变，来流变快，所以流线会变。 / The circulation stays the same. The free stream gets faster, so the streamlines change shape.</p></div>
+</details>
+</article>
+
+<article class="task" id="t2-q4">
+<h3><span class="tno">第 4 题</span>由四分之一弦处力矩求压力中心</h3>
+<div class="tmeta">
+  <span class="badge">手稿第 6 页</span>
+  <a class="cn-ref" href="course-notes.html#ch6-2">笔记 §6.2 气动力矩与压力中心 →</a>
+</div>
+<div class="q">
+<p>低速不可压缩风洞试验测得，迎角 \(\alpha =4^{\circ}\) 时，翼型的升力系数为 \(c_{l}=0.85\)，绕四分之一弦点的力矩系数为 \(c_{m,c/4}=-0.09\)。求压力中心距前缘的位置 \(x_{cp}\)，以弦长 \(c\) 表示。</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>取抬头力矩为正。压力中心处的合力矩为零。在本题的小迎角近似下，以升力系数代替法向力系数，平移力矩参考点得</p>
+\[0=c_{m,c/4}+c_{l}\left( \frac{x_{cp}}{c}-\frac{1}{4} \right).\]
+
+\[\frac{x_{cp}}{c}=\frac{1}{4}-\frac{c_{m,c/4}}{c_{l}}=0.25-\frac{-0.09}{0.85}=0.3559.\]
+<p>因此压力中心在前缘之后约 \(35.6\%\) 弦长处，比四分之一弦点更靠后。</p>
+</details>
+</article>
+
+<article class="task" id="t2-q5">
+<h3><span class="tno">第 5 题</span>NACA 23012 的零升迎角与升力系数</h3>
+<div class="tmeta">
+  <span class="badge">手稿第 7–10 页</span>
+  <a class="cn-ref" href="course-notes.html#ch8-2">笔记 §8.2 弯度的影响 →</a>
+</div>
+<div class="q">
+<p>NACA 23012 翼型的中弧线如下，\(X=x/c\)：</p>
+\[\frac{z}{c}=\begin{cases} 2.6595(X^{3}-0.6075X^{2}+0.1147X), & 0\le X\le 0.2025, \\ 0.02208(1-X), & 0.2025<X\le 1. \end{cases}\]
+<p class="part"><b>(a)</b> 用薄翼理论求零升迎角 \(\alpha_{L=0}\)。</p>
+<p class="part"><b>(b)</b> 求迎角 \(\alpha =4^{\circ}\) 时的升力系数 \(c_{l}\)。</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p class="part"><b>(a)</b> 令 \(X=(1-cos\theta )/2\)，分界点对应 \(\theta_{b}=arccos(1-2\times 0.2025)=0.93353~\mathrm{rad}\)。对中弧线分段求导，记 \(s=dz/dx\)：</p>
+\[s_{1}=2.6595(3X^{2}-1.215X+0.1147), \qquad s_{2}=-0.02208.\]
+<p>把两段斜率分别代入零升迎角积分。前段的 \(X\) 随 \(\theta\) 变化，后段的斜率为常数：</p>
+\[\alpha_{L=0}=\frac{1}{\pi}\left[ \int_{0}^{\theta_{b}}s_{1}(1-cos\theta )\,d\theta +\int_{\theta_{b}}^{\pi}s_{2}(1-cos\theta )\,d\theta \right].\]
+
+\[\alpha_{L=0}=-0.01909~\mathrm{rad}=-{1.09}^{\circ}.\]
+<p class="part"><b>(b)</b> 将迎角换成弧度，代入薄翼升力公式：</p>
+\[c_{l}=2\pi (\alpha -\alpha_{L=0})=2\pi \left( \frac{4\pi}{180}+0.01909 \right)=0.559.\]
+</details>
+</article>
+
+<article class="task" id="t2-ex4-8">
+<h3><span class="tno">例 4.8</span>全层流边界层</h3>
+<div class="tmeta">
+  <span class="badge">手稿第 11 页</span>
+  <a class="cn-ref" href="course-notes.html#ch9-4">笔记 §9.4 层流边界层 →</a>
+</div>
+<div class="q">
+<p>翼型弦长 \(c=1.5~\mathrm{m}\)，弦长 Reynolds 数 \(Re_{c}=3.1\times {10}^{6}\)。假设边界层沿全弦保持层流，估算 (a) 后缘处的边界层厚度，(b) 翼型两面合计的摩擦阻力系数。</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>用光滑、零压梯度平板近似翼面。(a) 在厚度公式中取 \(x=c\)：</p>
+\[\delta (c)=\frac{5c}{\sqrt{Re_{c}}}=0.00426~\mathrm{m}=4.26~\mathrm{mm.}\]
+<p class="part"><b>(b)</b> 每面的平均摩擦系数为 \(1.328/\sqrt{Re_{c}}\)。以单面投影面积为参考面积，上下两面的阻力相加：</p>
+\[c_{d,f}=2\frac{1.328}{\sqrt{Re_{c}}}=0.00151.\]
+</details>
+</article>
+
+<article class="task" id="t2-ex4-9">
+<h3><span class="tno">例 4.9</span>全湍流边界层</h3>
+<div class="tmeta">
+  <span class="badge">手稿第 11–12 页</span>
+  <a class="cn-ref" href="course-notes.html#ch9-4">笔记 §9.4 湍流边界层 →</a>
+</div>
+<div class="q">
+<p>翼型弦长 \(c=1.5~\mathrm{m}\)，\(Re_{c}=3.1\times {10}^{6}\)。假设从前缘起就是湍流边界层，估算 (a) 后缘处的边界层厚度，(b) 翼型两面合计的摩擦阻力系数。</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>仍用光滑、零压梯度平板近似，改用全湍流经验式。(a) 在后缘取 \(x=c\)：</p>
+\[\delta (c)=\frac{0.37c}{Re_{c}^{1/5}}=0.0279~\mathrm{m}=27.9~\mathrm{mm.}\]
+<p class="part"><b>(b)</b> 将每面的平均摩擦系数乘以 2，得到</p>
+\[c_{d,f}=2\frac{0.074}{Re_{c}^{1/5}}=0.00745.\]
+</details>
+</article>
+
+<article class="task" id="t2-ex4-10">
+<h3><span class="tno">例 4.10</span>前段层流、后段湍流</h3>
+<div class="tmeta">
+  <span class="badge">手稿第 12–15 页</span>
+  <a class="cn-ref" href="course-notes.html#ch9-5">笔记 §9.5 摩擦阻力 →</a>
+</div>
+<div class="q">
+<p>翼型的弦长 Reynolds 数为 \(Re_{c}=3.1\times {10}^{6}\)。若边界层在局部 Reynolds 数 \(Re_{t}=5.0\times {10}^{5}\) 处由层流转为湍流，估算上下两面的总摩擦阻力系数。</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p>同一来流下，\(Re_{x}\) 与 \(x\) 成正比，所以层流段占全弦的比例为 \(f=x_{t}/c=Re_{t}/Re_{c}=0.1613\)。</p>
+<p>记 \(F_{L}(Re)=1.328/\sqrt{Re}\)、\(F_{T}(Re)=0.074/Re^{1/5}\)，两者分别为从前缘起算的单面平均摩擦系数。先算整面全湍流的阻力，再把前段的湍流贡献换成层流贡献：</p>
+\[c_{d,f}=2\left[ F_{T}(Re_{c})-fF_{T}(Re_{t})+fF_{L}(Re_{t}) \right].\]
+
+\[c_{d,f}\approx 2[0.003723-0.1613(0.005363)+0.1613(0.001878)]=0.00632.\]
+<p>所得阻力介于全层流与全湍流的结果之间。</p>
+</details>
+</article>
+
+</section>

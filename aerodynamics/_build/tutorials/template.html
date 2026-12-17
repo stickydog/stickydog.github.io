@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="空气动力学 Tutorial 1–4 逐题练习与解答：按四份手写原稿顺序整理共 18 道习题与 3 道边界层例题，含分步推导、简答速背、原稿核对与手写原稿链接。">
+<title>Aerodynamics Tutorial 1–4 习题与解答 · 学习笔记</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>/*KATEX_CSS*/</style>
+<style>
+:root{
+  --bg:#faf9f6;--fg:#1e1c19;--muted:#6a655c;--line:#e4e0d7;--card:#fff;--side:#f3f1ec;
+  --accent:#1d4f7c;--accent-soft:#e7eef5;--q:#f6f4ef;--ok:#2f7d4f;--warn:#9a5b13;--warn-bg:#fbf3e6;
+  --note:#eef3f8;--sw:290px;--bar:56px;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --serif:Georgia,"Noto Serif SC","Songti SC","SimSun",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1a1917;--fg:#ebe7df;--muted:#9b968c;--line:#33312d;--card:#22211e;--side:#1f1e1b;
+  --accent:#7fb0e0;--accent-soft:#25303b;--q:#23221f;--ok:#7cc79a;--warn:#e0aa62;--warn-bg:#2b241a;--note:#1f2730}
+  .fig img{filter:invert(.9) hue-rotate(180deg) contrast(.95)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 14px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.7;font-size:16px}
+a{color:var(--accent)}
+.topbar{position:fixed;top:0;left:var(--sw);right:0;height:var(--bar);display:flex;align-items:center;gap:12px;padding:0 20px;background:var(--bg);border-bottom:1px solid var(--line);z-index:30}
+.topbar a.home{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
+.topbar a.home:hover{color:var(--accent)}
+.topbar .where{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{font:13px var(--sans);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:7px;padding:6px 10px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+#menuBtn{display:none}
+.sidebar{position:fixed;top:0;bottom:0;left:0;width:var(--sw);overflow-y:auto;background:var(--side);border-right:1px solid var(--line);padding:18px 14px 40px;z-index:40;font-size:14px}
+.sidebar .brand{display:block;text-decoration:none;color:var(--fg);margin:0 4px 14px}
+.brand small{display:block;color:var(--muted);font-size:12px;letter-spacing:.04em}
+.brand b{font-family:var(--serif);font-size:20px}
+.nav{list-style:none;margin:0;padding:0}
+.nav .grp{margin:14px 6px 4px;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.nav>li>a{display:block;padding:5px 8px;border-radius:6px;color:var(--fg);text-decoration:none;font-weight:600}
+.nav ul{list-style:none;margin:0 0 4px;padding:0 0 0 10px;display:none}
+.nav li.open ul,.nav li.cur ul{display:block}
+.nav ul a{display:block;padding:2px 8px;border-radius:5px;color:var(--muted);text-decoration:none;font-size:13px}
+.nav a:hover{background:var(--accent-soft);color:var(--accent)}
+.nav li.cur>a{color:var(--accent);background:var(--accent-soft)}
+.nav ul a.cur{color:var(--accent)}
+.side-links{margin:18px 6px 0;font-size:12.5px;line-height:1.9}
+.side-links a{display:block;text-decoration:none;color:var(--muted)}
+.side-links a:hover{color:var(--accent)}
+main{margin-left:var(--sw);padding:calc(var(--bar) + 28px) 32px 80px;max-width:calc(var(--sw) + 900px)}
+.hero h1{font-family:var(--serif);font-size:2rem;line-height:1.3;margin:0 0 6px}
+.hero .kicker{color:var(--muted);font-size:13px;letter-spacing:.06em;margin:0}
+.hero p.lead{color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);margin:10px 0 0}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.legend .l1::before{background:var(--q);border:1px solid var(--line)}
+.legend .l2::before{background:var(--card);border:1px solid var(--accent)}
+.legend .l3::before{background:var(--note)}
+.legend .l4::before{background:var(--warn-bg);border:1px solid var(--warn)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:18px 0 0}
+.cards a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);text-decoration:none}
+.cards a:hover{border-color:var(--accent)}
+.cards b{display:block;font-size:13px;color:var(--accent)}
+.cards span{font-size:13px;color:var(--muted)}
+.set{margin-top:56px}
+.set-title{font-family:var(--serif);font-size:1.55rem;line-height:1.35;margin:0 0 8px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+.set-num{display:block;font-family:var(--sans);font-size:13px;letter-spacing:.06em;color:var(--accent);font-weight:600}
+.set-src{float:right;font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-top:8px}
+.set-src a{color:inherit;text-decoration:none}
+.set-src a:hover{color:var(--accent);text-decoration:underline}
+.lead{color:var(--muted)}
+.task{margin:28px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.task h3{margin:0 0 12px;font-size:1.12rem;line-height:1.45}
+.tno{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:0 6px;margin-right:8px;vertical-align:2px}
+.tmeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 12px;font-size:12.5px}
+.badge{display:inline-block;padding:1px 8px;border-radius:4px;font-weight:600;background:var(--q);color:var(--muted);border:1px solid var(--line)}
+.cn-ref{color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:1px 8px}
+.cn-ref:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.q{background:var(--q);border-left:3px solid var(--line);padding:10px 16px;border-radius:0 6px 6px 0}
+.q p{margin:.4em 0}
+.q::before{content:"题目 Problem";display:block;font-size:11px;letter-spacing:.06em;color:var(--muted);margin-bottom:2px}
+.part{padding-left:2.1em;text-indent:-2.1em;margin:.45em 0}
+.part>b:first-child{color:var(--accent);display:inline-block;width:2.1em;text-indent:0}
+details.sol{margin-top:12px;border:1px solid var(--line);border-radius:8px;padding:0 16px}
+details.sol>summary{cursor:pointer;padding:9px 0;font-weight:600;color:var(--accent);list-style:none}
+details.sol>summary::-webkit-details-marker{display:none}
+details.sol>summary::before{content:"▸";display:inline-block;width:1.1em;transition:transform .15s}
+details.sol[open]>summary::before{transform:rotate(90deg)}
+details.sol[open]{padding-bottom:12px}
+.note{background:var(--note);border-radius:8px;padding:10px 16px;margin-top:14px;font-size:15px}
+.note p{margin:.35em 0}
+.note ul{margin:.3em 0;padding-left:1.3em}
+.note li{margin:.3em 0}
+.lbl{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--accent);margin-bottom:2px}
+.erratum{background:var(--warn-bg);border-left:3px solid var(--warn);padding:8px 12px;border-radius:0 6px 6px 0;font-size:14.5px;margin-top:10px}
+.erratum p{margin:.35em 0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.katex{font-size:1.06em}
+.tbl{border-collapse:collapse;margin:10px 0;font-size:14.5px;width:100%;display:block;overflow-x:auto}
+.tbl th,.tbl td{border:1px solid var(--line);padding:5px 10px;text-align:left;vertical-align:top;white-space:nowrap}
+.tbl th{background:var(--q);font-weight:600}
+code{font-size:.92em}
+footer{margin-top:60px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+.scrim{display:none}
+@media (max-width:960px){
+  .sidebar{transform:translateX(-100%);transition:transform .2s;box-shadow:0 0 30px #0003}
+  body.nav-open .sidebar{transform:none}
+  body.nav-open .scrim{display:block;position:fixed;inset:0;background:#0004;z-index:35}
+  .topbar{left:0;padding:0 10px;gap:6px}
+  .topbar a.home{font-size:13px;margin-right:auto}
+  .topbar .where{display:none}
+  .btn{padding:5px 8px;font-size:12px}
+  #menuBtn{display:inline-block}
+  main{margin-left:0;padding:calc(var(--bar) + 18px) 14px 60px}
+  .task{padding:14px 12px}
+  .q{padding:8px 10px}
+  details.sol{padding:0 10px}
+  .set-src{float:none;display:inline-block;margin-left:6px}
+}
+@media print{.topbar,.sidebar,.scrim{display:none!important}main{margin:0;padding:0}details.sol{border:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="btn" id="menuBtn" type="button" aria-controls="sidebar">☰ 目录</button>
+  <a class="home" href="../">← 首页</a>
+  <span class="where" id="where">Tutorial 1–4 习题与解答</span>
+  <button class="btn" id="toggleAll" type="button">展开全部解答</button>
+</header>
+<div class="scrim" id="scrim"></div>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#top"><small>Aerodynamics</small><b>Tutorial 1–4</b></a>
+  <ul class="nav" id="nav"><!--NAV--></ul>
+  <p class="side-links">
+    <a href="index.html">← 返回课程目录</a>
+    <a href="course-notes.html">课程笔记</a>
+    <a href="exercises.html">Anderson 习题与解答</a>
+    <a href="exam-revision.html">考试复习</a>
+  </p>
+</aside>
+<main id="top">
+<header class="hero">
+  <p class="kicker">Aerodynamics · Tutorials 1–4</p>
+  <h1>空气动力学 · Tutorial 1–4 习题与解答</h1>
+  <p class="lead">按四份手写原稿顺序整理，共 18 道编号习题 (Tutorial 2 末尾另附 3 道边界层例题)。每题保留原稿页码与对应课程笔记锚点，解答默认收起，可先独立作答再展开核对；手写原稿中的数值或符号差异以橙色框单独标注，各节标题右侧可直达手写原稿 PDF。</p>
+  <div class="legend"><span class="l1">题目</span><span class="l2">解答 (点击展开)</span><span class="l3">简答速背</span><span class="l4">原稿核对</span></div>
+  <div class="cards"><!--CARDS--></div>
+</header>
+<!--CONTENT-->
+<footer>更新于 2026-12-17 · 按 Aerodynamics Tutorial 1–4 四份手写原稿 (共 41 页) 顺序整理，含分步推导、简答速背与原稿核对。 · <a href="index.html">课程目录</a> · <a href="course-notes.html">课程笔记</a> · <a href="exercises.html">Anderson 习题</a> · <a href="exam-revision.html">考试复习</a></footer>
+</main>
+<script>
+(function(){
+  var body=document.body, nav=document.getElementById('nav'), where=document.getElementById('where');
+  document.getElementById('menuBtn').onclick=function(){body.classList.toggle('nav-open')};
+  document.getElementById('scrim').onclick=function(){body.classList.remove('nav-open')};
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))body.classList.remove('nav-open')});
+
+  var all=document.getElementById('toggleAll'), dets=[].slice.call(document.querySelectorAll('details.sol'));
+  function sync(){var open=dets.length>0 && dets.every(function(d){return d.open});all.textContent=open?'收起全部解答':'展开全部解答';}
+  all.onclick=function(){var open=!(dets.length>0 && dets.every(function(d){return d.open}));dets.forEach(function(d){d.open=open});sync();};
+  dets.forEach(function(d){d.addEventListener('toggle',sync);});
+
+  var sets=[].slice.call(document.querySelectorAll('section.set')), tasks=[].slice.call(document.querySelectorAll('article.task'));
+  var links={}; [].forEach.call(nav.querySelectorAll('a[href^="#"]'),function(a){links[a.getAttribute('href').slice(1)]=a});
+  var ticking=false;
+  function spy(){
+    ticking=false;
+    var y=window.scrollY+90, cs=null, ct=null;
+    sets.forEach(function(s){if(s.offsetTop<=y)cs=s});
+    tasks.forEach(function(t){if(t.offsetTop<=y)ct=t});
+    [].forEach.call(nav.querySelectorAll('.cur'),function(x){x.classList.remove('cur')});
+    if(cs){
+      var a=links[cs.id];
+      if(a) a.parentNode.classList.add('cur');
+      var label=cs.getAttribute('data-short');
+      if(ct && cs.contains(ct)){
+        var h=ct.querySelector('h3'), tn=h.querySelector('.tno');
+        label+=' · '+(tn?tn.textContent+' · ':'')+h.textContent.slice(tn?tn.textContent.length:0).replace(/\s+/g,' ').trim();
+        var ta=links[ct.id];
+        if(ta) ta.classList.add('cur');
+      }
+      where.textContent=label;
+    } else {
+      where.textContent='Tutorial 1–4 习题与解答';
+    }
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(spy)}},{passive:true});
+
+  function rehash(){
+    var rawHash=location.hash.slice(1);
+    if(!rawHash) return;
+    var el=document.getElementById(decodeURIComponent(rawHash));
+    if(el) el.scrollIntoView();
+  }
+  window.addEventListener('hashchange',function(){rehash(); spy();});
+
+  var wasOpen=null;
+  window.addEventListener('beforeprint',function(){
+    wasOpen=dets.map(function(d){return d.open});
+    dets.forEach(function(d){d.open=true});
+  });
+  window.addEventListener('afterprint',function(){
+    if(wasOpen) dets.forEach(function(d,i){d.open=wasOpen[i]});
+    wasOpen=null;
+  });
+
+  rehash();
+  spy();
+  sync();
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){rehash(); spy();});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Build aerodynamics/tutorials.html (KaTeX pre-rendered via shared katex@0.16.47)",
+  "scripts": {
+    "build": "node build.js ../../tutorials.html"
+  }
+}

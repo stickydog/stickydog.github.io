@@ -2,6 +2,12 @@
 
 > 每次 Agent 完成资料入库、课程新增、故障修复或全站巡检后，在此文件顶部追加一条简洁记录。
 
+## 2026-12-17 · 空气动力学：对齐 Tutorial 1–4 练习页格式、KaTeX 预渲染与构建流程
+
+- **模板与样式对齐**：新增 `aerodynamics/_build/tutorials/` (`package.json`、`build.js`、`template.html`、`src/01-tutorial-1.html`–`04-tutorial-4.html`)，复用全站统一的 `--bg`/`--accent`/`--serif` 设计变量、固定顶栏与侧栏目录、深色模式、`details.sol` 折叠卡片、`.q` / `.note` / `.erratum` / `.tbl` 组件与 `course-notes.html` 锚点 (`#ch1-7`–`#ch15-1`)，保留全部 21 道题的原有 `id`、数值结论与 `"简答速背"` / `"原稿核对"` 内容。
+- **KaTeX 预渲染升级**：将全部 279 个公式从裸 MathML 转为标准 LaTeX 源码并基于 `katex@0.16.47` (`build.js`) 预渲染为含 base64 `woff2` 字体的单文件 `aerodynamics/tutorials.html` (自动复用 `aerodynamics/_build/exercises/` 或 `_templates/course-notes/` 依赖)。
+- **入口、质检与文档同步**：将 `aerodynamics/index.html` 的 Tutorial 1–4 条目升级为 `div.card` + `.links` 双链接卡片 (`网页版：逐题练习与解答` + `手写原稿 PDF`)，更新 `aerodynamics/index.html` 与 `index.html` 页脚日期及描述；扩展 `scripts/check-site.mjs` (`--check-builds`) 校验 `_build/tutorials/` 构建一致性，同步更新 `AGENTS.md` 与 `README.md`。
+
 ## 2026-12-17 · 空气动力学 Tutorial 逐题练习
 
 - 新增四份手写 Tutorial 的逐题练习页，在课程目录的习题解答区提供入口。按 41 页原稿顺序收录 18 道编号题和 3 道例题，每题附页码、题干和可展开的解答。

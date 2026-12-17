@@ -12,7 +12,7 @@
 <main>
   <p class="crumb"><a href="../">← 首页</a></p>
   <h1>Aerodynamics 空气动力学</h1>
-  <p class="sub">课程笔记 · 考试复习 · 习题与解答 · 习题解答 (PDF) · 编程作业 · 风洞实验 · 交互演示</p>
+  <p class="sub">课程笔记 · 考试复习 · 习题与解答 · 习题课 Tutorials · 编程作业 · 风洞实验 · 交互演示</p>
 
   <section>
     <h2>课程笔记 Lecture Notes</h2>
@@ -40,28 +40,44 @@
 
   <section>
     <h2>习题解答 Tutorials</h2>
-    <p class="note">按原题顺序练习，也可以打开下方的手写原稿对照。</p>
+    <p class="note">课堂 Tutorial：网页版按原题顺序整理含逐步解答与原稿核对，手写原稿 PDF 保留备查</p>
     <ul class="items">
       <li><a href="tutorials.html">
         <span class="t">Tutorial 1–4 · 逐题练习与解答</span><span class="tag">18 道习题 · 3 道例题</span>
-        <span class="d">逐题展开解答，核对公式、计算过程和原稿页码。</span>
+        <span class="d">按四份手写原稿顺序整理：流动运动学 · 势流叠加与薄翼 / 边界层 · 升力线与涡面元 · 有限翼、飞机性能与可压缩流；解答默认收起，附原稿页码、原稿核对与课程笔记锚点</span>
       </a></li>
-      <li><a href="https://drive.google.com/file/d/1BEolSmOjmZU8--ePk1csfJWsj2zcvBiD/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="t">Tutorial 1 · 流动运动学</span><span class="tag">Lecture 1–2 · 10 页</span>
-        <span class="d">给定速度场求 streamline 方程与 stream function ψ；涡量 vorticity；圆周上的 circulation Γ</span>
-      </a></li>
-      <li><a href="https://drive.google.com/file/d/1PNIgsjZrbwtL8Th-iFKPkGTXDhtbXKnU/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="t">Tutorial 2 · 势流叠加</span><span class="tag">15 页</span>
-        <span class="d">均匀流 + source/sink 求某点速度；non-lifting / lifting cylinder：V∞ 加倍后流线形状是否改变</span>
-      </a></li>
-      <li><a href="https://drive.google.com/file/d/1tnp3Tts7a8jVGpPL-SK3QsbMfGjJyE7r/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="t">Tutorial 3 · 升力线理论</span><span class="tag">10 页</span>
-        <span class="d">Prandtl lifting line：抛物线环量分布下的升力、尾涡片强度 γ(y)、downwash w(y)、induced drag 积分式</span>
-      </a></li>
-      <li><a href="https://drive.google.com/file/d/1YkyujD0V2WxuYZ9Q6PHqSWJlyx--Vs_M/view?usp=sharing" target="_blank" rel="noopener">
-        <span class="t">Tutorial 4 · 有限翼</span><span class="tag">6 页</span>
-        <span class="d">椭圆翼 vs 矩形翼的 lift slope、α<sub>i</sub>、C<sub>D,i</sub>；Oswald 因子 e、(L/D)<sub>max</sub>、平飞速度与阻力</span>
-      </a></li>
+      <li><div class="card">
+        <span class="t">Tutorial 1 · 流动运动学与测速</span><span class="tag">Lecture 1–2 · 6 题 · 10 页</span>
+        <span class="d">给定速度场求 streamline 方程与 stream function ψ；涡量 vorticity；圆周上的 circulation Γ；Bernoulli 方程与文丘里管水银压差计测速</span>
+        <div class="links">
+          <a href="tutorials.html#tutorial-1">网页版：逐题练习与解答</a>
+          <a href="https://drive.google.com/file/d/1BEolSmOjmZU8--ePk1csfJWsj2zcvBiD/view?usp=sharing" class="alt" target="_blank" rel="noopener">手写原稿 PDF</a>
+        </div>
+      </div></li>
+      <li><div class="card">
+        <span class="t">Tutorial 2 · 基本势流、翼型与边界层</span><span class="tag">5 题 + 3 例题 · 15 页</span>
+        <span class="d">均匀流 + source/sink 求速度；non-lifting / lifting cylinder 流线变化；四分之一弦力矩求压力中心；NACA 23012 薄翼积分与边界层例 4.8–4.10</span>
+        <div class="links">
+          <a href="tutorials.html#tutorial-2">网页版：逐题练习与解答</a>
+          <a href="https://drive.google.com/file/d/1PNIgsjZrbwtL8Th-iFKPkGTXDhtbXKnU/view?usp=sharing" class="alt" target="_blank" rel="noopener">手写原稿 PDF</a>
+        </div>
+      </div></li>
+      <li><div class="card">
+        <span class="t">Tutorial 3 · 环量、升力与力矩</span><span class="tag">4 题 · 10 页</span>
+        <span class="d">Prandtl lifting line 抛物线环量与 downwash / induced drag；对称薄翼起动涡与前缘力矩；风洞数据定气动中心；6 段涡面元 Kutta 条件与升力</span>
+        <div class="links">
+          <a href="tutorials.html#tutorial-3">网页版：逐题练习与解答</a>
+          <a href="https://drive.google.com/file/d/1tnp3Tts7a8jVGpPL-SK3QsbMfGjJyE7r/view?usp=sharing" class="alt" target="_blank" rel="noopener">手写原稿 PDF</a>
+        </div>
+      </div></li>
+      <li><div class="card">
+        <span class="t">Tutorial 4 · 有限翼、飞机性能与可压缩流</span><span class="tag">3 题 · 6 页</span>
+        <span class="d">椭圆翼 vs 矩形翼升力斜率与 C<sub>D,i</sub>；Oswald 因子 e、(L/D)<sub>max</sub>、平飞速度与阻力；等熵总压与亚声速 Prandtl–Glauert 修正</span>
+        <div class="links">
+          <a href="tutorials.html#tutorial-4">网页版：逐题练习与解答</a>
+          <a href="https://drive.google.com/file/d/1YkyujD0V2WxuYZ9Q6PHqSWJlyx--Vs_M/view?usp=sharing" class="alt" target="_blank" rel="noopener">手写原稿 PDF</a>
+        </div>
+      </div></li>
     </ul>
   </section>
 
@@ -167,7 +183,7 @@
     <h2>手写笔记 Handwritten</h2>
     <p class="empty">(待添加，放在 handwritten/ 文件夹)</p>
   </section>
-  <footer>最后更新：2026-12-14 · <a href="https://github.com/stickydog/stickydog.github.io">源文件</a></footer>
+  <footer>最后更新：2026-12-17 · <a href="https://github.com/stickydog/stickydog.github.io">源文件</a></footer>
 </main>
 </body>
 </html>

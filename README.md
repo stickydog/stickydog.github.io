@@ -27,6 +27,10 @@ docs/ops-manual.html     Agent 自动运营完整操作手册 (离线单文件 H
 aerodynamics/            每门课一个文件夹
   index.html             该课程的资料目录
   course-notes.html      课程笔记 (含第 0 章数学预习)
+  exercises.html         习题与解答网页 (Anderson 第 7 版 103 题)
+  _build/exercises/      Anderson 习题网页源文件
+  tutorials.html         Tutorial 1–4 逐题练习与解答网页 (由 _build/tutorials/ 构建)
+  _build/tutorials/      Tutorial 练习页源码
   exam-revision.html     考试复习、模拟卷与双面 A4 手抄参考
   _build/revision/       复习页源码 (先在 _templates/course-notes/ 运行 npm ci，再从仓库根运行 node aerodynamics/_build/revision/build.mjs)
   handwritten/           手写笔记扫描 (PDF，待添加)

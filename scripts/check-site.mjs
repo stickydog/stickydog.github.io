@@ -109,7 +109,7 @@ const managedHtmlFiles = htmlFiles.filter(f => {
   return true;
 });
 const notebookHtmlFiles = htmlFiles.filter(f => /^aerodynamics\/notebooks\/.*\.html$/.test(toRel(f)));
-const buildSrcHtmlFiles = htmlFiles.filter(f => /\/_build\/(?:exercises|notes)\/src\/.*\.html$/.test(toRel(f)));
+const buildSrcHtmlFiles = htmlFiles.filter(f => /\/_build\/(?:exercises|notes|tutorials)\/src\/.*\.html$/.test(toRel(f)));
 
 // Cache IDs per HTML file for anchor validation
 const idsCache = new Map();
@@ -165,7 +165,7 @@ for (const abs of managedHtmlFiles) {
   }
 
   // Formula & template checks on notes and exercises
-  const isNotesOrExercises = /\/(course-notes|exercises)\.html$/.test(rel);
+  const isNotesOrExercises = /\/(course-notes|exercises|tutorials)\.html$/.test(rel);
   const cleanedForText = stripTagsForTextCheck(raw);
   const visibleText = cleanedForText.replace(/<[^>]+>/g, ' ');
 
@@ -327,20 +327,23 @@ for (const abs of mdFiles) {
 
 // 6. Optional --check-builds check
 if (CHECK_BUILDS) {
-  const buildDirs = allFiles
-    .filter(f => /\/_build\/exercises\/build\.js$/.test(toRel(f)))
-    .map(f => path.dirname(f));
+  const buildTargets = allFiles
+    .filter(f => /\/_build\/(exercises|tutorials)\/build\.js$/.test(toRel(f)))
+    .map(f => ({
+      bdir: path.dirname(f),
+      outName: toRel(f).includes('/_build/tutorials/') ? 'tutorials.html' : 'exercises.html'
+    }));
 
-  for (const bdir of buildDirs) {
+  for (const { bdir, outName } of buildTargets) {
     const relDir = toRel(bdir);
-    const outPath = path.resolve(bdir, '../../exercises.html');
-    const tmpFile = path.join(os.tmpdir(), `verify-exercises-${Date.now()}-${Math.random().toString(36).slice(2)}.html`);
+    const outPath = path.resolve(bdir, `../../${outName}`);
+    const tmpFile = path.join(os.tmpdir(), `verify-${outName.replace('.html', '')}-${Date.now()}-${Math.random().toString(36).slice(2)}.html`);
     try {
       execFileSync(process.execPath, ['build.js', tmpFile], { cwd: bdir, stdio: 'pipe' });
       const builtNorm = fs.readFileSync(tmpFile, 'utf8').replace(/\r\n/g, '\n');
       const committedNorm = fs.readFileSync(outPath, 'utf8').replace(/\r\n/g, '\n');
       if (builtNorm !== committedNorm) {
-        addError(toRel(outPath), `Build output from ${relDir} differs from committed exercises.html`);
+        addError(toRel(outPath), `Build output from ${relDir} differs from committed ${outName}`);
       } else {
         console.log(`BUILD OK: ${toRel(outPath)} matches ${relDir}`);
       }

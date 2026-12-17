@@ -1,0 +1,113 @@
+<section class="set" id="tutorial-3" data-short="Tutorial 3 · 环量、升力与力矩" data-meta="4 题 · 手稿 10 页">
+<h2 class="set-title"><span class="set-num">Tutorial 3</span>环量、升力与力矩<span class="set-src"><a href="https://drive.google.com/file/d/1tnp3Tts7a8jVGpPL-SK3QsbMfGjJyE7r/view?usp=sharing" target="_blank" rel="noopener">手写原稿 PDF (10 页) ↗</a></span></h2>
+<p class="lead">覆盖环量、升力与力矩专题：抛物线环量分布的升力线推导、对称薄翼的起动涡与前缘力矩、两组风洞数据确定气动中心，以及 6 段常强度涡面元的 Kutta 条件检验与升力计算。</p>
+
+<article class="task" id="t3-q1">
+<h3><span class="tno">第 1 题</span>已知展向环量分布，求升力、下洗和诱导阻力</h3>
+<div class="tmeta">
+  <span class="badge">手稿第 1–4 页</span>
+  <a class="cn-ref" href="course-notes.html#ch12-1">笔记 §12.1 尾涡面与下洗 →</a>
+</div>
+<div class="q">
+<p>有限翼的翼展为 \(b\)，来流速度为 \(U_{\infty}\)，空气密度为 \(\rho\)。束缚环量沿翼展呈抛物线分布：</p>
+\[\Gamma (y)=\Gamma_{0}\left[ 1-{\left( \frac{2y}{b} \right)}^{2} \right], \qquad -b/2\le y\le b/2.\]
+<p>用 Prandtl 升力线理论求 (a) 机翼总升力，(b) 向下游脱落的尾涡面强度，(c) 升力线上各点的下洗速度，(d) 诱导阻力的积分表达式。最后一问只需列式。</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p class="part"><b>(a)</b> 由 Kutta–Joukowski 定理，单位展长升力为 \(L'(y)=\rho U_{\infty}\Gamma (y)\)。沿展向积分：</p>
+\[L=\rho U_{\infty}\Gamma_{0}\int_{-b/2}^{b/2}\left( 1-\frac{4y^{2}}{b^{2}} \right)dy=\frac{2}{3}\rho U_{\infty}\Gamma_{0}b.\]
+<p class="part"><b>(b)</b> 相邻截面束缚环量的变化决定了脱落的涡量。按题中的方向约定，</p>
+\[\gamma_{t}(y)=-\frac{d\Gamma}{dy}=\frac{8\Gamma_{0}y}{b^{2}}.\]
+<p class="part"><b>(c)</b> 取竖直向上为正。设观测点为 \(y_{0}\)，积分变量为 \(y\)，PV 表示在奇点两侧取对称极限：</p>
+\[w(y_{0})=-\frac{1}{4\pi}\mathrm{PV}\int_{-b/2}^{b/2}\frac{\Gamma'(y)}{y_{0}-y}\,dy.\]
+<p>把 \(y/(y_{0}-y)\) 拆为 \(-1+y_{0}/(y_{0}-y)\)，逐项积分。对于 \(|y_{0}|<b/2\)，</p>
+\[w(y_{0})=\frac{2\Gamma_{0}}{\pi b^{2}}\left[ -b+y_{0}ln\left| \frac{y_{0}+b/2}{y_{0}-b/2} \right| \right].\]
+<p>翼根处 \(w(0)=-2\Gamma_{0}/(\pi b)\)，负号表示气流向下。</p>
+<p class="part"><b>(d)</b> 小角度下 \(\alpha_{i}(y)\simeq -w(y)/U_{\infty}\)。把局部升力在阻力方向的分量沿展向相加：</p>
+\[D_{i}\simeq \int_{-b/2}^{b/2}L'(y)\alpha_{i}(y)\,dy=-\rho \int_{-b/2}^{b/2}\Gamma (y)w(y)\,dy.\]
+<p>其中 \(\Gamma (y)\) 取题给的抛物线，\(w(y)\) 取 (c) 的结果。</p>
+</details>
+</article>
+
+<article class="task" id="t3-q2">
+<h3><span class="tno">第 2 题</span>对称薄翼的起动涡、升力和力矩</h3>
+<div class="tmeta">
+  <span class="badge">手稿第 5–7 页</span>
+  <a class="cn-ref" href="course-notes.html#ch7-1">笔记 §7.1 Kelvin 环量定理 →</a>
+  <a class="cn-ref" href="course-notes.html#ch7-5">笔记 §7.5 薄翼涡面解 →</a>
+</div>
+<div class="q">
+<p>弦长 \(c=0.5~\mathrm{m}\) 的对称薄翼从静止开始，在空气中加速到 \(U_{\infty}=20~\mathrm{m/s}\)，迎角保持在 \(\alpha =5^{\circ}\)。需要密度时，沿用手稿解答的 \(\rho =1.20~\mathrm{kg/m^3}\)。</p>
+<p class="part"><b>(a)</b> 求翼型周围的束缚环量。</p>
+<p class="part"><b>(b)</b> 求起动涡的强度，说明为什么会出现起动涡。</p>
+<p class="part"><b>(c)</b> 求单位展长升力 \(L'\) 和升力系数 \(c_{l}\)。</p>
+<p class="part"><b>(d)</b> 求单位展长前缘力矩 \(M_{LE}'\)、前缘力矩系数 \(c_{m,LE}\) 和压力中心 \(x_{cp}\)。</p>
+<p class="part"><b>(e)</b> 求半弦点和四分之一弦点的涡面强度 \(\gamma\)。当 \(x\to 0\) 时，\(\gamma\) 有何变化？这个结果在真实翼型上会出现吗？</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p class="part"><b>(a)</b> 用稳定后的薄翼解，取顺时针环量为正、\(\alpha =5\pi /180\)。令 \(x/c=(1-cos\theta )/2\)，则</p>
+\[\gamma (\theta )=2U_{\infty}\alpha \frac{1+cos\theta}{sin\theta}, \qquad dx=\frac{c}{2}sin\theta \,d\theta .\]
+
+\[\Gamma =\int_{0}^{c}\gamma \,dx=U_{\infty}c\alpha \int_{0}^{\pi}(1+cos\theta )\,d\theta =\pi U_{\infty}c\alpha =2.742~\mathrm{m}^{2}\mathrm{/s.}\]
+<p class="part"><b>(b)</b> 束缚环量建立时，后缘脱落一个反向旋转的涡。按 Kelvin 环量定理，初始总环量为零，因此 \(\Gamma_{\mathrm{start}}=-\Gamma =-2.742~\mathrm{m}^{2}\mathrm{/s}\)。</p>
+<div class="note"><span class="lbl">简答速背</span><p>起动涡和束缚环量大小相等、方向相反。 / The starting vortex has the same strength as the bound vortex, but it spins the other way.</p></div>
+<p class="part"><b>(c)</b> 由升力定理及升力系数定义，</p>
+\[L'=\rho U_{\infty}\Gamma =65.80~\mathrm{N/m}, \qquad c_{l}=\frac{2\Gamma}{U_{\infty}c}=0.5483.\]
+<p class="part"><b>(d)</b> 对称薄翼绕四分之一弦点的力矩为零，所以 \(x_{cp}=c/4=0.125~\mathrm{m}\)。以抬头为正，升力对前缘产生低头力矩：</p>
+\[M_{LE}'=-L'\frac{c}{4}=-8.225~\mathrm{N}\,\mathrm{m/m}, \qquad c_{m,LE}=-\frac{c_{l}}{4}=-0.1371.\]
+<p class="part"><b>(e)</b> 半弦点对应 \(\theta =\pi /2\)，得 \(\gamma =2U_{\infty}\alpha =3.491~\mathrm{m/s}\)。四分之一弦点对应 \(\theta =\pi /3\)，得 \(\gamma =2\sqrt{3}\,U_{\infty}\alpha =6.046~\mathrm{m/s}\)。趋近前缘时，薄翼解的强度按 \(x^{-1/2}\) 发散，但总环量有限。真实翼型有前缘半径和黏性，不能把数学上的无穷大当成实测速度。</p>
+</details>
+</article>
+
+<article class="task" id="t3-q3">
+<h3><span class="tno">第 3 题</span>用两组风洞数据确定气动中心</h3>
+<div class="tmeta">
+  <span class="badge">手稿第 8–9 页</span>
+  <a class="cn-ref" href="course-notes.html#ch8-3">笔记 §8.3 气动中心 →</a>
+</div>
+<div class="q">
+<p>某有弯度翼型在风洞中测得下列数据。力矩参考点均在四分之一弦处。</p>
+<table class="tbl"><thead><tr><th scope="col">迎角</th><th scope="col">升力系数 \(c_{l}\)</th><th scope="col">力矩系数 \(c_{m,c/4}\)</th></tr></thead><tbody><tr><td>\(2^{\circ}\)</td><td>0.44</td><td>−0.045</td></tr><tr><td>\(8^{\circ}\)</td><td>1.08</td><td>−0.0039 (第 8 页题表)</td></tr></tbody></table>
+<p class="part"><b>(a)</b> 求升力曲线斜率 \(a_{0}=dc_{l}/d\alpha\) 与力矩曲线斜率 \(m_{0}=dc_{m,c/4}/d\alpha\)。</p>
+<p class="part"><b>(b)</b> 求气动中心位置 \(x_{ac}/c\) 和该处的力矩系数 \(c_{m,ac}\)。用两个迎角的数据分别验证。</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p class="part"><b>(a)</b> 在两次测量之间作线性近似。按题表取数：</p>
+\[a_{0}=\frac{1.08-0.44}{8^{\circ}-2^{\circ}}=0.10667/{}^{\circ}=6.112~\mathrm{rad^{-1}},\]
+
+\[m_{0}=\frac{-0.0039-(-0.045)}{8^{\circ}-2^{\circ}}=0.00685/{}^{\circ}.\]
+<p class="part"><b>(b)</b> 记 \(h=x_{ac}/c\)。小迎角下 \(c_{m,ac}=c_{m,c/4}+c_{l}(h-1/4)\)。气动中心处的力矩系数与迎角无关，所以 \(0=m_{0}+a_{0}(h-1/4)\)，即</p>
+\[h=\frac{1}{4}-\frac{m_{0}}{a_{0}}=0.18578.\]
+<p>分别代入 \(2^{\circ}\) 与 \(8^{\circ}\)，得到</p>
+\[-0.045+0.44(0.18578-0.25)\approx -0.07326,\]
+
+\[-0.0039+1.08(0.18578-0.25)\approx -0.07326.\]
+
+<div class="erratum"><span class="lbl">原稿核对</span><p>第 9 页验算把第二个力矩系数写成了 −0.039。采用这个读数，\(m_{0}=0.00100/{}^{\circ}\)，\(h=0.240625\)；两个迎角分别给出 \(-0.045+0.44(h-0.25)=-0.049125\) 与 \(-0.039+1.08(h-0.25)=-0.049125\)。这组结果对应手稿的 \(x_{ac}/c\approx 0.241\)。</p></div>
+</details>
+</article>
+
+<article class="task" id="t3-q4">
+<h3><span class="tno">第 4 题</span>用六个涡面元求环量和升力</h3>
+<div class="tmeta">
+  <span class="badge">手稿第 9–10 页</span>
+  <a class="cn-ref" href="course-notes.html#ch8-4">笔记 §8.4 涡面元法 →</a>
+</div>
+<div class="q">
+<p>某相对厚度为 12% 的翼型用六个常强度涡面元表示。第 1 段从后缘沿下表面出发，依次绕过前缘，第 6 段从上表面回到后缘。各段的涡面强度和长度如下：</p>
+<table class="tbl"><thead><tr><th scope="col">面元 \(j\)</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr></thead><tbody><tr><td>\(\gamma_{j}\) (m/s)</td><td>−17</td><td>−18.8</td><td>−6</td><td>20.5</td><td>21</td><td>17</td></tr><tr><td>\(S_{j}\) (m)</td><td>0.16</td><td>0.16</td><td>0.17</td><td>0.17</td><td>0.18</td><td>0.16</td></tr></tbody></table>
+<p class="part"><b>(a)</b> 检查后缘是否满足 Kutta 条件。</p>
+<p class="part"><b>(b)</b> 来流速度为 \(20~\mathrm{m/s}\)，求环量 \(\Gamma\) 和单位展长升力 \(L'\)。题干未列空气密度，数值计算沿用手稿结果对应的 \(\rho =1.225~\mathrm{kg/m^3}\)。</p>
+</div>
+<details class="sol"><summary>解答</summary>
+<p class="part"><b>(a)</b> 后缘相邻面元是第 1 段与第 6 段。按图中的方向，\(\gamma_{1}+\gamma_{6}=-17+17=0\)，满足条件。</p>
+<p class="part"><b>(b)</b> 每段的环量贡献为强度乘段长，保留正负号：</p>
+\[\Gamma =\sum_{j=1}^{6}\gamma_{j}S_{j}=-2.720-3.008-1.020+3.485+3.780+2.720=3.237~\mathrm{m}^{2}\mathrm{/s.}\]
+
+\[L'=\rho U_{\infty}\Gamma =1.225(20)(3.237)=79.31~\mathrm{N/m.}\]
+
+<div class="erratum"><span class="lbl">原稿核对</span><p>第 9 页题表和第 10 页算式都可读作 \(S_{2}=0.16~\mathrm{m}\)，但手稿末行给出 \(2.86~\mathrm{m}^{2}\mathrm{/s}\) 和 \(70.07~\mathrm{N/m}\)。若把 \(S_{2}\) 改取 \(0.18~\mathrm{m}\)，可复现这组近似值。题表本身支持上面的 \(3.237~\mathrm{m}^{2}\mathrm{/s}\)。</p></div>
+</details>
+</article>
+
+</section>
